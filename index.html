@@ -84,6 +84,13 @@ tr.day td{border-top:1px solid var(--line2);padding-top:12px}
 tr.day:first-child td{border-top:none}
 tr.day .dsub{font-weight:600;padding-top:20px}
 tr.cat td{padding:8px 6px 2px}
+tr.dtot td{background:var(--panel);padding:10px 8px;border-top:1px solid var(--line)}
+tr.dtot .lab{font-weight:600}
+tr.dtot .lab small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+tr.dtot .num{padding-top:10px;font-weight:600}
+tfoot td{background:var(--redbg);color:var(--red);font-weight:600;padding:14px 8px;border-top:1px solid var(--line2)}
+tfoot .num{padding-top:14px;font-size:16px}
+tfoot .x{color:var(--red);opacity:.85}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 4px 3px 10px;border-radius:999px;margin-left:14px}
 .tag.t{background:var(--jadebg);color:var(--jade)}
 .tag.f{background:var(--redbg);color:var(--red)}
@@ -180,13 +187,14 @@ footer{color:var(--mute);font-size:13px;margin-top:20px}
   <div class="scroll">
     <table>
       <colgroup><col style="width:12%"><col style="width:17%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup>
-      <thead><tr><th>Date</th><th>Location</th><th>Hotel</th><th>Price</th><th>Nights</th><th class="num" style="padding-top:10px">Subtotal</th><th></th></tr></thead>
+      <thead><tr><th>Date</th><th>Location</th><th>Hotel</th><th>Price</th><th>Nights</th><th class="num" style="padding-top:10px">Hotel subtotal</th><th></th></tr></thead>
       <tbody id="tb"></tbody>
+      <tfoot><tr><td colspan="5">Trip total</td><td class="num"><div id="fAll"></div><div class="x" id="xfAll"></div></td><td></td></tr></tfoot>
     </table>
   </div>
   <div class="err" id="err" role="alert"></div>
   <button id="addDay" type="button">+ Add day</button>
-  <footer>Each day's subtotal is the hotel (price × nights) plus that day's transport, food and activities.</footer>
+  <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -284,10 +292,12 @@ let cur=null;
 const save=()=>{persist();};
 function totals(){const T=cur;let S={h:0,t:0,f:0,a:0};const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
   const alt=v=>same?'':'≈ '+fm(conv(T,v),oc);
-  T.days.forEach((d,i)=>{const p=parts(d);for(const k in S)S[k]+=p[k];const s=p.h+p.t+p.f+p.a,c=$('sub'+i),cx=$('xsub'+i);if(c)c.textContent=fm(s,ec);if(cx)cx.textContent=alt(s);});
+  T.days.forEach((d,i)=>{const p=parts(d);for(const k in S)S[k]+=p[k];const s=p.h+p.t+p.f+p.a,set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+    set('sub'+i,fm(p.h,ec));set('xsub'+i,alt(p.h));set('dt'+i,fm(s,ec));set('xdt'+i,alt(s));
+    set('dbk'+i,'Hotel '+fm(p.h,ec)+' + transport '+fm(p.t,ec)+' + food '+fm(p.f,ec)+' + activities '+fm(p.a,ec));});
   document.querySelectorAll('#tb input[data-k="price"],#tb input[data-k="cost"]').forEach(x=>{const el=x.nextElementSibling;if(el&&el.classList.contains('x'))el.textContent=alt(num(x.value));});
   const all=S.h+S.t+S.f+S.a,pax=Math.max(1,num(T.pax)||1);
-  $('tAll').textContent=fm(all,ec);$('xAll').textContent=alt(all);
+  $('tAll').textContent=fm(all,ec);$('xAll').textContent=alt(all);$('fAll').textContent=fm(all,ec);$('xfAll').textContent=alt(all);
   [['H',S.h],['T',S.t],['F',S.f],['A',S.a]].forEach(([k,v])=>{$('t'+k).textContent=fm(v,ec);$('x'+k).textContent=alt(v);});
   $('pp').textContent='Per person ('+pax+'): '+fm(all/pax,ec)+(same?'':'  ·  '+alt(all/pax));}
 
@@ -298,6 +308,7 @@ function renderTable(){const T=cur;
     CATS.forEach(([k,lab])=>{
       h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span></td></tr>`;
       h+=d[k].map((it,j)=>`<tr><td></td><td colspan="2">${inp(i,k,j,'item',it.item,'Describe it',0,lab+' item')}</td><td>${inp(i,k,j,'cost',it.cost,'0',1,lab+' cost')}</td><td></td><td></td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');});
+    h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${d.d?' · '+esc(d.d):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
     return h;}).join('');
   totals();}
 
