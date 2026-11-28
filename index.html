@@ -406,21 +406,24 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
     DB.trips=[...map.values()].filter(t=>!(del[t.id]>=(t.updated||0))).sort((a,b)=>(b.created||0)-(a.created||0));
     DB.deleted=del;persistLocal();
     return {changedLocal:JSON.stringify(DB.trips)!==before,needsPush:JSON.stringify(DB.trips)!==JSON.stringify(R.trips||[])||JSON.stringify(del)!==JSON.stringify(R.deleted||{})};},
-  put(){return fetch(this.url(),{method:'PUT',headers:this.headers(true),keepalive:true,
+  put(keep){return fetch(this.url(),{method:'PUT',headers:this.headers(true),...(keep?{keepalive:true}:{}),
     body:JSON.stringify({message:'Update trips',content:enc(JSON.stringify({trips:DB.trips,deleted:DB.deleted},null,1)),branch:GH.branch,...(this.sha?{sha:this.sha}:{})})});},
   schedule(delay=2000){if(!this.token()){this.status();return;}clearTimeout(this.timer);this.show('Saving to GitHub…');this.timer=setTimeout(()=>{this.timer=null;this.run();},delay);},
-  flush(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.run();}},
-  async run(){if(!this.token())return;if(this.busy){this.again=true;return;}this.busy=true;
+  flush(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.run(true);}},
+  async poll(){if(this.busy||this.timer)return;try{const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();if(m.needsPush&&this.token())this.schedule(0);}catch(e){}},
+  async run(keep){if(!this.token())return;if(this.busy){this.again=true;return;}this.busy=true;
     try{if(!this.sha){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();}
-      let r=await this.put();
+      let r=await this.put(keep);
       if(r.status===409||r.status===422){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();r=await this.put();}
       if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
       const j=await r.json();this.sha=j.content&&j.content.sha;this.last=Date.now();this.err='';this.status();}
-    catch(e){if(e.status===401||e.status===403){this.err='GitHub refused the token, so changes are only on this device. Reconnect on the All trips page.';this.status();}
+    catch(e){if(e.status===401){this.err='Your GitHub token has expired or is wrong, so changes are only on this device. Reconnect on the All trips page.';this.status();}
+      else if(e.status===403||e.status===404){this.err='Your GitHub token can’t save to kavin-trip-planner. Make a new one with Contents set to Read and write, then reconnect.';this.status();}
       else{this.err='';this.show('Couldn’t reach GitHub. Trying again shortly.');setTimeout(()=>this.schedule(0),20000);}}
     finally{this.busy=false;if(this.again){this.again=false;this.schedule(500);}}}};
 function refreshView(){if(cur){const id=cur.id;cur=DB.trips.find(t=>t.id===id)||null;if(!cur){location.hash='';return;}const f=document.activeElement;if(f&&f.closest&&f.closest('#plan'))return;}route();}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();else Sync.poll();});
+setInterval(()=>{if(document.visibilityState==='visible')Sync.poll();},30000);
 window.addEventListener('pagehide',()=>Sync.flush());
 
 function syncUI(){const has=!!Sync.token();$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
@@ -430,7 +433,8 @@ $('tokForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('t
     const j=r.ok?await r.json():null;
     if(!j||!(j.permissions&&j.permissions.push)){er.textContent='That token can’t save to kavin-trip-planner. Check it has Contents set to Read and write.';return;}
     try{localStorage.setItem(TK,t);}catch(x){er.textContent='This browser won’t store the token.';return;}
-    $('tok').value='';Sync.err='';Sync.sha=null;syncUI();Sync.schedule(0);toast('Connected to GitHub');}
+    $('tok').value='';Sync.err='';Sync.sha=null;syncUI();Sync.show('Saving to GitHub…');await Sync.run();
+    if(Sync.last&&!Sync.err)toast('Connected. Your trips are saved to GitHub.');else{try{localStorage.removeItem(TK);}catch(x){}const msg=Sync.err||'Couldn’t save to GitHub with that token.';Sync.err='';syncUI();er.textContent=msg+' Nothing was changed.';}}
   catch(x){er.textContent='Couldn’t reach GitHub. Check your connection and try again.';}});
 $('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e){}Sync.err='';syncUI();toast('This device is disconnected from GitHub');});
 
