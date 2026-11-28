@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876374790,
+   "updated": 1795876378670,
    "days": [
     {
      "date": "2026-12-27",
@@ -125,6 +125,13 @@
        "v": 2,
        "meal": "Lunch",
        "place": "Explore ",
+       "pax": 2,
+       "price": 0
+      },
+      {
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Dugout coffee & brunch - Before checkout",
        "pax": 2,
        "price": 0
       }
