@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874106422,
+   "updated": 1795874134052,
    "days": [
     {
      "date": "2026-12-27",
@@ -111,7 +111,7 @@
      "t": [
       {
        "v": 2,
-       "from": "",
+       "from": "Shan",
        "to": "",
        "mode": "Taxi",
        "pax": 2,
