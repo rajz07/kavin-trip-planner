@@ -257,13 +257,24 @@
      "date": "2027-01-03",
      "d": "",
      "loc": "Hangzhou",
-     "s": [],
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "",
+       "platform": "Trip.com",
+       "status": "Not booked",
+       "rooms": 1,
+       "price": 0,
+       "n": 1
+      }
+     ],
      "t": [],
      "f": [],
      "a": []
     }
    ],
-   "updated": 1795859403687,
+   "updated": 1795859410454,
    "schema": 3
   }
  ],
