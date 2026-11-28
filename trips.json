@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876614020,
+   "updated": 1795876616928,
    "days": [
     {
      "date": "2026-12-27",
@@ -389,7 +389,7 @@
       },
       {
        "v": 2,
-       "name": "Sunset corridor to see the 7PM light-up",
+       "name": "Sunset corridor to see the 6PM light-up",
        "pax": 2,
        "price": 0,
        "h": 0,
