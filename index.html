@@ -123,6 +123,10 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 .aiform button{background:#d97757;color:#fff;border:none;font-weight:600}
 .aiforget{margin:0 16px 10px;align-self:flex-start;font-size:12px}
 .typing{color:var(--mute);font-size:13px}
+.chg{border:1px solid rgba(217,119,87,.5);background:rgba(217,119,87,.08);border-radius:12px;padding:10px 12px;font-size:13px}
+.chgh{font-weight:600;color:#e8a184;font-size:12px;margin-bottom:4px}.chg p{margin:0 0 6px}.chg ul{margin:0 0 8px;padding-left:18px}
+.chgb{display:flex;gap:8px}.chgb button{min-height:36px;font-size:13px}.chgb .ok{background:#d97757;color:#fff;border:none;font-weight:600}
+.chgs{font-size:12px;color:var(--mute)}
 .undo{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:12px;background:#f1efe9;color:#17181b;border-radius:12px;padding:6px 6px 6px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:calc(100% - 200px)}
 .undo button{min-height:36px;background:#17181b;color:#fff;border:none;font-weight:600;padding:0 14px}
 .undo button:hover{background:#2a2c30}
@@ -236,10 +240,17 @@ footer{font-size:12px}
  .undo{left:12px;right:12px;max-width:none;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px)}
  body{padding-bottom:84px}
  .title-in{font-size:26px}
+ input[type=date]{min-width:0;max-width:100%;display:block;padding:0 8px}
+ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+ input[type=date]::-webkit-calendar-picker-indicator{margin-left:2px;padding:0}
+ .form .two{grid-template-columns:minmax(0,1fr) 84px;gap:8px}
+ .dh{min-width:0}.dh input{max-width:none;width:100%;flex:1 1 auto}
+ .dayc tr.day{grid-template-columns:minmax(0,1fr) auto 28px}
  input,select,textarea,td input,.lb input,.lb select,.aiform textarea,.aih select{font-size:16px!important}
  .lb input,.lb select,td input{height:38px}
  .r2{grid-template-columns:62px minmax(0,1fr) 62px 62px}.r2.s{grid-template-columns:minmax(0,1fr) 62px 62px}.r2.f{grid-template-columns:62px minmax(0,1fr)}
 }
+@media(max-width:360px){.form .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -358,7 +369,7 @@ footer{font-size:12px}
   </form>
   <div id="aiLog" class="ailog" aria-live="polite"></div>
   <div id="aiSugg" class="aisugg"></div>
-  <form id="aiForm" class="aiform"><textarea id="aiIn" rows="2" placeholder="Ask about this trip…"></textarea><button id="aiSend" type="submit">Send</button></form>
+  <form id="aiForm" class="aiform"><textarea id="aiIn" rows="2" placeholder="Ask or tell it what to change…"></textarea><button id="aiSend" type="submit">Send</button></form>
   <button id="aiForget" type="button" class="linkbtn aiforget">Remove API key from this device</button>
 </aside>
 <div id="undo" class="undo" role="status" hidden><span id="undoTxt"></span><button id="undoBtn" type="button">Undo</button></div>
@@ -630,32 +641,80 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 /* ---------- Ask Claude ---------- */
 const AK='trip-ai-key',AM='trip-ai-model';
 const aiKey=()=>{try{return localStorage.getItem(AK)||'';}catch(e){return '';}};
-let aiMsgs=[],aiBusy=false;
+let aiView=[],aiHist=[],aiBusy=false;
 function tripForAI(T){const days=T.days.map((d,i)=>{const p=parts(d);return {day:i+1,date:d.date||d.d||'',weekday:d.date?wkD(d.date):'',location:d.loc,
-  stay:(d.s||[]).map(s=>({type:s.type,name:s.name,booked_on:s.platform,status:s.status,price_per_night:num(s.price),nights:num(s.n),rooms:roomsOf(s),total:itemTotal(s)})),
-  still_booked:covering(T,i).map(c=>({name:c.it.name,night:c.night,of:c.n})),
-  transport:d.t.map(x=>({from:x.from,to:x.to,mode:x.mode,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),journey_minutes:mins(x)})),
-  food:d.f.map(x=>({meal:x.meal,place:x.place,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x)})),
-  activities:d.a.map(x=>({name:x.name,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),minutes:mins(x)})),
+  stay:(d.s||[]).map((s,j)=>({item:j+1,type:s.type,name:s.name,booked_on:s.platform,status:s.status,price_per_night:num(s.price),nights:num(s.n),rooms:roomsOf(s),total:itemTotal(s)})),
+  still_booked_from_earlier_day:covering(T,i).map(c=>({name:c.it.name,night:c.night,of:c.n})),
+  transport:d.t.map((x,j)=>({item:j+1,from:x.from,to:x.to,mode:x.mode,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),journey_minutes:mins(x)})),
+  food:d.f.map((x,j)=>({item:j+1,meal:x.meal,place:x.place,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x)})),
+  activities:d.a.map((x,j)=>({item:j+1,name:x.name,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),minutes:mins(x)})),
   day_total:p.h+p.t+p.f+p.a};});
   return {trip:T.name,country:T.country,currency:T.cur,prices_entered_in:entryCode(T),rate:'1 MYR = '+T.rate+' '+T.cur,travellers:T.pax,trip_total:tripTotal(T),days};}
 function aiSystem(){const today=new Date().toISOString().slice(0,10);
   let s='You are a travel planning assistant inside a trip budget app used by a traveller from Malaysia. Today is '+today+'. Answer briefly and practically. When you give money amounts, show the trip currency and the MYR equivalent using the trip rate. Amounts in the data are what the traveller typed in; say clearly when something is your own estimate. If you are not sure about current prices, opening hours or schedules, say so and suggest how to check.';
-  if(cur)s+='\n\nThe traveller has this trip open (JSON):\n'+JSON.stringify(tripForAI(cur));
-  else s+='\n\nThe traveller is on the trip list. Trips: '+JSON.stringify(DB.trips.map(t=>({name:t.name,country:t.country,days:t.days.length,total_myr:Math.round(toHome(t,tripTotal(t)))})));
+  if(cur){s+='\n\nYou can change this trip with the edit_trip tool, but only when the traveller asks for a change. The traveller sees your proposed changes and taps Apply or Cancel, so do not claim a change is done until the tool result says it was applied. Days and items are numbered from 1 in the order shown. A stay is entered once on its check-in day with its number of nights; still_booked_from_earlier_day lines are worked out automatically from that stay, so to rename or change a hotel, edit the stay on its check-in day. Amounts are in '+entryCode(cur)+'.';
+    s+='\n\nThe traveller has this trip open (JSON):\n'+JSON.stringify(tripForAI(cur));}
+  else s+='\n\nThe traveller is on the trip list and has no trip open, so you cannot edit anything here. Trips: '+JSON.stringify(DB.trips.map(t=>({name:t.name,country:t.country,days:t.days.length,total_myr:Math.round(toHome(t,tripTotal(t)))})));
   return s;}
+const SECS={stay:'s',transport:'t',food:'f',activities:'a'},SECNAME={s:'Accommodation',t:'Transport',f:'Food',a:'Activities'};
+const FMAP={s:{type:'type',name:'name',booked_on:'platform',status:'status',price_per_night:'price',nights:'n',rooms:'rooms'},
+  t:{from:'from',to:'to',mode:'mode',pax:'pax',price_per_pax:'price',journey_minutes:'*min'},
+  f:{meal:'meal',place:'place',pax:'pax',price_per_pax:'price'},
+  a:{name:'name',pax:'pax',price_per_pax:'price',minutes:'*min'}};
+const ENUMS={type:STYPES,platform:PLATS,status:STATUS,mode:MODES,meal:MEALS};
+const EDIT_TOOL={name:'edit_trip',description:'Propose changes to the open trip. The traveller confirms before they apply.',
+  input_schema:{type:'object',properties:{
+    summary:{type:'string',description:'One short sentence describing the change for the traveller.'},
+    changes:{type:'array',items:{type:'object',properties:{
+      action:{type:'string',enum:['set','add','remove','add_day','remove_day']},
+      day:{type:'integer',description:'Day number from 1. For add_day, the new day goes after this day; omit to add at the end.'},
+      section:{type:'string',enum:['day','stay','transport','food','activities'],description:'Use day for date or location.'},
+      item:{type:'integer',description:'Item number from 1 within the section, for set and remove.'},
+      fields:{type:'object',description:'For set or add. day: date (YYYY-MM-DD), location. stay: type, name, booked_on, status, price_per_night, nights, rooms. transport: from, to, mode, pax, price_per_pax, journey_minutes. food: meal, place, pax, price_per_pax. activities: name, pax, price_per_pax, minutes. Allowed values: stay type '+STYPES.join('/')+'; booked_on '+PLATS.join('/')+'; status '+STATUS.join('/')+'; mode '+MODES.join('/')+'; meal '+MEALS.join('/')+'.'}},
+      required:['action']}}},required:['summary','changes']}};
+function setField(k,it,f,v,errs){const key=FMAP[k][f];if(!key){errs.push('unknown field '+f);return;}
+  if(key==='*min'){const t=Math.max(0,Math.round(num(v)));it.h=Math.floor(t/60);it.m=t%60;return;}
+  if(ENUMS[key]){const ok=ENUMS[key].find(o=>o.toLowerCase()===String(v).toLowerCase());if(!ok){errs.push(f+' must be one of '+ENUMS[key].join(', '));return;}it[key]=ok;return;}
+  it[key]=['price','pax','n','rooms'].includes(key)?Math.max(0,num(v)):String(v);}
+function describe(ch){const sec=ch.section||'',k=SECS[sec],f=ch.fields||{},fs=Object.entries(f).map(([a,b])=>a.replace(/_/g,' ')+' → '+b).join(', ');
+  if(ch.action==='add_day')return 'Add a day'+(ch.day?' after Day '+ch.day:' at the end')+(fs?' ('+fs+')':'');
+  if(ch.action==='remove_day')return 'Remove Day '+ch.day;
+  if(sec==='day')return 'Day '+ch.day+': '+fs;
+  const nm=k?SECNAME[k]:sec;
+  if(ch.action==='add')return 'Day '+ch.day+' · add '+nm.toLowerCase()+(fs?': '+fs:'');
+  if(ch.action==='remove')return 'Day '+ch.day+' · remove '+nm+' item '+ch.item;
+  return 'Day '+ch.day+' · '+nm+' item '+ch.item+': '+fs;}
+function applyChanges(T,changes){const errs=[],done=[];
+  (changes||[]).forEach(ch=>{const e=[];try{
+    if(ch.action==='add_day'){const at=ch.day?Math.min(T.days.length,Math.max(0,ch.day)):T.days.length,prev=T.days[at-1];
+      const d={date:prev&&prev.date?addD(prev.date,1):'',d:'',loc:prev?prev.loc:'',s:[],t:[],f:[],a:[]};const f=ch.fields||{};if(f.date&&pd(f.date))d.date=f.date;if(f.location!=null)d.loc=String(f.location);
+      if(!d.date)d.d='Day '+(at+1);T.days.splice(at,0,d);done.push(describe(ch));return;}
+    const d=T.days[(ch.day||0)-1];if(!d){e.push('there is no Day '+ch.day);throw 0;}
+    if(ch.action==='remove_day'){T.days.splice(ch.day-1,1);done.push(describe(ch));return;}
+    if(ch.section==='day'){const f=ch.fields||{};if(f.date!=null){if(pd(f.date))d.date=f.date;else e.push('date must be YYYY-MM-DD');}if(f.location!=null)d.loc=String(f.location);if(!e.length)done.push(describe(ch));throw 0;}
+    const k=SECS[ch.section];if(!k){e.push('unknown section '+ch.section);throw 0;}
+    if(!d[k])d[k]=[];
+    if(ch.action==='add'){const it=newItem(k,T.pax);Object.entries(ch.fields||{}).forEach(([f,v])=>setField(k,it,f,v,e));d[k].push(it);if(!e.length)done.push(describe(ch));throw 0;}
+    const it=d[k][(ch.item||0)-1];if(!it){e.push('Day '+ch.day+' has no '+SECNAME[k]+' item '+ch.item);throw 0;}
+    if(ch.action==='remove'){d[k].splice(ch.item-1,1);done.push(describe(ch));return;}
+    if(ch.action==='set'){Object.entries(ch.fields||{}).forEach(([f,v])=>setField(k,it,f,v,e));if(!e.length)done.push(describe(ch));throw 0;}
+    e.push('unknown action '+ch.action);}catch(x){if(x!==0)e.push(String(x&&x.message||x));}
+    if(e.length)errs.push(describe(ch)+' — '+e.join('; '));});
+  return {done,errs};}
 function mdLite(t){const e=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const out=[];let list=null;
   e.split(/\n/).forEach(line=>{const m=/^\s*(?:[-*•]|\d+\.)\s+(.*)$/.exec(line);if(m){if(!list){list=[];out.push(list);}list.push(m[1]);}else{list=null;const l=line.replace(/^#+\s*/,'');if(l.trim())out.push('<p>'+l+'</p>');}});
   return out.map(x=>Array.isArray(x)?'<ul>'+x.map(i=>'<li>'+i+'</li>').join('')+'</ul>':x).join('');}
-function aiRender(){const L=$('aiLog'),last=aiMsgs[aiMsgs.length-1];
-  L.innerHTML=aiMsgs.map(m=>m.role==='user'?`<div class="msg u">${esc(m.content)}</div>`:m.role==='error'?`<div class="msg e">${esc(m.content)}</div>`:`<div class="msg a">${mdLite(m.content)}</div>`).join('')+(aiBusy&&!(last&&last.role==='assistant'&&last.content)?'<div class="typing">Claude is thinking…</div>':'');
+function aiRender(){const L=$('aiLog'),last=aiView[aiView.length-1];
+  L.innerHTML=aiView.map((m,i)=>m.kind==='user'?`<div class="msg u">${esc(m.text)}</div>`:m.kind==='error'?`<div class="msg e">${esc(m.text)}</div>`:m.kind==='changes'?
+    `<div class="chg"><div class="chgh">Proposed change</div><p>${esc(m.summary||'')}</p><ul>${m.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${m.state==='pending'?`<div class="chgb"><button type="button" data-apply="${i}" class="ok">Apply</button><button type="button" data-cancel="${i}">Cancel</button></div>`:`<div class="chgs">${m.state==='applied'?'Applied'+(m.note?' · '+esc(m.note):''):'Cancelled'}</div>`}</div>`:
+    `<div class="msg a">${mdLite(m.text)}</div>`).join('')+(aiBusy&&!(last&&last.kind==='assistant'&&last.text)?'<div class="typing">Thinking…</div>':'');
   L.scrollTop=L.scrollHeight;
-  $('aiSugg').innerHTML=aiMsgs.length?'':(cur?['How much am I spending per day?','What haven’t I budgeted for yet?','Is my food budget realistic?','Suggest things to do near my hotels']:['Compare my trips','Ideas for my next trip']).map(q=>`<button type="button">${esc(q)}</button>`).join('');}
+  $('aiSugg').innerHTML=aiView.length?'':(cur?['How much am I spending per day?','What haven’t I budgeted for yet?','Add dinner on Day 1 for ¥80 per pax','Is my food budget realistic?']:['Compare my trips','Ideas for my next trip']).map(q=>`<button type="button">${esc(q)}</button>`).join('');}
 function aiUI(){const has=!!aiKey();$('aiKeyForm').hidden=has;$('aiForm').hidden=!has;$('aiForget').hidden=!has;$('aiLog').hidden=!has;$('aiSugg').hidden=!has;
   $('aiCtx').textContent=cur?'· '+cur.name:'· all trips';try{$('aiModel').value=localStorage.getItem(AM)||'claude-haiku-5-5';}catch(e){}aiRender();}
 function aiOpen(v){$('ai').hidden=!v;$('askBtn').setAttribute('aria-expanded',String(v));$('askBtn').hidden=v;if(v){aiUI();setTimeout(()=>{(aiKey()?$('aiIn'):$('aiKey')).focus();},50);}}
 $('askBtn').addEventListener('click',()=>aiOpen(true));$('aiClose').addEventListener('click',()=>aiOpen(false));
-$('aiClear').addEventListener('click',()=>{aiMsgs=[];aiRender();});
+$('aiClear').addEventListener('click',()=>{if(aiBusy)return;aiView=[];aiHist=[];aiRender();});
 $('aiModel').addEventListener('change',e=>{try{localStorage.setItem(AM,e.target.value);}catch(x){}});
 $('aiForget').addEventListener('click',()=>{try{localStorage.removeItem(AK);}catch(e){}aiUI();toast('API key removed from this device');});
 $('aiKeyForm').addEventListener('submit',e=>{e.preventDefault();const k=$('aiKey').value.trim();$('aiKeyErr').textContent='';
@@ -664,24 +723,45 @@ $('aiKeyForm').addEventListener('submit',e=>{e.preventDefault();const k=$('aiKey
 $('aiSugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('aiIn').value=b.textContent;aiAsk();}});
 $('aiIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiAsk();}});
 $('aiForm').addEventListener('submit',e=>{e.preventDefault();aiAsk();});
-async function aiAsk(){const q=$('aiIn').value.trim();if(!q||aiBusy)return;const key=aiKey();if(!key){aiUI();return;}
-  $('aiIn').value='';aiMsgs.push({role:'user',content:q});aiBusy=true;aiRender();
-  const history=aiMsgs.filter(m=>m.role==='user'||(m.role==='assistant'&&m.content)).slice(-12).map(m=>({role:m.role,content:m.content}));
+$('aiLog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.apply??b.dataset.cancel),m=aiView[i];if(!m||m.state!=='pending'||aiBusy)return;
+  let result;
+  if(b.dataset.apply!==undefined){if(!cur||cur.id!==m.tripId){m.state='cancelled';result='Not applied: the traveller is no longer on that trip.';}
+    else{const snap=JSON.parse(JSON.stringify(cur.days)),id=cur.id;const r=applyChanges(cur,m.changes);m.state='applied';
+      m.note=r.errs.length?r.errs.length+' could not be done':'';renderTable();save();
+      offerUndo('Applied Claude’s change',()=>{const T=DB.trips.find(t=>t.id===id);if(!T)return;T.days=snap;T.updated=Date.now();markDirty(id);if(cur&&cur.id===id){cur=T;renderTable();save();}else persist();});
+      result=(r.done.length?'Applied: '+r.done.join('; ')+'.':'Nothing was applied.')+(r.errs.length?' Could not do: '+r.errs.join('; ')+'.':'')+' The updated trip: '+JSON.stringify(tripForAI(cur));}}
+  else{m.state='cancelled';result='The traveller cancelled this change. Do not apply it.';}
+  aiHist.push({role:'user',content:[{type:'tool_result',tool_use_id:m.toolId,content:result}]});aiRender();aiCall();});
+function histForSend(){let h=aiHist.slice(-16);while(h.length&&!(h[0].role==='user'&&typeof h[0].content==='string'))h=h.slice(1);return h.length?h:aiHist.slice(-1);}
+async function aiAsk(){const q=$('aiIn').value.trim();if(!q||aiBusy)return;if(!aiKey()){aiUI();return;}
+  if(aiView.some(m=>m.kind==='changes'&&m.state==='pending')){toast('Apply or cancel the proposed change first.');return;}
+  $('aiIn').value='';aiView.push({kind:'user',text:q});aiHist.push({role:'user',content:q});aiCall();}
+async function aiCall(){const key=aiKey();aiBusy=true;aiRender();
   let model='claude-haiku-5-5';try{model=localStorage.getItem(AM)||model;}catch(e){}
-  const out={role:'assistant',content:''};
+  const out={kind:'assistant',text:''},blocks=[];let curBlock=null,stop='';
   try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model,max_tokens:1200,stream:true,system:aiSystem(),messages:history})});
+      body:JSON.stringify({model,max_tokens:1500,stream:true,system:aiSystem(),messages:histForSend(),...(cur?{tools:[EDIT_TOOL]}:{})})});
     if(!r.ok){let msg='';try{const j=await r.json();msg=(j&&j.error&&j.error.message)||'';}catch(x){}
       throw new Error(r.status===401?'Your API key was rejected. Remove it and paste it again.':/credit/i.test(msg)?'Your Anthropic account is out of credit. Top up at console.anthropic.com.':(r.status===429||r.status===529)?'Claude is busy right now. Try again in a moment.':(msg||'Claude couldn’t answer (error '+r.status+').'));}
-    aiMsgs.push(out);
+    aiView.push(out);
     const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
     for(;;){const {done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let k;
       while((k=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,k);buf=buf.slice(k+2);const line=ev.split('\n').find(l=>l.startsWith('data:'));if(!line)continue;
         let j;try{j=JSON.parse(line.slice(5));}catch(x){continue;}
-        if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'){out.content+=j.delta.text;aiRender();}
+        if(j.type==='content_block_start'){const cb=j.content_block||{};curBlock=cb.type==='tool_use'?{type:'tool_use',id:cb.id,name:cb.name,json:''}:{type:'text',text:''};blocks.push(curBlock);}
+        else if(j.type==='content_block_delta'&&j.delta){if(j.delta.type==='text_delta'){if(!curBlock){curBlock={type:'text',text:''};blocks.push(curBlock);}curBlock.text+=j.delta.text;out.text+=j.delta.text;aiRender();}
+          else if(j.delta.type==='input_json_delta'&&curBlock&&curBlock.type==='tool_use')curBlock.json+=j.delta.partial_json||'';}
+        else if(j.type==='content_block_stop')curBlock=null;
+        else if(j.type==='message_delta'&&j.delta&&j.delta.stop_reason)stop=j.delta.stop_reason;
         else if(j.type==='error')throw new Error((j.error&&j.error.message)||'Claude stopped with an error.');}}
-    if(!out.content)out.content='(No answer came back.)';}
-  catch(e){if(aiMsgs[aiMsgs.length-1]===out&&!out.content)aiMsgs.pop();aiMsgs.push({role:'error',content:e.message||'Couldn’t reach Claude. Check your connection.'});}
+    const content=blocks.map(b=>b.type==='tool_use'?{type:'tool_use',id:b.id,name:b.name,input:(()=>{try{return JSON.parse(b.json||'{}');}catch(x){return {};}})()}:{type:'text',text:b.text}).filter(b=>b.type!=='text'||b.text);
+    if(content.length)aiHist.push({role:'assistant',content});
+    if(!out.text)aiView.pop();
+    const tools=content.filter(b=>b.type==='tool_use');
+    tools.forEach(t=>{const inp=t.input||{};aiView.push({kind:'changes',toolId:t.id,tripId:cur&&cur.id,summary:inp.summary||'',changes:inp.changes||[],items:(inp.changes||[]).map(describe),state:'pending'});});
+    if(!tools.length&&!out.text)aiView.push({kind:'assistant',text:'(No answer came back.)'});}
+  catch(e){if(aiView[aiView.length-1]===out&&!out.text)aiView.pop();aiView.push({kind:'error',text:e.message||'Couldn’t reach Claude. Check your connection.'});
+    if(aiHist.length&&aiHist[aiHist.length-1].role==='user'&&typeof aiHist[aiHist.length-1].content==='string')aiHist.pop();}
   finally{aiBusy=false;aiRender();}}
 
 /* ---------- routing ---------- */
