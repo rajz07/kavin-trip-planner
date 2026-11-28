@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#17181b,#eceae6);--mute:light-dark(#5d6066,#a3a5a9);
+--line:light-dark(#e4e2de,#2a2d31);--line2:light-dark(#cfccc6,#3a3e43);
+--red:light-dark(#c4302b,#d9574d);--redbg:light-dark(#fbeceb,#3a1e1c);
+--jade:light-dark(#2d6b5e,#7cc4b2);--jadebg:light-dark(#e7f1ee,#17302a);
+--panel:light-dark(#f6f5f2,#1b1e21);--field:light-dark(#ffffff,#17191c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+h2{font-size:18px;font-weight:600;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+a{color:inherit}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:14px;min-height:44px}
+.back:hover{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-top:28px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.newtrip{background:var(--panel);border:none}
+.form{display:grid;gap:12px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:8px;height:44px;padding:0 10px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{min-height:34px;font-size:13px;padding:0 12px;border-radius:999px}
+.quick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{background:var(--panel)}
+button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+button.primary:hover{opacity:.9;background:var(--red)}
+button.danger{color:var(--red)}
+.ghost{border:none;background:transparent;min-height:36px;padding:0 8px;color:var(--mute)}
+.trips{display:grid;gap:10px}
+.trip{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}
+.trip:hover{border-color:var(--line2);background:var(--panel)}
+.trip .code{flex:none;width:52px;height:52px;border-radius:12px;background:var(--redbg);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.trip .nm{font-weight:600}
+.trip .meta{font-size:13px;color:var(--mute)}
+.trip .amt{margin-left:auto;text-align:right;white-space:nowrap;font-weight:500}
+.trip .amt small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line2);border-radius:14px;text-align:center}
+.backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:22px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.total{background:var(--red);color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.total .l{font-size:14px;opacity:.9}
+.total .big{font:400 clamp(34px,6vw,52px)/1 "DM Serif Display",Georgia,serif;white-space:nowrap}
+.total .alt{font-size:15px;opacity:.92;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cats div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}
+.cats b{display:block;font-weight:500;font-size:15px;white-space:nowrap}
+.cats small{font-size:12px;opacity:.9}
+.cats i{display:block;font-style:normal;font-size:12px;opacity:.9;white-space:nowrap}
+.x{font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.num .x{text-align:right}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.conv .eq{padding-bottom:12px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label.f{flex:1 1 110px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.linkbtn{border:none;background:none;padding:0;min-height:0;color:var(--jade);text-decoration:underline;font-size:13px}
+.title-in{font:400 clamp(30px,5vw,46px)/1.1 "DM Serif Display",Georgia,serif;border:none;background:transparent;height:auto;padding:0;border-bottom:1px dashed transparent;border-radius:0}
+.title-in:hover,.title-in:focus{border-bottom-color:var(--line2);outline:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 12px}
+.toolbar .st{font-size:13px;color:var(--mute);margin-left:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line2);background:var(--panel)}
+td{padding:4px 6px;vertical-align:top}
+td input{height:38px;font-size:15px}
+.num{text-align:right;white-space:nowrap;padding-top:12px}
+tr.day td{border-top:1px solid var(--line2);padding-top:12px}
+tr.day:first-child td{border-top:none}
+tr.day .dsub{font-weight:600;padding-top:20px}
+tr.cat td{padding:8px 6px 2px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 4px 3px 10px;border-radius:999px;margin-left:14px}
+.tag.t{background:var(--jadebg);color:var(--jade)}
+.tag.f{background:var(--redbg);color:var(--red)}
+.tag.a{background:var(--panel);color:var(--mute)}
+.tag button{min-height:24px;height:24px;width:24px;padding:0;border:none;background:transparent;color:inherit;border-radius:50%;font-size:16px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+footer{color:var(--mute);font-size:13px;margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<main id="home" class="band" hidden>
+  <h1>Trip budgets</h1>
+  <p class="sub">Pick a country to start a new trip, or open one you've already planned. Amounts are converted to ringgit as you go.</p>
+  <div class="grid2">
+    <section class="card newtrip">
+      <h2>Plan a new trip</h2>
+      <form class="form" id="newForm">
+        <div>
+          <label class="f" style="margin-bottom:6px">Popular</label>
+          <div class="quick" id="quick"></div>
+        </div>
+        <label class="f">Country<select id="nCountry" required></select></label>
+        <label class="f">Trip name<input id="nName" placeholder="Japan trip" maxlength="60"></label>
+        <div class="two">
+          <label class="f">First day<input id="nStart" type="date"></label>
+          <label class="f">Number of days<input id="nDays" type="number" min="1" max="60" step="1" value="5" inputmode="numeric"></label>
+        </div>
+        <label class="f">Travellers<input id="nPax" type="number" min="1" step="1" value="2" inputmode="numeric"></label>
+        <div class="err" id="nErr" role="alert"></div>
+        <button class="primary" type="submit">Create trip</button>
+      </form>
+    </section>
+    <section>
+      <h2>Your trips</h2>
+      <div class="trips" id="tripList"></div>
+      <div class="backup">
+        <span>Trips are saved in this browser.</span>
+        <button class="linkbtn" id="backupBtn" type="button">Download a backup</button>
+        <span>·</span>
+        <label class="linkbtn" style="cursor:pointer">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="plan" class="band" hidden>
+  <a class="back" href="#">← All trips</a>
+  <input class="title-in" id="pName" aria-label="Trip name">
+  <p class="sub" id="pMeta"></p>
+
+  <div class="top">
+    <div class="total" aria-live="polite">
+      <div>
+        <div class="l">Trip total</div>
+        <div class="big" id="tAll">0</div>
+        <div class="alt" id="xAll"></div>
+      </div>
+      <div class="cats">
+        <div><small>Hotels</small><b id="tH">0</b><i id="xH"></i></div>
+        <div><small>Transport</small><b id="tT">0</b><i id="xT"></i></div>
+        <div><small>Food</small><b id="tF">0</b><i id="xF"></i></div>
+        <div><small>Activities</small><b id="tA">0</b><i id="xA"></i></div>
+      </div>
+      <div class="alt" id="pp"></div>
+    </div>
+    <div class="card">
+      <h2 id="convTitle">Converter</h2>
+      <div class="conv" id="convBox">
+        <label class="f">MYR<input id="cHome" type="number" min="0" step="0.01" inputmode="decimal" value="100"></label>
+        <span class="eq">=</span>
+        <label class="f"><span id="cLocalLab">Local</span><input id="cLocal" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="f" id="rateWrap"><span id="rateLab">1 MYR =</span><input id="rate" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="f" id="entryWrap">Enter prices in<select id="entry"></select></label>
+        <label class="f">Travellers<input id="pax" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div>
+      <p class="hint" id="rateHint"></p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button id="dl" type="button">Download for Excel</button>
+    <button id="copy" type="button">Copy table</button>
+    <button id="del" type="button" class="danger">Delete trip</button>
+    <span class="st">Saved automatically on this device</span>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <colgroup><col style="width:12%"><col style="width:17%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup>
+      <thead><tr><th>Date</th><th>Location</th><th>Hotel</th><th>Price</th><th>Nights</th><th class="num" style="padding-top:10px">Subtotal</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+  <button id="addDay" type="button">+ Add day</button>
+  <footer>Each day's subtotal is the hotel (price × nights) plus that day's transport, food and activities.</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const HOME='MYR';
+const KEY='trip-budgets-v1';
+/* name, currency, rough MYR rate used until a live rate loads */
+const COUNTRIES=[
+['Australia','AUD',0.36],['Austria','EUR',0.21],['Bangladesh','BDT',28],['Brunei','BND',0.3],['Cambodia','KHR',960],['Canada','CAD',0.33],
+['China','CNY',1.65],['Czechia','CZK',5.2],['Denmark','DKK',1.55],['Egypt','EGP',11.5],['Finland','EUR',0.21],['France','EUR',0.21],
+['Germany','EUR',0.21],['Greece','EUR',0.21],['Hong Kong','HKD',1.8],['Hungary','HUF',85],['Iceland','ISK',30],['India','INR',20],
+['Indonesia','IDR',3800],['Ireland','EUR',0.21],['Italy','EUR',0.21],['Japan','JPY',35],['Jordan','JOD',0.17],['Laos','LAK',5100],
+['Macau','MOP',1.9],['Malaysia','MYR',1],['Maldives','MVR',3.7],['Morocco','MAD',2.2],['Myanmar','MMK',500],['Nepal','NPR',32],
+['Netherlands','EUR',0.21],['New Zealand','NZD',0.4],['Norway','NOK',2.4],['Philippines','PHP',13.5],['Portugal','EUR',0.21],['Qatar','QAR',0.86],
+['Saudi Arabia','SAR',0.89],['Singapore','SGD',0.3],['South Africa','ZAR',4.3],['South Korea','KRW',330],['Spain','EUR',0.21],['Sri Lanka','LKR',70],
+['Sweden','SEK',2.3],['Switzerland','CHF',0.19],['Taiwan','TWD',7.3],['Thailand','THB',7.7],['Turkey','TRY',9.5],['United Arab Emirates','AED',0.87],
+['United Kingdom','GBP',0.18],['United States','USD',0.24],['Vietnam','VND',6000]];
+const POPULAR=['Japan','Thailand','South Korea','China','Taiwan','Singapore','Indonesia','Vietnam'];
+const CATS=[['t','Transport'],['f','Food'],['a','Activities']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0;};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const M=x=>({item:x,cost:0});
+function fm(n,code){try{return new Intl.NumberFormat('en-MY',{style:'currency',currency:code,currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(Math.round(n));}catch(e){return code+' '+Math.round(n).toLocaleString('en-MY');}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600);}
+
+const SEED={id:'china-2026',name:'Shanghai, Hangzhou and Wangxian Valley',country:'China',cur:'CNY',rate:1.65,rateDate:'',entry:'local',pax:2,created:Date.now(),days:[
+{d:'Dec 28',loc:'Shanghai',hotel:'Jinjiang Inn',price:427,n:2,t:[M('Airport to hotel'),M('Train to Hangzhou')],f:[M('Meals')],a:[M('Xintiandi')]},
+{d:'Dec 29',loc:'Hangzhou',hotel:'Ssaw Boutique Hotel',price:335,n:4,t:[M('Train Shanghai to Hangzhou')],f:[M('Meals'),M('Hefang Street snacks')],a:[M('Xiaohe Street, West Lake sunset')]},
+{d:'Dec 30',loc:'Wangxian Valley',hotel:'Jianxiangu Homestay',price:224,n:1,t:[M('High speed train Hangzhou East to Shangrao'),M('Taxi Shangrao to Wangxian Valley')],f:[M('Meals')],a:[M('Wangxian Valley ticket')]},
+{d:'Dec 31',loc:'Hangzhou',hotel:'',price:0,n:1,t:[M('Taxi to Lingshan Mountain'),M('Train Shangrao to Hangzhou')],f:[M('Meals')],a:[M('Lingshan Mountain ticket and escalator'),M('Leifeng Pagoda ticket')]},
+{d:'Jan 1',loc:'Hangzhou',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[M('West Lake, Xiaohe Street, Matcha Lake')]},
+{d:'Jan 2',loc:'Shanghai',hotel:'Jinglai Boutique',price:651,n:3,t:[M('Train Hangzhou to Shanghai')],f:[M('Meals')],a:[]},
+{d:'Jan 3',loc:'Shanghai',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[]},
+{d:'Jan 4',loc:'Shanghai',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[]}]};
+
+let DB={trips:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.trips))DB=d;else DB={trips:[SEED]};}catch(e){DB={trips:[SEED]};}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+persist();
+
+/* ---------- money helpers for a trip ---------- */
+const entryCode=T=>T.entry==='home'?HOME:T.cur;
+const otherCode=T=>T.entry==='home'?T.cur:HOME;
+const rt=T=>num(T.rate)||1;
+const conv=(T,n)=>T.entry==='home'?n*rt(T):n/rt(T);
+const toHome=(T,n)=>T.entry==='home'?n:n/rt(T);
+const sumC=a=>a.reduce((s,x)=>s+num(x.cost),0);
+const parts=d=>({h:num(d.price)*num(d.n),t:sumC(d.t),f:sumC(d.f),a:sumC(d.a)});
+const tripTotal=T=>T.days.reduce((s,d)=>{const p=parts(d);return s+p.h+p.t+p.f+p.a;},0);
+const sameCur=T=>T.cur===HOME;
+
+async function liveRate(code){if(code===HOME)return 1;
+  try{const r=await fetch('https://open.er-api.com/v6/latest/'+HOME);const j=await r.json();const v=j&&j.rates&&j.rates[code];return v?+v:null;}catch(e){return null;}}
+
+/* ---------- home view ---------- */
+const sel=$('nCountry');
+sel.innerHTML='<option value="">Choose a country</option>'+COUNTRIES.map(c=>`<option value="${esc(c[0])}">${esc(c[0])} (${esc(c[1])})</option>`).join('');
+$('quick').innerHTML=POPULAR.map(n=>`<button type="button" data-c="${esc(n)}">${esc(n)}</button>`).join('');
+function pickCountry(n){sel.value=n;const nm=$('nName');if(!nm.dataset.touched)nm.value=n?n+' trip':'';
+  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',b.dataset.c===n));$('nErr').textContent='';}
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickCountry(b.dataset.c);});
+sel.addEventListener('change',()=>pickCountry(sel.value));
+$('nName').addEventListener('input',e=>{e.target.dataset.touched=e.target.value?'1':'';});
+
+function dayLabels(start,count){const out=[];let dt=start?new Date(start+'T00:00:00'):null;
+  for(let i=0;i<count;i++){out.push(dt?dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace(/(\d+) (\w+)/,'$2 $1'):'Day '+(i+1));if(dt)dt.setDate(dt.getDate()+1);}return out;}
+
+$('newForm').addEventListener('submit',async e=>{e.preventDefault();
+  const c=COUNTRIES.find(x=>x[0]===sel.value);if(!c){$('nErr').textContent='Choose a country first.';sel.focus();return;}
+  const days=Math.min(60,Math.max(1,Math.round(num($('nDays').value))||1));
+  const T={id:uid(),name:$('nName').value.trim()||c[0]+' trip',country:c[0],cur:c[1],rate:c[2],rateDate:'',entry:'local',pax:Math.max(1,Math.round(num($('nPax').value))||1),created:Date.now(),
+    days:dayLabels($('nStart').value,days).map((d,i)=>({d,loc:'',hotel:'',price:0,n:i===days-1?0:1,t:[],f:[M('Meals')],a:[]}))};
+  DB.trips.unshift(T);persist();location.hash='trip-'+T.id;
+  const v=await liveRate(T.cur);if(v){T.rate=Math.round(v*10000)/10000;T.rateDate=new Date().toISOString().slice(0,10);persist();if(cur&&cur.id===T.id)openTrip(T.id);}});
+
+function renderHome(){const L=$('tripList');
+  if(!DB.trips.length){L.innerHTML='<div class="empty">No trips yet. Pick a country to plan your first one.</div>';return;}
+  L.innerHTML=DB.trips.map(T=>{const tot=tripTotal(T),first=T.days[0]?.d||'',last=T.days[T.days.length-1]?.d||'';
+    return `<a class="trip" href="#trip-${esc(T.id)}"><span class="code">${esc(T.cur)}</span><span><span class="nm">${esc(T.name)}</span><br><span class="meta">${esc(T.country)} · ${T.days.length} days${first?' · '+esc(first)+(last&&last!==first?' to '+esc(last):''):''}</span></span><span class="amt">${esc(fm(toHome(T,tot),HOME))}<small>${sameCur(T)?'':esc(fm(T.entry==='home'?tot*rt(T):tot,T.cur))}</small></span></a>`;}).join('');}
+
+$('backupBtn').addEventListener('click',()=>{const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});dlBlob(b,'trip-budgets-backup.json');});
+$('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.trips))throw 0;
+    const ids=new Set(DB.trips.map(t=>t.id));let n=0;d.trips.forEach(t=>{if(t&&t.id&&Array.isArray(t.days)){if(ids.has(t.id))DB.trips=DB.trips.filter(x=>x.id!==t.id);DB.trips.push(t);n++;}});
+    persist();renderHome();toast(n+' trip'+(n===1?'':'s')+' restored');}catch(err){toast('That file isn’t a trip backup.');}
+  e.target.value='';});
+
+function dlBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+
+/* ---------- trip view ---------- */
+let cur=null;
+const save=()=>{persist();};
+function totals(){const T=cur;let S={h:0,t:0,f:0,a:0};const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
+  const alt=v=>same?'':'≈ '+fm(conv(T,v),oc);
+  T.days.forEach((d,i)=>{const p=parts(d);for(const k in S)S[k]+=p[k];const s=p.h+p.t+p.f+p.a,c=$('sub'+i),cx=$('xsub'+i);if(c)c.textContent=fm(s,ec);if(cx)cx.textContent=alt(s);});
+  document.querySelectorAll('#tb input[data-k="price"],#tb input[data-k="cost"]').forEach(x=>{const el=x.nextElementSibling;if(el&&el.classList.contains('x'))el.textContent=alt(num(x.value));});
+  const all=S.h+S.t+S.f+S.a,pax=Math.max(1,num(T.pax)||1);
+  $('tAll').textContent=fm(all,ec);$('xAll').textContent=alt(all);
+  [['H',S.h],['T',S.t],['F',S.f],['A',S.a]].forEach(([k,v])=>{$('t'+k).textContent=fm(v,ec);$('x'+k).textContent=alt(v);});
+  $('pp').textContent='Per person ('+pax+'): '+fm(all/pax,ec)+(same?'':'  ·  '+alt(all/pax));}
+
+function inp(i,c,j,k,v,ph,isNum,label){return `<input data-i="${i}" data-c="${c}" data-j="${j}" data-k="${k}" ${isNum?'type="number" min="0" step="any" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(ph)}" aria-label="${esc(label)}">${k==='price'||k==='cost'?'<div class="x"></div>':''}`;}
+function renderTable(){const T=cur;
+  $('tb').innerHTML=T.days.map((d,i)=>{
+    let h=`<tr class="day"><td>${inp(i,'',0,'d',d.d,'Day '+(i+1),0,'Date')}</td><td>${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td>${inp(i,'',0,'hotel',d.hotel,'Hotel name',0,'Hotel')}</td><td>${inp(i,'',0,'price',d.price,'0',1,'Hotel price per night')}</td><td>${inp(i,'',0,'n',d.n,'1',1,'Nights').replace('<div class="x"></div>','')}</td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
+    CATS.forEach(([k,lab])=>{
+      h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span></td></tr>`;
+      h+=d[k].map((it,j)=>`<tr><td></td><td colspan="2">${inp(i,k,j,'item',it.item,'Describe it',0,lab+' item')}</td><td>${inp(i,k,j,'cost',it.cost,'0',1,lab+' cost')}</td><td></td><td></td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');});
+    return h;}).join('');
+  totals();}
+
+function rateUI(){const T=cur,same=sameCur(T);
+  $('convTitle').textContent=same?'Currency':'MYR to '+T.cur+' converter';
+  $('convBox').hidden=same;$('rateWrap').hidden=same;$('entryWrap').hidden=same;
+  $('cLocalLab').textContent=T.cur;$('rateLab').textContent='1 MYR in '+T.cur;$('rate').value=T.rate;
+  $('entry').innerHTML=`<option value="local">${esc(T.cur)}</option><option value="home">MYR</option>`;$('entry').value=T.entry;
+  $('pax').value=T.pax;
+  $('rateHint').innerHTML=same?'Prices are in ringgit.':(T.rateDate?'Rate from '+esc(T.rateDate)+'. ':'Estimated rate. ')+'<button class="linkbtn" id="refresh" type="button">Get today’s rate</button>';
+  const r=$('refresh');if(r)r.onclick=async()=>{r.textContent='Checking…';const v=await liveRate(T.cur);
+    if(v){T.rate=Math.round(v*10000)/10000;T.rateDate=new Date().toISOString().slice(0,10);save();rateUI();convHome();totals();toast('Rate updated');}else{r.textContent='Get today’s rate';toast('Couldn’t reach the rate service. Enter the rate yourself.');}};
+  convHome();}
+const r2=n=>Math.round(n*100)/100;
+function convHome(){const v=$('cHome').value;$('cLocal').value=v===''?'':r2(num(v)*rt(cur));}
+function convLocal(){const v=$('cLocal').value;$('cHome').value=v===''?'':r2(num(v)/rt(cur));}
+
+function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){location.hash='';return;}
+  cur=T;$('home').hidden=true;$('plan').hidden=false;document.title=T.name+' · Trip budget';
+  $('pName').value=T.name;$('pMeta').textContent=T.country+' · '+T.days.length+' days · prices in '+T.cur+(sameCur(T)?'':', with MYR shown below');
+  $('err').textContent='';rateUI();renderTable();window.scrollTo(0,0);}
+
+$('pName').addEventListener('input',e=>{cur.name=e.target.value;save();});
+$('tb').addEventListener('input',e=>{const x=e.target;if(!x.dataset.k)return;const d=cur.days[+x.dataset.i];
+  const tgt=x.dataset.c?d[x.dataset.c][+x.dataset.j]:d;tgt[x.dataset.k]=x.type==='number'?(x.value===''?0:num(x.value)):x.value;$('err').textContent='';totals();save();});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.delDay!==undefined){cur.days.splice(+b.dataset.delDay,1);renderTable();save();return;}
+  if(b.dataset.del!==undefined){cur.days[+b.dataset.del][b.dataset.c].splice(+b.dataset.j,1);renderTable();save();return;}
+  if(b.dataset.add!==undefined){const i=+b.dataset.add,c=b.dataset.c,arr=cur.days[i][c],l=arr[arr.length-1];
+    if(l&&!String(l.item).trim()){$('err').textContent='Fill in the last item first.';return;}
+    arr.push(M(''));renderTable();save();const ins=document.querySelectorAll(`input[data-i="${i}"][data-c="${c}"][data-k="item"]`);ins[ins.length-1].focus();}});
+$('addDay').addEventListener('click',()=>{cur.days.push({d:'Day '+(cur.days.length+1),loc:'',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[]});renderTable();save();});
+$('rate').addEventListener('input',e=>{const v=num(e.target.value);if(v>0){cur.rate=v;cur.rateDate='';convHome();totals();save();}});
+$('entry').addEventListener('change',e=>{cur.entry=e.target.value;totals();save();});
+$('pax').addEventListener('input',e=>{cur.pax=Math.max(1,Math.round(num(e.target.value))||1);totals();save();});
+$('cHome').addEventListener('input',convHome);$('cLocal').addEventListener('input',convLocal);
+let delArm=0;
+$('del').addEventListener('click',()=>{const b=$('del');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete trip';},4000);return;}
+  DB.trips=DB.trips.filter(t=>t.id!==cur.id);save();cur=null;location.hash='';toast('Trip deleted');});
+
+function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
+  const head=['Date','Location','Hotel','Category','Item','Price per night','Nights','Amount ('+ec+')'];if(!same)head.push('Amount ('+oc+')');
+  const rows=[head],add=(r,v)=>{r.push(r2(v));if(!same)r.push(r2(conv(T,v)));rows.push(r);};
+  T.days.forEach(d=>{const p=parts(d);add([d.d,d.loc,d.hotel,'Hotel',d.hotel,num(d.price),num(d.n)],p.h);
+    CATS.forEach(([k,lab])=>d[k].forEach(it=>add([d.d,d.loc,'',lab,it.item,'',''],num(it.cost))));
+    add(['','','','Day subtotal','','',''],p.h+p.t+p.f+p.a);});
+  const all=tripTotal(T);rows.push([]);add(['','','','Trip total','','',''],all);add(['','','','Per person ('+T.pax+')','','',''],all/T.pax);
+  if(!same)rows.push(['','','','Rate','1 MYR = '+T.rate+' '+T.cur]);
+  return rows.map(r=>r.map(q).join(',')).join('\r\n');}
+$('dl').addEventListener('click',()=>dlBlob(new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),(cur.name||'trip').replace(/[^\w-]+/g,'-').toLowerCase()+'-budget.csv'));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().replace(/,/g,'\t'));toast('Copied. Paste into Excel or Google Sheets.');}catch(e){toast('Copying was blocked.');}});
+
+/* ---------- routing ---------- */
+function route(){const m=location.hash.match(/^#trip-(.+)$/);
+  if(m)openTrip(decodeURIComponent(m[1]));
+  else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Trip budget';renderHome();}}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
