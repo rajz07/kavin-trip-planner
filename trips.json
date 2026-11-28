@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795873122536,
+   "updated": 1795873147022,
    "days": [
     {
      "date": "2026-12-27",
@@ -50,13 +50,6 @@
      "s": [],
      "t": [],
      "f": [
-      {
-       "v": 2,
-       "meal": "Breakfast",
-       "place": "Dugout Coffee & Brunch - The bund (Opens 8AM)",
-       "pax": 2,
-       "price": 0
-      },
       {
        "v": 2,
        "meal": "Breakfast",
