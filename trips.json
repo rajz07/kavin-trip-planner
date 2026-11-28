@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874676669,
+   "updated": 1795874687319,
    "days": [
     {
      "date": "2026-12-27",
@@ -176,7 +176,7 @@
       {
        "v": 2,
        "from": "hangzhou",
-       "to": "",
+       "to": "Wangxian Valley",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
