@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876942253,
+   "updated": 1795876948475,
    "days": [
     {
      "date": "2026-12-27",
@@ -366,14 +366,6 @@
       {
        "v": 2,
        "name": "Yu yuen Bazaar at night",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      },
-      {
-       "v": 2,
-       "name": "Wukang road",
        "pax": 2,
        "price": 0,
        "h": 0,
