@@ -322,7 +322,7 @@ function renderTable(){const T=cur;
     let h=`<tr class="day"><td>${inp(i,'',0,'d',d.d,'Day '+(i+1),0,'Date')}</td><td>${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td>${inp(i,'',0,'hotel',d.hotel,'Hotel name',0,'Hotel')}</td><td>${inp(i,'',0,'price',d.price,'0',1,'Hotel price per night')}</td><td>${inp(i,'',0,'n',d.n,'1',1,'Nights').replace('<div class="x"></div>','')}</td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
     CATS.forEach(([k,lab])=>{
       h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span></td></tr>`;
-      h+=d[k].map((it,j)=>`<tr><td></td><td colspan="2">${inp(i,k,j,'item',it.item,'Describe it',0,lab+' item')}</td><td>${inp(i,k,j,'cost',it.cost,'0',1,lab+' cost')}</td><td></td><td></td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');});
+      h+=d[k].map((it,j)=>`<tr><td></td><td colspan="2">${inp(i,k,j,'item',it.item,'Describe it',0,lab+' item')}</td><td>${inp(i,k,j,'cost',it.cost,'0',1,lab+' cost')}</td>${k==='t'?`<td colspan="2">${inp(i,k,j,'time',it.time||'','Time taken, e.g. 45 min',0,'Time taken')}</td>`:'<td></td><td></td>'}<td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');});
     h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${d.d?' · '+esc(d.d):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
     return h;}).join('');
   totals();}
@@ -366,12 +366,12 @@ $('del').addEventListener('click',()=>{const b=$('del');if(Date.now()-delArm>400
 
 function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
-  const head=['Date','Location','Hotel','Category','Item','Price per night','Nights','Amount ('+ec+')'];if(!same)head.push('Amount ('+oc+')');
+  const head=['Date','Location','Hotel','Category','Item','Price per night','Nights','Time taken','Amount ('+ec+')'];if(!same)head.push('Amount ('+oc+')');
   const rows=[head],add=(r,v)=>{r.push(r2(v));if(!same)r.push(r2(conv(T,v)));rows.push(r);};
-  T.days.forEach(d=>{const p=parts(d);add([d.d,d.loc,d.hotel,'Hotel',d.hotel,num(d.price),num(d.n)],p.h);
-    CATS.forEach(([k,lab])=>d[k].forEach(it=>add([d.d,d.loc,'',lab,it.item,'',''],num(it.cost))));
-    add(['','','','Day subtotal','','',''],p.h+p.t+p.f+p.a);});
-  const all=tripTotal(T);rows.push([]);add(['','','','Trip total','','',''],all);add(['','','','Per person ('+T.pax+')','','',''],all/T.pax);
+  T.days.forEach(d=>{const p=parts(d);add([d.d,d.loc,d.hotel,'Hotel',d.hotel,num(d.price),num(d.n),''],p.h);
+    CATS.forEach(([k,lab])=>d[k].forEach(it=>add([d.d,d.loc,'',lab,it.item,'','',it.time||''],num(it.cost))));
+    add(['','','','Day subtotal','','','',''],p.h+p.t+p.f+p.a);});
+  const all=tripTotal(T);rows.push([]);add(['','','','Trip total','','','',''],all);add(['','','','Per person ('+T.pax+')','','','',''],all/T.pax);
   if(!same)rows.push(['','','','Rate','1 MYR = '+T.rate+' '+T.cur]);
   return rows.map(r=>r.map(q).join(',')).join('\r\n');}
 $('dl').addEventListener('click',()=>dlBlob(new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),(cur.name||'trip').replace(/[^\w-]+/g,'-').toLowerCase()+'-budget.csv'));
