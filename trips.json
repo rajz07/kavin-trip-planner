@@ -14,9 +14,6 @@
     {
      "d": "Dec 28",
      "loc": "Shanghai",
-     "hotel": "Jinjiang Inn",
-     "price": 427,
-     "n": 2,
      "t": [
       {
        "v": 2,
@@ -38,15 +35,33 @@
        "price": 0,
        "h": 0,
        "m": 0
+      },
+      {
+       "v": 2,
+       "name": "",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
-     ]
+     ],
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "Jinjiang Inn",
+       "platform": "",
+       "status": "Booked",
+       "rooms": 1,
+       "price": 427,
+       "n": 2
+      }
+     ],
+     "date": "2026-12-28"
     },
     {
      "d": "Dec 29",
      "loc": "Hangzhou",
-     "hotel": "Ssaw Boutique Hotel",
-     "price": 335,
-     "n": 4,
      "t": [
       {
        "v": 2,
@@ -84,14 +99,24 @@
        "h": 0,
        "m": 0
       }
-     ]
+     ],
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "Ssaw Boutique Hotel",
+       "platform": "",
+       "status": "Booked",
+       "rooms": 1,
+       "price": 335,
+       "n": 4
+      }
+     ],
+     "date": "2026-12-29"
     },
     {
      "d": "Dec 30",
      "loc": "Wangxian Valley",
-     "hotel": "Jianxiangu Homestay",
-     "price": 224,
-     "n": 1,
      "t": [
       {
        "v": 2,
@@ -132,14 +157,24 @@
        "h": 0,
        "m": 0
       }
-     ]
+     ],
+     "s": [
+      {
+       "v": 2,
+       "type": "Homestay",
+       "name": "Jianxiangu Homestay",
+       "platform": "",
+       "status": "Booked",
+       "rooms": 1,
+       "price": 224,
+       "n": 1
+      }
+     ],
+     "date": "2026-12-30"
     },
     {
      "d": "Dec 31",
      "loc": "Hangzhou",
-     "hotel": "",
-     "price": 0,
-     "n": 1,
      "t": [
       {
        "v": 2,
@@ -188,14 +223,13 @@
        "h": 0,
        "m": 0
       }
-     ]
+     ],
+     "s": [],
+     "date": "2026-12-31"
     },
     {
      "d": "Jan 1",
      "loc": "Hangzhou",
-     "hotel": "",
-     "price": 0,
-     "n": 1,
      "t": [],
      "f": [
       {
@@ -215,14 +249,13 @@
        "h": 0,
        "m": 0
       }
-     ]
+     ],
+     "s": [],
+     "date": "2027-01-01"
     },
     {
      "d": "Jan 2",
      "loc": "Shanghai",
-     "hotel": "Jinglai Boutique",
-     "price": 651,
-     "n": 3,
      "t": [
       {
        "v": 2,
@@ -244,11 +277,24 @@
        "price": 0
       }
      ],
-     "a": []
+     "a": [],
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "Jinglai Boutique",
+       "platform": "",
+       "status": "Booked",
+       "rooms": 1,
+       "price": 651,
+       "n": 3
+      }
+     ],
+     "date": "2027-01-02"
     }
    ],
-   "updated": 1795856990447,
-   "schema": 2
+   "updated": 1795858486889,
+   "schema": 3
   }
  ],
  "deleted": {
