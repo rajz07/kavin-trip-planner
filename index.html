@@ -193,6 +193,47 @@ tr.dtot .lab{font-size:13px}tr.dtot .lab small{font-size:11px}
 .toolbar .st{font-size:12px}
 #fab{font-size:14px;min-height:48px}
 footer{font-size:12px}
+
+/* phone layout: each day becomes a stacked card */
+@media(max-width:640px){
+ .band{padding:18px 12px}
+ .sheet{min-width:0}.hdw{display:none}
+ .scroll{overflow:visible}
+ .dayc{padding:10px 10px 6px;border-radius:14px;margin-bottom:12px}
+ .dayc table,.dayc tbody,.dayc tr,.dayc td,.ttot table,.ttot tbody,.ttot tr,.ttot td{display:block;width:auto}
+ .dayc colgroup,.ttot colgroup{display:none}
+ .dayc td:empty,.ttot td:empty{display:none}
+ .dayc tr{position:relative}
+ .dayc tr.day{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"date tot del" "wd wd wd" "loc loc loc";gap:4px 8px;align-items:center}
+ .dayc tr.day td{padding:0}
+ .dayc tr.day td:nth-child(1){grid-area:date}.dayc tr.day td:nth-child(2){grid-area:wd}.dayc tr.day td:nth-child(3){grid-area:loc}
+ .dayc tr.day td.dsub{grid-area:tot;padding:0}.dayc tr.day td:last-child{grid-area:del}
+ .dayc .wd{padding:0 2px}
+ .dh input{max-width:170px}
+ .dayc tr.cat td{padding:12px 0 4px}.tag{margin-left:0}
+ .csum{font-size:11px}
+ .dayc td.itm{padding:10px 30px 10px 0;border-top:1px solid var(--tintb)}
+ .dayc tr:has(td.itm)>td:last-child{position:absolute;top:6px;right:-4px;padding:0}
+ .r1.t{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)}.r1.t>label:last-child{grid-column:1/-1}
+ .r1.s{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r1.s>label:nth-child(2){grid-column:1/-1;order:-1}
+ .r1.f{grid-template-columns:110px minmax(0,1fr)}
+ .r2{grid-template-columns:58px minmax(0,1fr) 58px 58px}
+ .r2.f{grid-template-columns:58px minmax(0,1fr)}
+ .r2.s{grid-template-columns:minmax(0,1fr) 58px 58px}
+ .r2 .pp{grid-column:1/-1;order:9;padding:2px 0 0;white-space:normal}
+ .dayc tr.dtot{display:flex;justify-content:space-between;gap:10px;margin:8px -10px -6px;padding:10px 12px;background:rgba(0,0,0,.22);border-radius:0 0 13px 13px}
+ .dayc tr.dtot td{background:none!important;padding:0;border:none}
+ .dayc.col tr.dtot{margin-top:8px}
+ .ttot{padding:10px 12px}.ttot tr{display:flex;justify-content:space-between;align-items:center}.ttot td{padding:0}
+ .toolbar{gap:6px}.toolbar button{flex:1 1 auto}.toolbar .st{flex-basis:100%;margin-left:0}
+ .top{gap:12px}.total{padding:16px}.card{padding:14px}
+ body{padding-bottom:132px}
+ #fab{min-height:42px;padding:0 14px;font-size:13px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+ #askBtn{min-height:42px;padding:0 14px;font-size:13px;left:12px;right:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+ .undo{left:12px;right:12px;max-width:none;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px)}
+ body{padding-bottom:84px}
+ .title-in{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -297,9 +338,9 @@ footer{font-size:12px}
   <button id="addDay" type="button">+ Add day</button>
   <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
-<button id="askBtn" type="button" aria-controls="ai" aria-expanded="false">Ask Claude</button>
-<aside id="ai" class="ai" hidden aria-label="Ask Claude">
-  <header class="aih"><b>Ask Claude</b><span id="aiCtx" class="aictx"></span>
+<button id="askBtn" type="button" aria-controls="ai" aria-expanded="false">Ask AI</button>
+<aside id="ai" class="ai" hidden aria-label="Ask AI">
+  <header class="aih"><b>Ask AI</b><span id="aiCtx" class="aictx"></span>
     <select id="aiModel" aria-label="Model"><option value="claude-haiku-5-5">Haiku 5.5 · cheapest</option><option value="claude-sonnet-5-5">Sonnet 5.5 · smarter</option></select>
     <button id="aiClear" type="button" class="ghost" title="Clear chat">Clear</button><button id="aiClose" type="button" class="ghost" aria-label="Close">✕</button></header>
   <form id="aiKeyForm" class="aikey" hidden>
