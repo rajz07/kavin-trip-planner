@@ -252,48 +252,9 @@
      ],
      "s": [],
      "date": "2027-01-02"
-    },
-    {
-     "d": "Jan 2",
-     "loc": "Shanghai",
-     "t": [
-      {
-       "v": 2,
-       "from": "Train Hangzhou to Shanghai",
-       "to": "",
-       "mode": "Train",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      }
-     ],
-     "f": [
-      {
-       "v": 2,
-       "meal": "Lunch",
-       "place": "Meals",
-       "pax": 2,
-       "price": 0
-      }
-     ],
-     "a": [],
-     "s": [
-      {
-       "v": 2,
-       "type": "Hotel",
-       "name": "Jinglai Boutique",
-       "platform": "",
-       "status": "Booked",
-       "rooms": 1,
-       "price": 651,
-       "n": 3
-      }
-     ],
-     "date": "2027-01-03"
     }
    ],
-   "updated": 1795858763106,
+   "updated": 1795859189339,
    "schema": 3
   }
  ],
