@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875178606,
+   "updated": 1795875185490,
    "days": [
     {
      "date": "2026-12-27",
@@ -242,7 +242,7 @@
       },
       {
        "v": 2,
-       "from": "",
+       "from": "Shangrao Station",
        "to": "",
        "mode": "Taxi",
        "pax": 2,
