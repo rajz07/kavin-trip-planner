@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876258302,
+   "updated": 1795876313858,
    "days": [
     {
      "date": "2026-12-27",
@@ -149,6 +149,14 @@
       {
        "v": 2,
        "name": "He fang steet at night",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
+      },
+      {
+       "v": 2,
+       "name": "",
        "pax": 2,
        "price": 0,
        "h": 0,
