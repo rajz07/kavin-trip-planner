@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875855127,
+   "updated": 1795875862232,
    "days": [
     {
      "date": "2026-12-27",
@@ -272,7 +272,7 @@
       {
        "v": 2,
        "from": "Jinjiang Station",
-       "to": "",
+       "to": "Qingshan Lake Station",
        "mode": "Train",
        "pax": 1,
        "price": 200,
