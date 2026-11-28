@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872003797,
+   "updated": 1795872019957,
    "days": [
     {
      "date": "2026-12-27",
@@ -73,7 +73,7 @@
        "platform": "Agoda",
        "status": "Booked",
        "rooms": 1,
-       "price": 0,
+       "price": 225,
        "n": 1
       }
      ],
