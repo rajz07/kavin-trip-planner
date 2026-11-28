@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876621770,
+   "updated": 1795876627512,
    "days": [
     {
      "date": "2026-12-27",
@@ -365,6 +365,14 @@
       },
       {
        "v": 2,
+       "name": "The Bund - Sunset corridor to see the 6PM light-up",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
+      },
+      {
+       "v": 2,
        "name": "Yu yuen Bazaar at night",
        "pax": 2,
        "price": 0,
@@ -382,14 +390,6 @@
       {
        "v": 2,
        "name": "The Bund",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      },
-      {
-       "v": 2,
-       "name": "The Bund - Sunset corridor to see the 6PM light-up",
        "pax": 2,
        "price": 0,
        "h": 0,
