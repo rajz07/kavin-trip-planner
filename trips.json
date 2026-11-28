@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872001731,
+   "updated": 1795872003797,
    "days": [
     {
      "date": "2026-12-27",
@@ -71,7 +71,7 @@
        "type": "Homestay",
        "name": "Jianxiangu",
        "platform": "Agoda",
-       "status": "Not booked",
+       "status": "Booked",
        "rooms": 1,
        "price": 0,
        "n": 1
