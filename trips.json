@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876042269,
+   "updated": 1795876047225,
    "days": [
     {
      "date": "2026-12-27",
@@ -304,7 +304,7 @@
        "v": 2,
        "name": "Lei feng pagoda",
        "pax": 2,
-       "price": 0,
+       "price": 40,
        "h": 0,
        "m": 0
       }
