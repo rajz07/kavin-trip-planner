@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871937578,
+   "updated": 1795871940254,
    "days": [
     {
      "date": "2026-12-27",
@@ -54,7 +54,7 @@
        "status": "Paid",
        "rooms": 1,
        "price": 335,
-       "n": 1
+       "n": 4
       }
      ],
      "t": [],
