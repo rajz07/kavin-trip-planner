@@ -453,7 +453,7 @@ function renderTable(){const T=cur;
       h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span><span class="csum" id="cs${i}${k}"></span></td></tr>`;
       if(k==='s')h+=covering(T,i).map(c=>`<tr><td></td><td colspan="5" class="itm"><div class="still"><span class="sb">Still booked</span> <b>${esc(c.it.name||c.it.type)}</b>${c.it.name?' · '+esc(c.it.type):''} · night ${c.night} of ${c.n} · paid on ${esc(dayLabel(c.from)||'an earlier day')}</div></td><td></td></tr>`).join('');
       h+=d[k].map((it,j)=>`<tr><td></td><td colspan="5" class="itm">${itemFields(i,k,j,it)}</td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');
-      if(k==='s')h+=`<tr><td></td><td colspan="5" class="addrow"><button type="button" class="addstay" data-add="${i}" data-c="s">+ ${covering(T,i).length||d.s.length?'Add another stay':'Add stay'}</button></td><td></td></tr>`;});
+});
     h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${dayLabel(d)?' · '+esc(dayLabel(d)):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
     return `<div class="dayc" style="--tint:${tn[0]};--tintb:${tn[1]}"><table>${COLG}<tbody>${h}</tbody></table></div>`;}).join('');
   totals();}
