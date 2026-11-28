@@ -27,7 +27,8 @@ a{color:inherit}
 .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
 .newtrip{background:var(--panel);border:none}
 .form{display:grid;gap:12px}
-.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+.form .two input{min-width:0;width:100%}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:8px;height:44px;padding:0 10px;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
@@ -47,6 +48,8 @@ button.danger{color:var(--red)}
 .trip .nm{font-weight:600}
 .trip .meta{font-size:13px;color:var(--mute)}
 .trip .amt{margin-left:auto;text-align:right;white-space:nowrap;font-weight:500}
+.trip>span:nth-child(2){flex:1;min-width:0}.trip .amt{flex:none}
+@media(max-width:520px){.trip{gap:10px;padding:12px}.trip .code{width:44px;height:44px;font-size:12px}}
 .trip .amt small{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .empty{color:var(--mute);padding:20px;border:1px dashed var(--line2);border-radius:14px;text-align:center}
 .backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--mute)}
