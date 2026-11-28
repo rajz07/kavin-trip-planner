@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874036505,
+   "updated": 1795874039171,
    "days": [
     {
      "date": "2026-12-27",
@@ -76,7 +76,7 @@
       },
       {
        "v": 2,
-       "name": "Nanjing road",
+       "name": "Anfu Road",
        "pax": 2,
        "price": 0,
        "h": 0,
@@ -84,7 +84,7 @@
       },
       {
        "v": 2,
-       "name": "Anfu Road",
+       "name": "Nanjing road",
        "pax": 2,
        "price": 0,
        "h": 0,
