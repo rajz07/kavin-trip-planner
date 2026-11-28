@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875077129,
+   "updated": 1795875110806,
    "days": [
     {
      "date": "2026-12-27",
@@ -247,7 +247,7 @@
        "v": 2,
        "name": "Lingshan Mountain",
        "pax": 2,
-       "price": 0,
+       "price": 210,
        "h": 0,
        "m": 0
       }
