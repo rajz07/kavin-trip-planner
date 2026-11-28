@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872592233,
+   "updated": 1795872598753,
    "days": [
     {
      "date": "2026-12-27",
@@ -67,7 +67,7 @@
       {
        "v": 2,
        "meal": "Breakfast",
-       "place": "Dugout Coffee & Brunch ()",
+       "place": "Dugout Coffee & Brunch - The bund ()",
        "pax": 2,
        "price": 0
       }
