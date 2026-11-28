@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871966104,
+   "updated": 1795871973723,
    "days": [
     {
      "date": "2026-12-27",
@@ -64,8 +64,19 @@
     {
      "date": "2026-12-30",
      "d": "",
-     "loc": "Wang xan ",
-     "s": [],
+     "loc": "Wangxian Valley",
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "",
+       "platform": "Trip.com",
+       "status": "Not booked",
+       "rooms": 1,
+       "price": 0,
+       "n": 1
+      }
+     ],
      "t": [],
      "f": [],
      "a": []
