@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795878245024,
+   "updated": 1795878267864,
    "days": [
     {
      "date": "2026-12-27",
@@ -392,43 +392,6 @@
       {
        "v": 2,
        "name": "Yu yuen Bazaar at night",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      }
-     ]
-    },
-    {
-     "date": "2027-01-04",
-     "d": "",
-     "loc": "Shanghai - check out",
-     "s": [],
-     "t": [
-      {
-       "v": 2,
-       "from": "Jinglai boutique",
-       "to": "Airport",
-       "mode": "Didi",
-       "pax": 1,
-       "price": 190,
-       "h": 1,
-       "m": 15
-      }
-     ],
-     "f": [],
-     "a": [
-      {
-       "v": 2,
-       "name": "Starbucks reserve & LV",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      },
-      {
-       "v": 2,
-       "name": "Free and Easy",
        "pax": 2,
        "price": 0,
        "h": 0,
