@@ -14,7 +14,7 @@
     {
      "d": "Dec 28",
      "loc": "Shanghai",
-     "hotel": "Jinjiang Inn-2",
+     "hotel": "Jinjiang Inn",
      "price": 427,
      "n": 2,
      "t": [
@@ -247,7 +247,7 @@
      "a": []
     }
    ],
-   "updated": 1795856972420,
+   "updated": 1795856990447,
    "schema": 2
   }
  ],
