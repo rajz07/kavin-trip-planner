@@ -131,8 +131,19 @@ footer{color:var(--mute);font-size:13px;margin-top:20px}
     <section>
       <h2>Your trips</h2>
       <div class="trips" id="tripList"></div>
+      <div class="card" style="margin-top:16px">
+        <h2 style="font-size:16px;margin-bottom:6px">Save to GitHub</h2>
+        <p class="sync hint" style="margin:0 0 10px"></p>
+        <form id="tokForm" class="row">
+          <label class="f" style="flex:1 1 240px">GitHub access token<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+          <button type="submit">Connect</button>
+        </form>
+        <div class="err" id="tokErr" role="alert" style="min-height:0"></div>
+        <p class="hint" id="tokHelp">Needed once per device. Create it at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> with access to only kavin-trip-planner and Contents set to Read and write. It stays in this browser.</p>
+        <button class="linkbtn" id="disc" type="button" hidden>Disconnect this device</button>
+      </div>
       <div class="backup">
-        <span>Trips are saved in this browser.</span>
+        <span>Extra copy:</span>
         <button class="linkbtn" id="backupBtn" type="button">Download a backup</button>
         <span>·</span>
         <label class="linkbtn" style="cursor:pointer">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label>
@@ -181,7 +192,7 @@ footer{color:var(--mute);font-size:13px;margin-top:20px}
     <button id="dl" type="button">Download for Excel</button>
     <button id="copy" type="button">Copy table</button>
     <button id="del" type="button" class="danger">Delete trip</button>
-    <span class="st">Saved automatically on this device</span>
+    <span class="st sync"></span>
   </div>
 
   <div class="scroll">
@@ -233,10 +244,14 @@ const SEED={id:'china-2026',name:'Shanghai, Hangzhou and Wangxian Valley',countr
 {d:'Jan 3',loc:'Shanghai',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[]},
 {d:'Jan 4',loc:'Shanghai',hotel:'',price:0,n:1,t:[],f:[M('Meals')],a:[]}]};
 
-let DB={trips:[]};
+SEED.updated=0;
+let DB={trips:[],deleted:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.trips))DB=d;else DB={trips:[SEED]};}catch(e){DB={trips:[SEED]};}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
-persist();
+if(!DB.deleted)DB.deleted={};
+DB.trips.forEach(t=>{if(t.updated==null)t.updated=1;});
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function persist(){persistLocal();Sync.schedule();}
+persistLocal();
 
 /* ---------- money helpers for a trip ---------- */
 const entryCode=T=>T.entry==='home'?HOME:T.cur;
@@ -268,7 +283,7 @@ function dayLabels(start,count){const out=[];let dt=start?new Date(start+'T00:00
 $('newForm').addEventListener('submit',async e=>{e.preventDefault();
   const c=COUNTRIES.find(x=>x[0]===sel.value);if(!c){$('nErr').textContent='Choose a country first.';sel.focus();return;}
   const days=Math.min(60,Math.max(1,Math.round(num($('nDays').value))||1));
-  const T={id:uid(),name:$('nName').value.trim()||c[0]+' trip',country:c[0],cur:c[1],rate:c[2],rateDate:'',entry:'local',pax:Math.max(1,Math.round(num($('nPax').value))||1),created:Date.now(),
+  const T={id:uid(),name:$('nName').value.trim()||c[0]+' trip',country:c[0],cur:c[1],rate:c[2],rateDate:'',entry:'local',pax:Math.max(1,Math.round(num($('nPax').value))||1),created:Date.now(),updated:Date.now(),
     days:dayLabels($('nStart').value,days).map((d,i)=>({d,loc:'',hotel:'',price:0,n:i===days-1?0:1,t:[],f:[M('Meals')],a:[]}))};
   DB.trips.unshift(T);persist();location.hash='trip-'+T.id;
   const v=await liveRate(T.cur);if(v){T.rate=Math.round(v*10000)/10000;T.rateDate=new Date().toISOString().slice(0,10);persist();if(cur&&cur.id===T.id)openTrip(T.id);}});
@@ -281,7 +296,7 @@ function renderHome(){const L=$('tripList');
 $('backupBtn').addEventListener('click',()=>{const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});dlBlob(b,'trip-budgets-backup.json');});
 $('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.trips))throw 0;
-    const ids=new Set(DB.trips.map(t=>t.id));let n=0;d.trips.forEach(t=>{if(t&&t.id&&Array.isArray(t.days)){if(ids.has(t.id))DB.trips=DB.trips.filter(x=>x.id!==t.id);DB.trips.push(t);n++;}});
+    const ids=new Set(DB.trips.map(t=>t.id));let n=0;d.trips.forEach(t=>{if(t&&t.id&&Array.isArray(t.days)){if(ids.has(t.id))DB.trips=DB.trips.filter(x=>x.id!==t.id);t.updated=Date.now();DB.trips.push(t);n++;}});
     persist();renderHome();toast(n+' trip'+(n===1?'':'s')+' restored');}catch(err){toast('That file isn’t a trip backup.');}
   e.target.value='';});
 
@@ -289,7 +304,7 @@ function dlBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement(
 
 /* ---------- trip view ---------- */
 let cur=null;
-const save=()=>{persist();};
+const save=()=>{if(cur)cur.updated=Date.now();persist();};
 function totals(){const T=cur;let S={h:0,t:0,f:0,a:0};const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
   const alt=v=>same?'':'≈ '+fm(conv(T,v),oc);
   T.days.forEach((d,i)=>{const p=parts(d);for(const k in S)S[k]+=p[k];const s=p.h+p.t+p.f+p.a,set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
@@ -347,7 +362,7 @@ $('pax').addEventListener('input',e=>{cur.pax=Math.max(1,Math.round(num(e.target
 $('cHome').addEventListener('input',convHome);$('cLocal').addEventListener('input',convLocal);
 let delArm=0;
 $('del').addEventListener('click',()=>{const b=$('del');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete trip';},4000);return;}
-  DB.trips=DB.trips.filter(t=>t.id!==cur.id);save();cur=null;location.hash='';toast('Trip deleted');});
+  DB.deleted[cur.id]=Date.now();DB.trips=DB.trips.filter(t=>t.id!==cur.id);persist();cur=null;location.hash='';toast('Trip deleted');});
 
 function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
@@ -367,7 +382,60 @@ function route(){const m=location.hash.match(/^#trip-(.+)$/);
   if(m)openTrip(decodeURIComponent(m[1]));
   else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Trip budget';renderHome();}}
 window.addEventListener('hashchange',route);
-route();
+
+/* ---------- GitHub sync: trips.json on the data branch ---------- */
+const GH={owner:'rajz07',repo:'kavin-trip-planner',path:'trips.json',branch:'data'};
+const TK='trip-gh-token';
+const enc=s=>btoa(unescape(encodeURIComponent(s)));
+const dec=b=>decodeURIComponent(escape(atob(String(b).replace(/\s/g,''))));
+const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
+  token(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}},
+  url(){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;},
+  headers(json){const h={'Accept':'application/vnd.github+json'};const t=this.token();if(t)h.Authorization='Bearer '+t;if(json)h['Content-Type']='application/json';return h;},
+  show(s){document.querySelectorAll('.sync').forEach(e=>e.textContent=s);},
+  status(){if(this.err){this.show(this.err);return;}
+    if(!this.token()){this.show(this.loaded?'Showing trips saved on GitHub. Connect this device on the All trips page to save changes there.':'Saved on this device only. Connect GitHub on the All trips page to keep it online.');return;}
+    this.show(this.last?'Saved to GitHub at '+new Date(this.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Connected to GitHub. Changes save automatically.');},
+  async pull(){const r=await fetch(this.url()+'?ref='+GH.branch+'&t='+Date.now(),{headers:this.headers(),cache:'no-store'});
+    if(r.status===404){this.sha=null;return {trips:[],deleted:{}};}
+    if(!r.ok){const e=new Error('pull');e.status=r.status;throw e;}
+    const j=await r.json();this.sha=j.sha;this.loaded=true;return JSON.parse(dec(j.content));},
+  mergeIn(R){const before=JSON.stringify(DB.trips);const del={...(R.deleted||{})};
+    for(const k in DB.deleted)del[k]=Math.max(del[k]||0,DB.deleted[k]);
+    const map=new Map();[...(R.trips||[]),...DB.trips].forEach(t=>{if(!t||!t.id)return;const o=map.get(t.id);if(!o||(t.updated||0)>(o.updated||0))map.set(t.id,t);});
+    DB.trips=[...map.values()].filter(t=>!(del[t.id]>=(t.updated||0))).sort((a,b)=>(b.created||0)-(a.created||0));
+    DB.deleted=del;persistLocal();
+    return {changedLocal:JSON.stringify(DB.trips)!==before,needsPush:JSON.stringify(DB.trips)!==JSON.stringify(R.trips||[])||JSON.stringify(del)!==JSON.stringify(R.deleted||{})};},
+  put(){return fetch(this.url(),{method:'PUT',headers:this.headers(true),keepalive:true,
+    body:JSON.stringify({message:'Update trips',content:enc(JSON.stringify({trips:DB.trips,deleted:DB.deleted},null,1)),branch:GH.branch,...(this.sha?{sha:this.sha}:{})})});},
+  schedule(delay=2000){if(!this.token()){this.status();return;}clearTimeout(this.timer);this.show('Saving to GitHub…');this.timer=setTimeout(()=>{this.timer=null;this.run();},delay);},
+  flush(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.run();}},
+  async run(){if(!this.token())return;if(this.busy){this.again=true;return;}this.busy=true;
+    try{if(!this.sha){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();}
+      let r=await this.put();
+      if(r.status===409||r.status===422){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();r=await this.put();}
+      if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
+      const j=await r.json();this.sha=j.content&&j.content.sha;this.last=Date.now();this.err='';this.status();}
+    catch(e){if(e.status===401||e.status===403){this.err='GitHub refused the token, so changes are only on this device. Reconnect on the All trips page.';this.status();}
+      else{this.err='';this.show('Couldn’t reach GitHub. Trying again shortly.');setTimeout(()=>this.schedule(0),20000);}}
+    finally{this.busy=false;if(this.again){this.again=false;this.schedule(500);}}}};
+function refreshView(){if(cur){const id=cur.id;cur=DB.trips.find(t=>t.id===id)||null;if(!cur){location.hash='';return;}const f=document.activeElement;if(f&&f.closest&&f.closest('#plan'))return;}route();}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();});
+window.addEventListener('pagehide',()=>Sync.flush());
+
+function syncUI(){const has=!!Sync.token();$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
+$('tokForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('tok').value.trim(),er=$('tokErr');er.textContent='';
+  if(!t){er.textContent='Paste your token first.';return;}
+  try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+t}});
+    const j=r.ok?await r.json():null;
+    if(!j||!(j.permissions&&j.permissions.push)){er.textContent='That token can’t save to kavin-trip-planner. Check it has Contents set to Read and write.';return;}
+    try{localStorage.setItem(TK,t);}catch(x){er.textContent='This browser won’t store the token.';return;}
+    $('tok').value='';Sync.err='';Sync.sha=null;syncUI();Sync.schedule(0);toast('Connected to GitHub');}
+  catch(x){er.textContent='Couldn’t reach GitHub. Check your connection and try again.';}});
+$('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e){}Sync.err='';syncUI();toast('This device is disconnected from GitHub');});
+
+route();syncUI();
+Sync.pull().then(R=>{const m=Sync.mergeIn(R);if(m.changedLocal)refreshView();if(m.needsPush&&Sync.token())Sync.schedule(0);else Sync.status();}).catch(e=>{Sync.status();});
 }
 </script>
 </body>
