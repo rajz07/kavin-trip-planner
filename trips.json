@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872547356,
+   "updated": 1795872555655,
    "days": [
     {
      "date": "2026-12-27",
@@ -59,8 +59,8 @@
       },
       {
        "v": 2,
-       "meal": "Lunch",
-       "place": "",
+       "meal": "Breakfast",
+       "place": "Cocina 19 - The Bund",
        "pax": 2,
        "price": 0
       }
