@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871909513,
+   "updated": 1795871911647,
    "days": [
     {
      "date": "2026-12-27",
@@ -51,7 +51,7 @@
        "type": "Hotel",
        "name": "SSAW boutique",
        "platform": "Agoda",
-       "status": "Not booked",
+       "status": "Paid",
        "rooms": 1,
        "price": 0,
        "n": 1
