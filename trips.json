@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874734704,
+   "updated": 1795874744981,
    "days": [
     {
      "date": "2026-12-27",
@@ -176,7 +176,7 @@
       {
        "v": 2,
        "from": "Hangzhou East",
-       "to": "Wangxian Valley",
+       "to": "Shangrao Station",
        "mode": "Train",
        "pax": 2,
        "price": 0,
