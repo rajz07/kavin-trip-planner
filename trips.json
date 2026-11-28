@@ -1,1 +1,213 @@
-{"trips":[],"deleted":{}}
+{
+ "trips": [
+  {
+   "id": "china-2026",
+   "name": "Shanghai, Hangzhou and Wangxian Valley",
+   "country": "China",
+   "cur": "CNY",
+   "rate": 1.65,
+   "rateDate": "",
+   "entry": "local",
+   "pax": 2,
+   "created": 1795849201446,
+   "days": [
+    {
+     "d": "Dec 28",
+     "loc": "Shanghai",
+     "hotel": "Jinjiang Inn",
+     "price": 427,
+     "n": 2,
+     "t": [
+      {
+       "item": "Airport to hotel",
+       "cost": 0
+      },
+      {
+       "item": "Train to Hangzhou",
+       "cost": 0
+      }
+     ],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 200
+      },
+      {
+       "item": "Hahaha",
+       "cost": 0
+      }
+     ],
+     "a": [
+      {
+       "item": "Xintiandi",
+       "cost": 0
+      }
+     ]
+    },
+    {
+     "d": "Dec 29",
+     "loc": "Hangzhou",
+     "hotel": "Ssaw Boutique Hotel",
+     "price": 335,
+     "n": 4,
+     "t": [
+      {
+       "item": "Train Shanghai to Hangzhou",
+       "cost": 0
+      }
+     ],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      },
+      {
+       "item": "Hefang Street snacks",
+       "cost": 0
+      }
+     ],
+     "a": [
+      {
+       "item": "Xiaohe Street, West Lake sunset",
+       "cost": 0
+      }
+     ]
+    },
+    {
+     "d": "Dec 30",
+     "loc": "Wangxian Valley",
+     "hotel": "Jianxiangu Homestay",
+     "price": 224,
+     "n": 1,
+     "t": [
+      {
+       "item": "High speed train Hangzhou East to Shangrao",
+       "cost": 0
+      },
+      {
+       "item": "Taxi Shangrao to Wangxian Valley",
+       "cost": 0
+      }
+     ],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": [
+      {
+       "item": "Wangxian Valley ticket",
+       "cost": 0
+      }
+     ]
+    },
+    {
+     "d": "Dec 31",
+     "loc": "Hangzhou",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [
+      {
+       "item": "Taxi to Lingshan Mountain",
+       "cost": 0
+      },
+      {
+       "item": "Train Shangrao to Hangzhou",
+       "cost": 0
+      }
+     ],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": [
+      {
+       "item": "Lingshan Mountain ticket and escalator",
+       "cost": 0
+      },
+      {
+       "item": "Leifeng Pagoda ticket",
+       "cost": 0
+      }
+     ]
+    },
+    {
+     "d": "Jan 1",
+     "loc": "Hangzhou",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": [
+      {
+       "item": "West Lake, Xiaohe Street, Matcha Lake",
+       "cost": 0
+      }
+     ]
+    },
+    {
+     "d": "Jan 2",
+     "loc": "Shanghai",
+     "hotel": "Jinglai Boutique",
+     "price": 651,
+     "n": 3,
+     "t": [
+      {
+       "item": "Train Hangzhou to Shanghai",
+       "cost": 0
+      }
+     ],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": []
+    },
+    {
+     "d": "Jan 3",
+     "loc": "Shanghai",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": []
+    },
+    {
+     "d": "Jan 4",
+     "loc": "Shanghai",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [
+      {
+       "item": "Meals",
+       "cost": 0
+      }
+     ],
+     "a": []
+    }
+   ],
+   "updated": 1795849553648
+  }
+ ],
+ "deleted": {}
+}
