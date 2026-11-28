@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795877421780,
+   "updated": 1795877441884,
    "days": [
     {
      "date": "2026-12-27",
@@ -409,7 +409,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Starbucks reserve",
+       "name": "Starbucks reserve &",
        "pax": 2,
        "price": 0,
        "h": 0,
