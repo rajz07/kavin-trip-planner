@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795873055042,
+   "updated": 1795873122536,
    "days": [
     {
      "date": "2026-12-27",
@@ -60,7 +60,7 @@
       {
        "v": 2,
        "meal": "Breakfast",
-       "place": "",
+       "place": "Cafes around Xintiandi",
        "pax": 2,
        "price": 0
       }
