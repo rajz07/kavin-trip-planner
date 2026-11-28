@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trip budget</title>
+<title>Hemierajz’s Vacation Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +242,7 @@ footer{font-size:12px}
 <body>
 
 <main id="home" class="band" hidden>
-  <h1>Trip budgets</h1>
+  <h1>Hemierajz’s Vacation Planner</h1>
   <p class="sub">Pick a country to start a new trip, or open one you've already planned. Amounts are converted to ringgit as you go.</p>
   <div class="grid2">
     <section class="card newtrip">
@@ -574,7 +574,7 @@ function convHome(){const v=$('cHome').value;$('cLocal').value=v===''?'':r2(num(
 function convLocal(){const v=$('cLocal').value;$('cHome').value=v===''?'':r2(num(v)/rt(cur));}
 
 function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){location.hash='';return;}
-  cur=T;$('home').hidden=true;$('plan').hidden=false;document.title=T.name+' · Trip budget';
+  cur=T;$('home').hidden=true;$('plan').hidden=false;document.title=T.name+' · Hemierajz’s Vacation Planner';
   $('pName').value=T.name;$('pMeta').textContent=T.country+' · '+T.days.length+' days · prices in '+T.cur+(sameCur(T)?'':', with MYR shown below');
   $('err').textContent='';rateUI();renderTable();window.scrollTo(0,0);}
 
@@ -684,7 +684,7 @@ async function aiAsk(){const q=$('aiIn').value.trim();if(!q||aiBusy)return;const
 /* ---------- routing ---------- */
 function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);const m=location.hash.match(/^#trip-(.+)$/);
   if(m)openTrip(decodeURIComponent(m[1]));
-  else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Trip budget';renderHome();}}
+  else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Hemierajz’s Vacation Planner';renderHome();}}
 window.addEventListener('hashchange',route);
 
 /* ---------- GitHub sync: trips.json on the data branch ---------- */
