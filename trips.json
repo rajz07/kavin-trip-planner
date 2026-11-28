@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874881723,
+   "updated": 1795874897245,
    "days": [
     {
      "date": "2026-12-27",
@@ -198,7 +198,7 @@
       {
        "v": 2,
        "meal": "Lunch",
-       "place": "",
+       "place": "Explore",
        "pax": 2,
        "price": 0
       }
