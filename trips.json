@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874694118,
+   "updated": 1795874734704,
    "days": [
     {
      "date": "2026-12-27",
@@ -175,7 +175,7 @@
      "t": [
       {
        "v": 2,
-       "from": "hangzhou",
+       "from": "Hangzhou East",
        "to": "Wangxian Valley",
        "mode": "Train",
        "pax": 2,
