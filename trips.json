@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875140746,
+   "updated": 1795875153712,
    "days": [
     {
      "date": "2026-12-27",
@@ -234,7 +234,7 @@
        "v": 2,
        "from": "Lingshan Mountain",
        "to": "Shangrao Station",
-       "mode": "Didi",
+       "mode": "Bus",
        "pax": 1,
        "price": 80,
        "h": 0,
