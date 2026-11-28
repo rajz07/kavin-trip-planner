@@ -139,6 +139,40 @@ body:not(.ontrip) #askBtn{bottom:max(16px,env(safe-area-inset-bottom))}
 tr.irow.dragging td.itm{opacity:.45}
 .dropline{position:fixed;height:3px;background:#e3b873;border-radius:3px;z-index:40;pointer-events:none;box-shadow:0 0 0 3px rgba(227,184,115,.25)}
 body.dragging-now{user-select:none;cursor:grabbing}
+.vact{display:flex;gap:8px;align-items:center}
+.vedit{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+#plan .vedit{background:transparent;color:var(--ink);border:1px solid var(--line2);font-weight:500}
+.vhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:6px;align-items:stretch}
+.vh1 h1{margin:4px 0 8px}.vcountry{font-size:12px;letter-spacing:.02em;color:#e3b873;font-weight:600}
+.vh1 p{margin:0;color:var(--mute);font-size:15px}.vcount{color:var(--ink);background:rgba(227,184,115,.15);padding:2px 10px;border-radius:999px;font-weight:600}
+.vmoney{background:var(--red);color:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.vmoney span{font-size:12px;opacity:.9}.vmoney strong{font:400 clamp(34px,5vw,48px)/1.05 "DM Serif Display",Georgia,serif}.vmoney em{font-style:normal;font-size:15px;opacity:.95}.vmoney small{font-size:12px;opacity:.85;margin-top:6px}
+.vstats{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:18px}
+.vcard{background:#1b1e22;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.vcard h4,.vstays h4{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:500}
+.vseg{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line);gap:2px}.vseg span{height:100%}
+.vleg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.vleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 38px;gap:8px;align-items:center;font-size:13px}
+.vleg i{width:10px;height:10px;border-radius:3px}.vleg b{font-weight:600;white-space:nowrap}.vleg small{color:var(--mute);text-align:right}
+.vbars{list-style:none;margin:0;padding:0;display:grid;gap:5px}.vbars li{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:12px}
+.vbars span{color:var(--mute)}.vbars div{height:8px;background:var(--line);border-radius:999px;overflow:hidden}.vbars i{display:block;height:100%;background:linear-gradient(90deg,#e3b873,#e98a7a);border-radius:999px}.vbars b{text-align:right;font-weight:500;white-space:nowrap}
+.vnums{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}.vnums b{display:block;font:400 26px/1.1 "DM Serif Display",Georgia,serif}.vnums span{font-size:12px;color:var(--mute)}
+.vstays{margin-top:22px}.vstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.vstay{flex:0 0 220px;scroll-snap-align:start;background:#1b1e22;border:1px solid var(--line);border-left:3px solid #e3b873;border-radius:0 14px 14px 0;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.vstay b{font-size:14px}.vstay span{font-size:12px;color:var(--mute)}.vstay small{font-size:12px}.vstay em{font-style:normal;font-size:11px;margin-top:4px;color:var(--mute)}
+.vstay em.st-paid{color:#6fc2a8}.vstay em.st-booked{color:#a5adff}.vstay em.st-not-booked{color:#e98a7a}
+.vdays{margin-top:22px;display:grid;gap:14px;position:relative}
+.vday{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:start}
+.vdate{position:sticky;top:12px;background:var(--tint);border:1px solid var(--tintb);border-radius:16px;text-align:center;padding:10px 4px;display:flex;flex-direction:column;line-height:1.1}
+.vdate b{font:400 30px/1 "DM Serif Display",Georgia,serif}.vdate span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:2px}.vdate em{font-style:normal;font-size:11px;color:var(--mute);margin-top:4px}
+.vbody{background:var(--tint);border:1px solid var(--tintb);border-radius:16px;padding:12px 16px}
+.vbody header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--tintb);padding-bottom:8px;margin-bottom:4px}
+.vbody h3{margin:0;font-size:16px}.vtot{font-weight:600;text-align:right;white-space:nowrap}.vtot small,.va small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.vbody ul{list-style:none;margin:0;padding:0}.vbody li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.vbody li:last-child{border-bottom:none}.vdot{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.vic{width:18px;height:18px}.vm{font-size:14px;font-weight:500;overflow-wrap:anywhere}.vm .arr{color:var(--mute)}.vs{font-size:12px;color:var(--mute)}.va{text-align:right;white-space:nowrap;font-size:13px}.va b{font-weight:600}
+.vempty{color:var(--mute);font-size:13px;display:block!important;padding:10px 0!important}
+@media(max-width:860px){.vhero,.vstats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.vday{grid-template-columns:minmax(0,1fr);gap:6px}.vdate{position:static;flex-direction:row;gap:8px;align-items:baseline;justify-content:flex-start;padding:8px 12px;width:max-content}.vdate b{font-size:22px}.vdate span,.vdate em{margin:0}
+ .vbody{padding:10px 12px}.vact .vedit{padding:0 12px}.vnums b{font-size:22px}.vh1 p{font-size:14px}}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
 .gear:hover{color:var(--ink);border-color:var(--line2)}
@@ -330,8 +364,13 @@ footer{font-size:12px}
   </div>
 </main>
 
+<main id="view" class="band" hidden>
+  <div class="hrow"><a class="back" href="#">← All trips</a><div class="vact"><a class="vedit" id="vEdit" href="#">Edit trip</a><a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></div>
+  <div id="vBody"></div>
+</main>
+
 <main id="plan" class="band" hidden>
-  <div class="hrow"><a class="back" href="#">← All trips</a><a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+  <div class="hrow"><a class="back" href="#">← All trips</a><div class="vact"><a class="vedit" id="pView" href="#">View itinerary</a><a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></div>
   <input class="title-in" id="pName" aria-label="Trip name">
   <p class="sub" id="pMeta"></p>
 
@@ -530,7 +569,7 @@ $('newForm').addEventListener('submit',async e=>{e.preventDefault();
 function renderHome(){renderCopies();const L=$('tripList');
   if(!DB.trips.length){L.innerHTML='<div class="empty">No trips yet. Pick a country to plan your first one.</div>';return;}
   L.innerHTML=DB.trips.map(T=>{const tot=tripTotal(T),first=T.days[0]?dayLabel(T.days[0]):'',last=T.days.length?dayLabel(T.days[T.days.length-1]):'';
-    return `<a class="trip" href="#trip-${esc(T.id)}"><span class="code">${esc(T.cur)}</span><span><span class="nm">${esc(T.name)}</span><br><span class="meta">${esc(T.country)} · ${T.days.length} days${first?' · '+esc(first)+(last&&last!==first?' to '+esc(last):''):''}</span></span><span class="amt">${esc(fm(toHome(T,tot),HOME))}<small>${sameCur(T)?'':esc(fm(T.entry==='home'?tot*rt(T):tot,T.cur))}</small></span></a>`;}).join('');}
+    return `<a class="trip" href="#view-${esc(T.id)}"><span class="code">${esc(T.cur)}</span><span><span class="nm">${esc(T.name)}</span><br><span class="meta">${esc(T.country)} · ${T.days.length} days${first?' · '+esc(first)+(last&&last!==first?' to '+esc(last):''):''}</span></span><span class="amt">${esc(fm(toHome(T,tot),HOME))}<small>${sameCur(T)?'':esc(fm(T.entry==='home'?tot*rt(T):tot,T.cur))}</small></span></a>`;}).join('');}
 
 $('backupBtn').addEventListener('click',()=>{const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});dlBlob(b,'trip-budgets-backup.json');});
 $('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
@@ -586,7 +625,7 @@ const dayKey=(d,i)=>d.date||('i'+i);
 function isCol(T,d,i){const m=colMap();return !!(m[T.id]&&m[T.id][dayKey(d,i)]);}
 function setCol(T,d,i,v){const m=colMap();m[T.id]=m[T.id]||{};if(v)m[T.id][dayKey(d,i)]=1;else delete m[T.id][dayKey(d,i)];try{localStorage.setItem(CK,JSON.stringify(m));}catch(e){}}
 function applyCol(el,c){el.classList.toggle('col',c);const b=el.querySelector('[data-tog]');if(b){b.setAttribute('aria-expanded',String(!c));b.textContent=c?'▸':'▾';b.title=c?'Expand day':'Collapse day';}}
-function renderTable(){const T=cur;
+function renderTable(){const T=cur;if(T&&!$('view').hidden){renderView(T);}
   $('tb').innerHTML=T.days.map((d,i)=>{const tn=TINTS[i%TINTS.length];
     if(!d.s)d.s=[];
     let h=`<tr class="day"><td><div class="dh"><button type="button" class="tog" data-tog="${i}" aria-label="Collapse or expand day ${i+1}" aria-expanded="true">▾</button><input type="date" data-i="${i}" data-c="" data-j="0" data-k="date" data-old="${esc(d.date||'')}" value="${esc(d.date||'')}" aria-label="Date"></div></td><td><div class="wd" id="wd${i}"></div></td><td colspan="2">${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td></td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
@@ -617,7 +656,7 @@ function convLocal(){const v=$('cLocal').value;$('cHome').value=v===''?'':r2(num
 
 let firstPull=false;
 function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){if(!firstPull){cur=null;$('plan').hidden=true;$('home').hidden=false;renderHome();return;}location.hash='';return;}
-  cur=T;$('home').hidden=true;$('plan').hidden=false;document.title=T.name+' · Hemierajz’s Vacation Planner';
+  cur=T;$('home').hidden=true;$('view').hidden=true;$('plan').hidden=false;$('pView').setAttribute('href','#view-'+T.id);document.title=T.name+' · Hemierajz’s Vacation Planner';
   $('pName').value=T.name;$('pMeta').textContent=T.country+' · '+T.days.length+' days · prices in '+T.cur+(sameCur(T)?'':', with MYR shown below');
   $('err').textContent='';rateUI();renderTable();window.scrollTo(0,0);}
 
@@ -698,6 +737,59 @@ $('tb').addEventListener('keydown',e=>{const h=e.target.closest('.drag');if(!h||
   else to=j<n-1?{di,j:j+2}:(di<cur.days.length-1?{di:di+1,j:0}:null);
   if(to&&moveItem(c,{di,j},to)){const nj=e.key==='ArrowUp'?(to.di===di?j-1:to.j):(to.di===di?j+1:0),nd=to.di;
     const b=document.querySelector(`.drag[data-di="${nd}"][data-c="${c}"][data-j="${nj}"]`);if(b)b.focus();}});
+
+/* ---------- view mode: a read-only itinerary ---------- */
+const ICON={
+ bed:'<path d="M3 18V7M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1"/><circle cx="7" cy="10" r="1.6"/>',
+ car:'<path d="M5 16h14l-1.5-5.2A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.8z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+ train:'<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 19l-2 2M15 19l2 2"/><circle cx="9.5" cy="13" r=".8"/><circle cx="14.5" cy="13" r=".8"/>',
+ bus:'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 20v-3M16 20v-3"/>',
+ plane:'<path d="M3 13l18-7-5 14-3-6z"/><path d="M13 14l-4 4"/>',
+ walk:'<circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l2-6-2-3 1-4 3 3h3M9 12l-2 3"/>',
+ food:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 7h3"/>',
+ ticket:'<path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V4H4z"/><path d="M14 4v12" stroke-dasharray="2 2"/>'};
+const ic=(n,c)=>`<svg class="vic" viewBox="0 0 24 24" aria-hidden="true" style="color:${c}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const CC={s:'#e3b873',t:'#6fc2a8',f:'#e98a7a',a:'#a5adff'};
+const modeIcon=m=>({Train:'train',Bus:'bus',Metro:'train',Flight:'plane',Walk:'walk'})[m]||'car';
+function openView(id){const T=DB.trips.find(t=>t.id===id);if(!T){if(!firstPull){cur=null;$('view').hidden=true;$('home').hidden=false;renderHome();return;}location.hash='';return;}
+  cur=T;$('home').hidden=true;$('plan').hidden=true;$('view').hidden=false;document.title=T.name+' · Hemierajz’s Vacation Planner';renderView(T);window.scrollTo(0,0);}
+function renderView(T){const ec=entryCode(T),oc=otherCode(T),same=sameCur(T),alt=v=>same?'':fm(conv(T,v),oc);
+  const tot={s:0,t:0,f:0,a:0};let travel=0;const per=T.days.map(d=>{const p=parts(d);tot.s+=p.h;tot.t+=p.t;tot.f+=p.f;tot.a+=p.a;travel+=p.tm;return p.h+p.t+p.f+p.a;});
+  const all=tot.s+tot.t+tot.f+tot.a,pax=Math.max(1,num(T.pax)||1),maxDay=Math.max(1,...per);
+  const first=T.days.find(d=>d.date),last=[...T.days].reverse().find(d=>d.date);
+  let count='';if(first){const dd=Math.round((pd(first.date)-new Date(new Date().toDateString()))/86400000);count=dd>1?dd+' days to go':dd===1?'Tomorrow!':dd===0?'Today!':(last&&pd(last.date)>=new Date(new Date().toDateString())?'Happening now':'Trip done');}
+  const nights=T.days.reduce((a,d)=>a+(d.s||[]).reduce((b,s)=>b+Math.max(0,num(s.n)),0),0);
+  const cats=[['s','Stay'],['t','Transport'],['f','Food'],['a','Activities']];
+  const seg=cats.map(([k,l])=>all?`<span style="width:${(tot[k]/all*100).toFixed(2)}%;background:${CC[k]}" title="${l}"></span>`:'').join('');
+  const legend=cats.map(([k,l])=>`<li><i style="background:${CC[k]}"></i><span>${l}</span><b>${esc(fm(tot[k],ec))}</b>${all?`<small>${Math.round(tot[k]/all*100)}%</small>`:''}</li>`).join('');
+  const stays=[];T.days.forEach((d,i)=>(d.s||[]).forEach(s=>stays.push({s,d,i})));
+  const dayHTML=T.days.map((d,i)=>{const dt=pd(d.date),tn=TINTS[i%TINTS.length],cov=covering(T,i);
+    const line=(icn,col,main,sub,amt)=>`<li><span class="vdot" style="--c:${col}">${ic(icn,col)}</span><div class="vtx"><div class="vm">${main}</div>${sub?`<div class="vs">${sub}</div>`:''}</div>${amt!=null?`<div class="va">${amt}</div>`:''}</li>`;
+    const money=(v,free)=>v?`<b>${esc(fm(v,ec))}</b>${same?'':`<small>${esc(alt(v))}</small>`}`:(free?'<small>Free</small>':'<small>No price yet</small>');
+    let rows='';
+    cov.forEach(c=>{rows+=line('bed',CC.s,`${esc(c.it.name||c.it.type)}`,`Still booked · night ${c.night} of ${c.n}`,null);});
+    (d.s||[]).forEach(s=>{const n=Math.max(0,num(s.n));rows+=line('bed',CC.s,`${esc(s.name||s.type)}`,[s.type,n?n+(n===1?' night':' nights'):'',roomsOf(s)>1?roomsOf(s)+' rooms':'',s.status,s.platform].filter(Boolean).map(esc).join(' · ')+(d.date&&n?' · check out '+esc(fmtD(addD(d.date,n))):''),money(itemTotal(s)));});
+    d.t.forEach(x=>{const m=mins(x);rows+=line(modeIcon(x.mode),CC.t,`${esc(x.from||'—')}${x.to?' <span class="arr">→</span> '+esc(x.to):''}`,[x.mode,m?dur(m):'',paxOf(x)+' pax'].filter(Boolean).map(esc).join(' · '),money(itemTotal(x)));});
+    d.f.forEach(x=>{rows+=line('food',CC.f,esc(x.place||x.meal),[x.place?x.meal:'',paxOf(x)+' pax'].filter(Boolean).map(esc).join(' · '),money(itemTotal(x)));});
+    d.a.forEach(x=>{const m=mins(x);rows+=line('ticket',CC.a,esc(x.name||'Activity'),[m?dur(m):'',paxOf(x)+' pax'].filter(Boolean).map(esc).join(' · '),money(itemTotal(x),true));});
+    if(!rows)rows='<li class="vempty">Nothing planned yet</li>';
+    return `<article class="vday" style="--tint:${tn[0]};--tintb:${tn[1]}">
+      <div class="vdate">${dt?`<b>${dt.getDate()}</b><span>${esc(dt.toLocaleDateString('en-GB',{month:'short'}))}</span><em>${esc(dt.toLocaleDateString('en-GB',{weekday:'short'}))}</em>`:`<b>${i+1}</b><span>Day</span>`}</div>
+      <div class="vbody"><header><h3>Day ${i+1}${d.loc?' · '+esc(d.loc):''}</h3><div class="vtot">${esc(fm(per[i],ec))}${same?'':`<small>${esc(alt(per[i]))}</small>`}</div></header><ul>${rows}</ul></div></article>`;}).join('');
+  $('vBody').innerHTML=`
+   <section class="vhero">
+     <div class="vh1"><span class="vcountry">${esc(T.country)} · ${esc(T.cur)}</span><h1>${esc(T.name)}</h1>
+       <p>${first?esc(fmtD(first.date)+(last&&last!==first?' – '+fmtD(last.date):''))+' · ':''}${T.days.length} days · ${pax} traveller${pax===1?'':'s'}${count?` · <b class="vcount">${esc(count)}</b>`:''}</p></div>
+     <div class="vmoney"><span>Trip total</span><strong>${esc(fm(all,ec))}</strong>${same?'':`<em>≈ ${esc(fm(conv(T,all),oc))}</em>`}<small>${esc(fm(all/pax,ec))} per person${same?'':' · ≈ '+esc(fm(conv(T,all/pax),oc))}</small></div>
+   </section>
+   <section class="vstats">
+     <div class="vcard"><h4>Where the money goes</h4><div class="vseg">${seg||'<span style="width:100%;background:var(--line2)"></span>'}</div><ul class="vleg">${legend}</ul></div>
+     <div class="vcard"><h4>Spend per day</h4><ul class="vbars">${T.days.map((d,i)=>`<li><span>${esc(dayLabel(d)||'Day '+(i+1))}</span><div><i style="width:${(per[i]/maxDay*100).toFixed(1)}%"></i></div><b>${esc(fm(per[i],ec))}</b></li>`).join('')}</ul></div>
+     <div class="vcard vnums"><div><b>${nights}</b><span>nights booked</span></div><div><b>${travel?dur(travel):'—'}</b><span>travelling</span></div><div><b>${T.days.reduce((a,d)=>a+d.a.length,0)}</b><span>activities</span></div><div><b>${T.days.reduce((a,d)=>a+d.f.length,0)}</b><span>meals planned</span></div></div>
+   </section>
+   ${stays.length?`<section class="vstays"><h4>Where you’re staying</h4><div class="vstrip">${stays.map(({s,d})=>{const n=Math.max(0,num(s.n));return `<div class="vstay"><b>${esc(s.name||s.type)}</b><span>${esc(d.loc||'')}</span><small>${d.date?esc(fmtD(d.date))+(n?' – '+esc(fmtD(addD(d.date,n))):''):''}${n?' · '+n+(n===1?' night':' nights'):''}</small><em class="st-${esc((s.status||'').toLowerCase().replace(/\s+/g,'-'))}">${esc(s.status||'')}</em></div>`;}).join('')}</div></section>`:''}
+   <section class="vdays">${dayHTML}</section>`;
+  $('vEdit').setAttribute('href','#trip-'+T.id);}
 
 /* ---------- Ask Claude ---------- */
 const AK='trip-ai-key',AM='trip-ai-model';
@@ -830,11 +922,12 @@ async function aiCall(){const key=aiKey();aiBusy=true;aiRender();
 /* ---------- routing ---------- */
 let backTo='#';
 function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);
-  if(location.hash==='#settings'){document.body.classList.remove('ontrip');cur=null;$('home').hidden=true;$('plan').hidden=true;$('settings').hidden=false;document.title='Settings · Hemierajz’s Vacation Planner';
+  if(location.hash==='#settings'){document.body.classList.remove('ontrip');cur=null;$('home').hidden=true;$('plan').hidden=true;$('view').hidden=true;$('settings').hidden=false;document.title='Settings · Hemierajz’s Vacation Planner';
     $('setBack').setAttribute('href',backTo);renderCopies();syncUI();aiSetUI();window.scrollTo(0,0);return;}
-  $('settings').hidden=true;backTo=location.hash||'#';document.body.classList.toggle('ontrip',/^#trip-/.test(location.hash));const m=location.hash.match(/^#trip-(.+)$/);
-  if(m)openTrip(decodeURIComponent(m[1]));
-  else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Hemierajz’s Vacation Planner';renderHome();}}
+  $('settings').hidden=true;backTo=location.hash||'#';document.body.classList.toggle('ontrip',/^#trip-/.test(location.hash));const m=location.hash.match(/^#trip-(.+)$/),v=location.hash.match(/^#view-(.+)$/);
+  if(m){$('view').hidden=true;openTrip(decodeURIComponent(m[1]));}
+  else if(v)openView(decodeURIComponent(v[1]));
+  else{cur=null;$('plan').hidden=true;$('view').hidden=true;$('home').hidden=false;document.title='Hemierajz’s Vacation Planner';renderHome();}}
 window.addEventListener('hashchange',route);
 
 /* ---------- GitHub sync: trips.json on the data branch ---------- */
