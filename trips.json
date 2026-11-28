@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876627512,
+   "updated": 1795876632008,
    "days": [
     {
      "date": "2026-12-27",
@@ -357,7 +357,7 @@
       },
       {
        "v": 2,
-       "name": "Starbucks Reserve",
+       "name": "The Bund - Sunset corridor to see the 6PM light-up",
        "pax": 2,
        "price": 0,
        "h": 0,
@@ -365,7 +365,7 @@
       },
       {
        "v": 2,
-       "name": "The Bund - Sunset corridor to see the 6PM light-up",
+       "name": "Starbucks Reserve",
        "pax": 2,
        "price": 0,
        "h": 0,
