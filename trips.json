@@ -50,7 +50,7 @@
        "v": 2,
        "type": "Hotel",
        "name": "Jinjiang Inn",
-       "platform": "",
+       "platform": "Direct",
        "status": "Booked",
        "rooms": 1,
        "price": 427,
@@ -293,7 +293,7 @@
      "date": "2027-01-02"
     }
    ],
-   "updated": 1795858539073,
+   "updated": 1795858600162,
    "schema": 3
   }
  ],
