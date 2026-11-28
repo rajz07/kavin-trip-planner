@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875185490,
+   "updated": 1795875210277,
    "days": [
     {
      "date": "2026-12-27",
@@ -243,7 +243,7 @@
       {
        "v": 2,
        "from": "Shangrao Station",
-       "to": "",
+       "to": "Hangzhou East",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
