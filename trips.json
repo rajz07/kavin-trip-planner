@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876948475,
+   "updated": 1795876991608,
    "days": [
     {
      "date": "2026-12-27",
@@ -408,6 +408,14 @@
       {
        "v": 2,
        "name": "Wukang Road - Tourist street selfie magnet machine",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
+      },
+      {
+       "v": 2,
+       "name": "",
        "pax": 2,
        "price": 0,
        "h": 0,
