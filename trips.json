@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795873662455,
+   "updated": 1795873671467,
    "days": [
     {
      "date": "2026-12-27",
@@ -59,8 +59,8 @@
       },
       {
        "v": 2,
-       "meal": "Lunch",
-       "place": "",
+       "meal": "Dinner",
+       "place": "Crab roe",
        "pax": 2,
        "price": 0
       }
