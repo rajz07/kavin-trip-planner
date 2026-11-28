@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871899137,
+   "updated": 1795871906842,
    "days": [
     {
      "date": "2026-12-27",
@@ -49,7 +49,7 @@
       {
        "v": 2,
        "type": "Hotel",
-       "name": " SSAW",
+       "name": "SSAW boutique",
        "platform": "Trip.com",
        "status": "Not booked",
        "rooms": 1,
