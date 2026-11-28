@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872502144,
+   "updated": 1795872507558,
    "days": [
     {
      "date": "2026-12-27",
@@ -53,7 +53,7 @@
       {
        "v": 2,
        "meal": "Breakfast",
-       "place": "REI/RUI Flower coffee bar",
+       "place": "REI/RUI Flower coffee bar - The Bund",
        "pax": 2,
        "price": 0
       }
