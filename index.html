@@ -133,6 +133,12 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 @media(max-width:520px){.undo{max-width:calc(100% - 32px);bottom:76px}}
  body:not(.ontrip) #fab:not(.unsaved){display:none}
 body:not(.ontrip) #askBtn{bottom:max(16px,env(safe-area-inset-bottom))}
+.acts{text-align:center}.acts .ghost{display:block;margin:0 auto}
+.drag{display:block;margin:2px auto 0;min-height:32px;width:32px;padding:0;border:none;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:grab;touch-action:none;border-radius:8px}
+.drag:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+tr.irow.dragging td.itm{opacity:.45}
+.dropline{position:fixed;height:3px;background:#e3b873;border-radius:3px;z-index:40;pointer-events:none;box-shadow:0 0 0 3px rgba(227,184,115,.25)}
+body.dragging-now{user-select:none;cursor:grabbing}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
 .gear:hover{color:var(--ink);border-color:var(--line2)}
@@ -226,7 +232,7 @@ footer{font-size:12px}
  .dayc tr.cat td{padding:12px 0 4px}.tag{margin-left:0}
  .csum{font-size:11px}
  .dayc td.itm{padding:10px 30px 10px 0;border-top:1px solid var(--tintb)}
- .dayc tr:has(td.itm)>td:last-child{position:absolute;top:6px;right:-4px;padding:0}
+ .dayc tr:has(td.itm)>td:last-child{position:absolute;top:4px;right:-6px;padding:0}
  .r1.t{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)}.r1.t>label:last-child{grid-column:1/-1}
  .r1.s{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r1.s>label:nth-child(2){grid-column:1/-1;order:-1}
  .r1.f{grid-template-columns:110px minmax(0,1fr)}
@@ -585,9 +591,9 @@ function renderTable(){const T=cur;
     if(!d.s)d.s=[];
     let h=`<tr class="day"><td><div class="dh"><button type="button" class="tog" data-tog="${i}" aria-label="Collapse or expand day ${i+1}" aria-expanded="true">▾</button><input type="date" data-i="${i}" data-c="" data-j="0" data-k="date" data-old="${esc(d.date||'')}" value="${esc(d.date||'')}" aria-label="Date"></div></td><td><div class="wd" id="wd${i}"></div></td><td colspan="2">${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td></td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
     CATS.forEach(([k,lab])=>{
-      h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span><span class="csum" id="cs${i}${k}"></span></td></tr>`;
+      h+=`<tr class="cat" data-di="${i}" data-c="${k}"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span><span class="csum" id="cs${i}${k}"></span></td></tr>`;
       if(k==='s')h+=covering(T,i).map(c=>`<tr><td></td><td colspan="5" class="itm"><div class="still"><span class="sb">Still booked</span> <b>${esc(c.it.name||c.it.type)}</b>${c.it.name?' · '+esc(c.it.type):''} · night ${c.night} of ${c.n} · paid on ${esc(dayLabel(c.from)||'an earlier day')}</div></td><td></td></tr>`).join('');
-      h+=d[k].map((it,j)=>`<tr><td></td><td colspan="5" class="itm">${itemFields(i,k,j,it)}</td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');
+      h+=d[k].map((it,j)=>`<tr class="irow" data-di="${i}" data-c="${k}" data-j="${j}"><td></td><td colspan="5" class="itm">${itemFields(i,k,j,it)}</td><td class="acts"><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button><button type="button" class="drag" data-di="${i}" data-c="${k}" data-j="${j}" aria-label="Drag to move. Arrow keys move up or down" title="Drag to move">⠿</button></td></tr>`).join('');
 });
     h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${dayLabel(d)?' · '+esc(dayLabel(d)):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
     return `<div class="dayc${isCol(T,d,i)?' col':''}" data-day="${i}" style="--tint:${tn[0]};--tintb:${tn[1]}"><table>${COLG}<tbody>${h}</tbody></table></div>`;}).join('');
@@ -609,7 +615,8 @@ const r2=n=>Math.round(n*100)/100;
 function convHome(){const v=$('cHome').value;$('cLocal').value=v===''?'':r2(num(v)*rt(cur));}
 function convLocal(){const v=$('cLocal').value;$('cHome').value=v===''?'':r2(num(v)/rt(cur));}
 
-function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){location.hash='';return;}
+let firstPull=false;
+function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){if(!firstPull){cur=null;$('plan').hidden=true;$('home').hidden=false;renderHome();return;}location.hash='';return;}
   cur=T;$('home').hidden=true;$('plan').hidden=false;document.title=T.name+' · Hemierajz’s Vacation Planner';
   $('pName').value=T.name;$('pMeta').textContent=T.country+' · '+T.days.length+' days · prices in '+T.cur+(sameCur(T)?'':', with MYR shown below');
   $('err').textContent='';rateUI();renderTable();window.scrollTo(0,0);}
@@ -659,6 +666,38 @@ function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'
   return rows.map(r=>r.map(q).join(',')).join('\r\n');}
 $('dl').addEventListener('click',()=>dlBlob(new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),(cur.name||'trip').replace(/[^\w-]+/g,'-').toLowerCase()+'-budget.csv'));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().replace(/,/g,'\t'));toast('Copied. Paste into Excel or Google Sheets.');}catch(e){toast('Copying was blocked.');}});
+
+
+/* ---------- drag to rearrange items (also across days, within the same section) ---------- */
+let drag=null;
+function dropTarget(c,y){let best=null;
+  document.querySelectorAll(`#tb tr.cat[data-c="${c}"],#tb tr.irow[data-c="${c}"]`).forEach(r=>{if(r.offsetParent===null)return;const b=r.getBoundingClientRect(),di=+r.dataset.di;
+    if(r.classList.contains('cat')){if(y>=b.top-20&&y<=b.bottom+6)best={di,j:0,line:b.bottom};return;}
+    const j=+r.dataset.j;if(y>=b.top&&y<=b.bottom)best=y<b.top+b.height/2?{di,j,line:b.top}:{di,j:j+1,line:b.bottom};});
+  return best;}
+function moveItem(c,from,to){const src=cur.days[from.di][c],it=src[from.j];if(!it)return false;
+  let j=to.j;if(from.di===to.di&&to.j>from.j)j--;if(from.di===to.di&&j===from.j)return false;
+  snapDays('Moved '+itemName(c,it));src.splice(from.j,1);cur.days[to.di][c].splice(j,0,it);renderTable();save();return true;}
+$('tb').addEventListener('pointerdown',e=>{const h=e.target.closest('.drag');if(!h)return;e.preventDefault();
+  const row=h.closest('tr');drag={c:h.dataset.c,from:{di:+h.dataset.di,j:+h.dataset.j},row,id:e.pointerId,to:null,line:document.createElement('div')};
+  drag.line.className='dropline';drag.line.hidden=true;document.body.appendChild(drag.line);row.classList.add('dragging');document.body.classList.add('dragging-now');
+  try{h.setPointerCapture(e.pointerId);}catch(x){}});
+function dragAt(y){if(!drag)return;drag.y=y;
+  const t=dropTarget(drag.c,y);drag.to=t;if(!t){drag.line.hidden=true;return;}
+  const card=document.querySelectorAll('#tb .dayc')[t.di].getBoundingClientRect();drag.line.hidden=false;
+  Object.assign(drag.line.style,{top:(t.line-1)+'px',left:(card.left+12)+'px',width:(card.width-24)+'px'});}
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();dragAt(e.clientY);},{passive:false});
+setInterval(()=>{if(!drag||drag.y==null)return;const y=drag.y,edge=80;if(y<edge){window.scrollBy(0,-Math.ceil((edge-y)/4));dragAt(y);}else if(y>innerHeight-edge){window.scrollBy(0,Math.ceil((y-innerHeight+edge)/4));dragAt(y);}},30);
+function endDrag(apply){if(!drag)return;const d=drag;drag=null;d.line.remove();d.row.classList.remove('dragging');document.body.classList.remove('dragging-now');
+  if(apply&&d.to)moveItem(d.c,d.from,d.to);}
+document.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)endDrag(true);});
+document.addEventListener('pointercancel',()=>endDrag(false));
+$('tb').addEventListener('keydown',e=>{const h=e.target.closest('.drag');if(!h||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
+  const c=h.dataset.c,di=+h.dataset.di,j=+h.dataset.j,n=cur.days[di][c].length;let to=null;
+  if(e.key==='ArrowUp')to=j>0?{di,j:j-1}:(di>0?{di:di-1,j:cur.days[di-1][c].length}:null);
+  else to=j<n-1?{di,j:j+2}:(di<cur.days.length-1?{di:di+1,j:0}:null);
+  if(to&&moveItem(c,{di,j},to)){const nj=e.key==='ArrowUp'?(to.di===di?j-1:to.j):(to.di===di?j+1:0),nd=to.di;
+    const b=document.querySelector(`.drag[data-di="${nd}"][data-c="${c}"][data-j="${nj}"]`);if(b)b.focus();}});
 
 /* ---------- Ask Claude ---------- */
 const AK='trip-ai-key',AM='trip-ai-model';
@@ -873,7 +912,7 @@ $('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e
 DB.trips.forEach(t=>{if(t.schema!==3){keepCopy(t,t.schema===2?'Copy before the accommodation and dates update':'Copy before the transport, food and activities update');migrateTrip(t);}});
 try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
 route();syncUI();
-Sync.pull().then(R=>{const m=Sync.mergeIn(R);if(m.changedLocal)refreshView();if(m.needsPush&&Sync.token())Sync.schedule(0);else Sync.status();if(m.changedLocal)renderCopies();}).catch(e=>{Sync.status();});
+Sync.pull().then(R=>{const m=Sync.mergeIn(R);firstPull=true;if(m.changedLocal||!cur)refreshView();if(m.needsPush&&Sync.token())Sync.schedule(0);else Sync.status();if(m.changedLocal)renderCopies();}).catch(e=>{firstPull=true;if(!cur)route();Sync.status();});
 }
 </script>
 </body>
