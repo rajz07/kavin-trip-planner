@@ -5,8 +5,8 @@
    "name": "Shanghai, Hangzhou and Wangxian Valley",
    "country": "China",
    "cur": "CNY",
-   "rate": 1.65,
-   "rateDate": "",
+   "rate": 1.6264,
+   "rateDate": "2026-11-28",
    "entry": "local",
    "pax": 2,
    "created": 1795849201446,
@@ -19,24 +19,11 @@
      "n": 2,
      "t": [
       {
-       "item": "Airport to hotel",
-       "cost": 0
-      },
-      {
-       "item": "Train to Hangzhou",
-       "cost": 0
+       "item": "Airport to hotel (Didi/Taxi) - for 2",
+       "cost": 170
       }
      ],
-     "f": [
-      {
-       "item": "Meals",
-       "cost": 200
-      },
-      {
-       "item": "Hahaha",
-       "cost": 100
-      }
-     ],
+     "f": [],
      "a": [
       {
        "item": "Xintiandi",
@@ -52,8 +39,8 @@
      "n": 4,
      "t": [
       {
-       "item": "Train Shanghai to Hangzhou",
-       "cost": 0
+       "item": "Train Shanghai to Hangzhou - for 2",
+       "cost": 280
       }
      ],
      "f": [
@@ -206,7 +193,7 @@
      "a": []
     }
    ],
-   "updated": 1795850350957
+   "updated": 1795850759181
   }
  ],
  "deleted": {}
