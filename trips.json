@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795873200253,
+   "updated": 1795873225705,
    "days": [
     {
      "date": "2026-12-27",
@@ -54,13 +54,6 @@
        "v": 2,
        "meal": "Breakfast",
        "place": "Dugout Coffee & Brunch - The bund (Opens 8AM)",
-       "pax": 2,
-       "price": 0
-      },
-      {
-       "v": 2,
-       "meal": "Breakfast",
-       "place": "Cafes around Xintiandi",
        "pax": 2,
        "price": 0
       },
