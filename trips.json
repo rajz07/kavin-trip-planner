@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876790239,
+   "updated": 1795876797063,
    "days": [
     {
      "date": "2026-12-27",
@@ -407,7 +407,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Starbucks reserve",
+       "name": "North Bund Greenland - Silver Egg",
        "pax": 2,
        "price": 0,
        "h": 0,
@@ -415,7 +415,7 @@
       },
       {
        "v": 2,
-       "name": "North Bund Greenland - Silver Egg",
+       "name": "Starbucks reserve",
        "pax": 2,
        "price": 0,
        "h": 0,
