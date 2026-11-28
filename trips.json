@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795873268171,
+   "updated": 1795873280088,
    "days": [
     {
      "date": "2026-12-27",
@@ -59,14 +59,6 @@
       }
      ],
      "a": [
-      {
-       "v": 2,
-       "name": "The Bund",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      },
       {
        "v": 2,
        "name": "Xintiandi",
