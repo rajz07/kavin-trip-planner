@@ -139,6 +139,15 @@ body:not(.ontrip) #askBtn{bottom:max(16px,env(safe-area-inset-bottom))}
 tr.irow.dragging td.itm{opacity:.45}
 .dropline{position:fixed;height:3px;background:#e3b873;border-radius:3px;z-index:40;pointer-events:none;box-shadow:0 0 0 3px rgba(227,184,115,.25)}
 body.dragging-now{user-select:none;cursor:grabbing}
+.vconv{margin-top:18px;background:#1b1e22;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.vcvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.vcvh h4{margin:0;font-size:13px;color:var(--mute);font-weight:500}
+.vrate{font-size:12px;color:var(--mute)}.vrate .linkbtn{font-size:12px}
+.vcvrow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:10px;align-items:end;margin-top:12px}
+.vcvrow label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.vcvrow input{height:64px!important;font:400 30px/1 "DM Serif Display",Georgia,serif!important;padding:0 14px;border-radius:14px;background:#141619}
+.vcveq{text-align:center;color:#e3b873;font-size:22px;padding-bottom:18px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.vchips button{min-height:34px;font-size:13px;border-radius:999px;padding:0 12px;color:var(--mute)}
+@media(max-width:520px){.vcvrow{grid-template-columns:minmax(0,1fr);gap:8px}.vcveq{display:none}.vcvrow input{height:58px!important;font-size:28px!important}}
 .vact{display:flex;gap:8px;align-items:center}
 .vedit{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 #plan .vedit{background:transparent;color:var(--ink);border:1px solid var(--line2);font-weight:500}
@@ -751,9 +760,21 @@ const ICON={
 const ic=(n,c)=>`<svg class="vic" viewBox="0 0 24 24" aria-hidden="true" style="color:${c}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const CC={s:'#e3b873',t:'#6fc2a8',f:'#e98a7a',a:'#a5adff'};
 const modeIcon=m=>({Train:'train',Bus:'bus',Metro:'train',Flight:'plane',Walk:'walk'})[m]||'car';
+const vConv={local:'',home:'',pending:false};
+const r2c=n=>String(Math.round(n*100)/100);
+function vcFrom(which){if(!cur)return;const r=num(cur.rate)||1,L=$('vcLocal'),H=$('vcHome');if(!L||!H)return;
+  if(which==='local'){vConv.local=L.value;vConv.home=L.value===''?'':r2c(num(L.value)/r);H.value=vConv.home;}
+  else{vConv.home=H.value;vConv.local=H.value===''?'':r2c(num(H.value)*r);L.value=vConv.local;}}
+$('vBody').addEventListener('input',e=>{if(e.target.id==='vcLocal')vcFrom('local');else if(e.target.id==='vcHome')vcFrom('home');});
+$('vBody').addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.vconv')&&vConv.pending)setTimeout(()=>{if(vConv.pending&&cur&&!$('view').hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.vconv'))){vConv.pending=false;renderView(cur);}},0);});
+$('vBody').addEventListener('click',async e=>{const q=e.target.closest('[data-q]');if(q){const L=$('vcLocal');L.value=q.dataset.q;vcFrom('local');return;}
+  if(e.target.id==='vcRate'){const b=e.target;b.textContent='Checking…';const v=await liveRate(cur.cur);
+    if(v){cur.rate=Math.round(v*10000)/10000;cur.rateDate=new Date().toISOString().slice(0,10);save();if(vConv.local!=='')vConv.home=r2c(num(vConv.local)/cur.rate);renderView(cur);toast('Rate updated');}
+    else{b.textContent='Update rate';toast('Couldn’t reach the rate service. You can change the rate in Edit trip.');}}});
 function openView(id){const T=DB.trips.find(t=>t.id===id);if(!T){if(!firstPull){cur=null;$('view').hidden=true;$('home').hidden=false;renderHome();return;}location.hash='';return;}
   cur=T;$('home').hidden=true;$('plan').hidden=true;$('view').hidden=false;document.title=T.name+' · Hemierajz’s Vacation Planner';renderView(T);window.scrollTo(0,0);}
-function renderView(T){const ec=entryCode(T),oc=otherCode(T),same=sameCur(T),alt=v=>same?'':fm(conv(T,v),oc);
+function renderView(T){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.vconv')){vConv.pending=true;return;}
+  const ec=entryCode(T),oc=otherCode(T),same=sameCur(T),alt=v=>same?'':fm(conv(T,v),oc);
   const tot={s:0,t:0,f:0,a:0};let travel=0;const per=T.days.map(d=>{const p=parts(d);tot.s+=p.h;tot.t+=p.t;tot.f+=p.f;tot.a+=p.a;travel+=p.tm;return p.h+p.t+p.f+p.a;});
   const all=tot.s+tot.t+tot.f+tot.a,pax=Math.max(1,num(T.pax)||1),maxDay=Math.max(1,...per);
   const first=T.days.find(d=>d.date),last=[...T.days].reverse().find(d=>d.date);
@@ -782,12 +803,14 @@ function renderView(T){const ec=entryCode(T),oc=otherCode(T),same=sameCur(T),alt
        <p>${first?esc(fmtD(first.date)+(last&&last!==first?' – '+fmtD(last.date):''))+' · ':''}${T.days.length} days · ${pax} traveller${pax===1?'':'s'}${count?` · <b class="vcount">${esc(count)}</b>`:''}</p></div>
      <div class="vmoney"><span>Trip total</span><strong>${esc(fm(all,ec))}</strong>${same?'':`<em>≈ ${esc(fm(conv(T,all),oc))}</em>`}<small>${esc(fm(all/pax,ec))} per person${same?'':' · ≈ '+esc(fm(conv(T,all/pax),oc))}</small></div>
    </section>
-   <section class="vstats">
-     <div class="vcard"><h4>Where the money goes</h4><div class="vseg">${seg||'<span style="width:100%;background:var(--line2)"></span>'}</div><ul class="vleg">${legend}</ul></div>
-     <div class="vcard"><h4>Spend per day</h4><ul class="vbars">${T.days.map((d,i)=>`<li><span>${esc(dayLabel(d)||'Day '+(i+1))}</span><div><i style="width:${(per[i]/maxDay*100).toFixed(1)}%"></i></div><b>${esc(fm(per[i],ec))}</b></li>`).join('')}</ul></div>
-     <div class="vcard vnums"><div><b>${nights}</b><span>nights booked</span></div><div><b>${travel?dur(travel):'—'}</b><span>travelling</span></div><div><b>${T.days.reduce((a,d)=>a+d.a.length,0)}</b><span>activities</span></div><div><b>${T.days.reduce((a,d)=>a+d.f.length,0)}</b><span>meals planned</span></div></div>
-   </section>
-   ${stays.length?`<section class="vstays"><h4>Where you’re staying</h4><div class="vstrip">${stays.map(({s,d})=>{const n=Math.max(0,num(s.n));return `<div class="vstay"><b>${esc(s.name||s.type)}</b><span>${esc(d.loc||'')}</span><small>${d.date?esc(fmtD(d.date))+(n?' – '+esc(fmtD(addD(d.date,n))):''):''}${n?' · '+n+(n===1?' night':' nights'):''}</small><em class="st-${esc((s.status||'').toLowerCase().replace(/\s+/g,'-'))}">${esc(s.status||'')}</em></div>`;}).join('')}</div></section>`:''}
+   ${same?'':`<section class="vconv">
+     <div class="vcvh"><h4>Quick converter</h4><span class="vrate">1 MYR = ${esc(String(T.rate))} ${esc(T.cur)}${T.rateDate?' · '+esc(T.rateDate):' · estimate'} · <button type="button" class="linkbtn" id="vcRate">Update rate</button></span></div>
+     <div class="vcvrow"><label><span>${esc(T.cur)}</span><input id="vcLocal" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${esc(vConv.local)}"></label>
+       <span class="vcveq" aria-hidden="true">⇄</span>
+       <label><span>MYR</span><input id="vcHome" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${esc(vConv.home)}"></label></div>
+     <div class="vchips">${[10,20,50,100,200,500,1000].map(n=>`<button type="button" data-q="${n}">${esc(fm(n,T.cur))}</button>`).join('')}</div>
+   </section>`}
+   ${stays.length?`<section class="vstays"><h4>Where you’re staying</h4><div class="vstrip">${stays.map(({s,d})=>{const n=Math.max(0,num(s.n));return `<div class="vstay"><b>${esc(s.name||s.type)}</b><span>${esc(d.loc||'')}</span><small>${d.date?esc(fmtD(d.date))+(n?' – '+esc(fmtD(addD(d.date,n))):''):''}${n?' · '+n+(n===1?' night':' nights'):''}</small><em class="st-${esc((s.status||'').toLowerCase().replace(/\s+/g,'-'))}">${esc([s.status,s.platform].filter(Boolean).join(' - '))}</em></div>`;}).join('')}</div></section>`:''}
    <section class="vdays">${dayHTML}</section>`;
   $('vEdit').setAttribute('href','#trip-'+T.id);}
 
