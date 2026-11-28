@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876178533,
+   "updated": 1795876184562,
    "days": [
     {
      "date": "2026-12-27",
@@ -281,7 +281,7 @@
       },
       {
        "v": 2,
-       "from": "Qingshan Lake Station",
+       "from": "Qingshan Lake Station(Matcha lake)",
        "to": "Jinjiang Station",
        "mode": "Taxi",
        "pax": 2,
