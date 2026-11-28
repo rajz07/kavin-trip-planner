@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875050413,
+   "updated": 1795875057303,
    "days": [
     {
      "date": "2026-12-27",
@@ -223,7 +223,7 @@
       {
        "v": 2,
        "from": "Wangxian Valley",
-       "to": "Ling",
+       "to": "Lingshan Mountain",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
