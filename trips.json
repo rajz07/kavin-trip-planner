@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871832176,
+   "updated": 1795871836064,
    "days": [
     {
      "date": "2026-12-27",
@@ -32,7 +32,7 @@
       {
        "v": 2,
        "from": "Airport",
-       "to": "",
+       "to": "Hotel",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
