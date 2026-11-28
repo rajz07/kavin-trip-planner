@@ -10,13 +10,13 @@
    "entry": "local",
    "pax": 2,
    "created": 1795857216682,
-   "updated": 1795857216682,
+   "updated": 1795857230450,
    "days": [
     {
      "d": "Feb 12",
      "loc": "",
      "hotel": "",
-     "price": 0,
+     "price": 13,
      "n": 1,
      "t": [],
      "f": [],
