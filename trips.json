@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872378551,
+   "updated": 1795872380054,
    "days": [
     {
      "date": "2026-12-27",
@@ -53,7 +53,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Th",
+       "name": "The Bund",
        "pax": 2,
        "price": 0,
        "h": 0,
