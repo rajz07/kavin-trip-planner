@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875992302,
+   "updated": 1795876007278,
    "days": [
     {
      "date": "2026-12-27",
@@ -295,6 +295,14 @@
       {
        "v": 2,
        "name": "Match Lake",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
+      },
+      {
+       "v": 2,
+       "name": "Lei",
        "pax": 2,
        "price": 0,
        "h": 0,
