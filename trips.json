@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876382578,
+   "updated": 1795876390604,
    "days": [
     {
      "date": "2026-12-27",
@@ -131,7 +131,7 @@
       {
        "v": 2,
        "meal": "Lunch",
-       "place": "Explore ",
+       "place": "Explore - Hangzhou",
        "pax": 2,
        "price": 0
       }
