@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872489594,
+   "updated": 1795872495599,
    "days": [
     {
      "date": "2026-12-27",
@@ -53,7 +53,7 @@
       {
        "v": 2,
        "meal": "Breakfast",
-       "place": "Rui Flower coffee bar",
+       "place": "REI Flower coffee bar",
        "pax": 2,
        "price": 0
       }
