@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876881988,
+   "updated": 1795876919454,
    "days": [
     {
      "date": "2026-12-27",
@@ -415,7 +415,7 @@
       },
       {
        "v": 2,
-       "name": "Wukang Road",
+       "name": "Wukang Road - Do magnet",
        "pax": 2,
        "price": 0,
        "h": 0,
