@@ -161,39 +161,9 @@
       }
      ],
      "a": []
-    },
-    {
-     "d": "Jan 3",
-     "loc": "Shanghai",
-     "hotel": "",
-     "price": 0,
-     "n": 1,
-     "t": [],
-     "f": [
-      {
-       "item": "Meals",
-       "cost": 0
-      }
-     ],
-     "a": []
-    },
-    {
-     "d": "Jan 4",
-     "loc": "Shanghai",
-     "hotel": "",
-     "price": 0,
-     "n": 1,
-     "t": [],
-     "f": [
-      {
-       "item": "Meals",
-       "cost": 0
-      }
-     ],
-     "a": []
     }
    ],
-   "updated": 1795850857331
+   "updated": 1795855250100
   }
  ],
  "deleted": {}
