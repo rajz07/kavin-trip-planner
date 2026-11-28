@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795877411152,
+   "updated": 1795877413294,
    "days": [
     {
      "date": "2026-12-27",
@@ -358,14 +358,6 @@
       {
        "v": 2,
        "name": "The Bund - Sunset corridor to see the 6PM light-up",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      },
-      {
-       "v": 2,
-       "name": "",
        "pax": 2,
        "price": 0,
        "h": 0,
