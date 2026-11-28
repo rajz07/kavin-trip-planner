@@ -19,15 +19,25 @@
      "n": 2,
      "t": [
       {
-       "item": "Airport to hotel (Didi/Taxi) - for 2",
-       "cost": 170
+       "v": 2,
+       "from": "Airport to hotel (Didi/Taxi) - for 2",
+       "to": "",
+       "mode": "Didi",
+       "pax": 2,
+       "price": 170,
+       "h": 0,
+       "m": 0
       }
      ],
      "f": [],
      "a": [
       {
-       "item": "Xintiandi",
-       "cost": 0
+       "v": 2,
+       "name": "Xintiandi",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ]
     },
@@ -39,24 +49,40 @@
      "n": 4,
      "t": [
       {
-       "item": "Train Shanghai to Hangzhou - for 2",
-       "cost": 280
+       "v": 2,
+       "from": "Train Shanghai to Hangzhou - for 2",
+       "to": "",
+       "mode": "Train",
+       "pax": 2,
+       "price": 280,
+       "h": 0,
+       "m": 0
       }
      ],
      "f": [
       {
-       "item": "Meals",
-       "cost": 0
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
       },
       {
-       "item": "Hefang Street snacks",
-       "cost": 0
+       "v": 2,
+       "meal": "Snack",
+       "place": "Hefang Street snacks",
+       "pax": 2,
+       "price": 0
       }
      ],
      "a": [
       {
-       "item": "Xiaohe Street, West Lake sunset",
-       "cost": 0
+       "v": 2,
+       "name": "Xiaohe Street, West Lake sunset",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ]
     },
@@ -68,24 +94,43 @@
      "n": 1,
      "t": [
       {
-       "item": "High speed train Hangzhou East to Shangrao",
-       "cost": 0
+       "v": 2,
+       "from": "High speed train Hangzhou East to Shangrao",
+       "to": "",
+       "mode": "Train",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       },
       {
-       "item": "Taxi Shangrao to Wangxian Valley",
-       "cost": 0
+       "v": 2,
+       "from": "Taxi Shangrao to Wangxian Valley",
+       "to": "",
+       "mode": "Taxi",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ],
      "f": [
       {
-       "item": "Meals",
-       "cost": 0
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
       }
      ],
      "a": [
       {
-       "item": "Wangxian Valley ticket",
-       "cost": 0
+       "v": 2,
+       "name": "Wangxian Valley ticket",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ]
     },
@@ -97,28 +142,51 @@
      "n": 1,
      "t": [
       {
-       "item": "Taxi to Lingshan Mountain",
-       "cost": 0
+       "v": 2,
+       "from": "Taxi to Lingshan Mountain",
+       "to": "",
+       "mode": "Taxi",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       },
       {
-       "item": "Train Shangrao to Hangzhou",
-       "cost": 0
+       "v": 2,
+       "from": "Train Shangrao to Hangzhou",
+       "to": "",
+       "mode": "Train",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ],
      "f": [
       {
-       "item": "Meals",
-       "cost": 0
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
       }
      ],
      "a": [
       {
-       "item": "Lingshan Mountain ticket and escalator",
-       "cost": 0
+       "v": 2,
+       "name": "Lingshan Mountain ticket and escalator",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       },
       {
-       "item": "Leifeng Pagoda ticket",
-       "cost": 0
+       "v": 2,
+       "name": "Leifeng Pagoda ticket",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ]
     },
@@ -131,14 +199,21 @@
      "t": [],
      "f": [
       {
-       "item": "Meals",
-       "cost": 0
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
       }
      ],
      "a": [
       {
-       "item": "West Lake, Xiaohe Street, Matcha Lake",
-       "cost": 0
+       "v": 2,
+       "name": "West Lake, Xiaohe Street, Matcha Lake",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ]
     },
@@ -150,20 +225,30 @@
      "n": 3,
      "t": [
       {
-       "item": "Train Hangzhou to Shanghai",
-       "cost": 0
+       "v": 2,
+       "from": "Train Hangzhou to Shanghai",
+       "to": "",
+       "mode": "Train",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
       }
      ],
      "f": [
       {
-       "item": "Meals",
-       "cost": 0
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
       }
      ],
      "a": []
     }
    ],
-   "updated": 1795855250100
+   "updated": 1795855250100,
+   "schema": 2
   }
  ],
  "deleted": {}
