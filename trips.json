@@ -1,6 +1,71 @@
 {
  "trips": [
   {
+   "id": "mx070otml2dv",
+   "name": "South Korea trip",
+   "country": "South Korea",
+   "cur": "KRW",
+   "rate": 323.9426,
+   "rateDate": "2026-11-28",
+   "entry": "local",
+   "pax": 2,
+   "created": 1795857216682,
+   "updated": 1795857216682,
+   "days": [
+    {
+     "d": "Feb 12",
+     "loc": "",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [],
+     "a": []
+    },
+    {
+     "d": "Feb 13",
+     "loc": "",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [],
+     "a": []
+    },
+    {
+     "d": "Feb 14",
+     "loc": "",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [],
+     "a": []
+    },
+    {
+     "d": "Feb 15",
+     "loc": "",
+     "hotel": "",
+     "price": 0,
+     "n": 1,
+     "t": [],
+     "f": [],
+     "a": []
+    },
+    {
+     "d": "Feb 16",
+     "loc": "",
+     "hotel": "",
+     "price": 0,
+     "n": 0,
+     "t": [],
+     "f": [],
+     "a": []
+    }
+   ],
+   "schema": 2
+  },
+  {
    "id": "china-2026",
    "name": "Shanghai, Hangzhou and Wangxian Valley",
    "country": "China",
