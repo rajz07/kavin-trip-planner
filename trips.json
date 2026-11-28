@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872114416,
+   "updated": 1795872116581,
    "days": [
     {
      "date": "2026-12-27",
@@ -108,7 +108,7 @@
        "v": 2,
        "type": "Hotel",
        "name": "Jinglai boutique",
-       "platform": "Trip.com",
+       "platform": "Agoda",
        "status": "Not booked",
        "rooms": 1,
        "price": 0,
