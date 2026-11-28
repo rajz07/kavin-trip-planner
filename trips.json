@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875932957,
+   "updated": 1795875936718,
    "days": [
     {
      "date": "2026-12-27",
@@ -281,7 +281,7 @@
       },
       {
        "v": 2,
-       "from": "",
+       "from": "Qingshan Lake Station",
        "to": "",
        "mode": "Taxi",
        "pax": 2,
