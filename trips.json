@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874046271,
+   "updated": 1795874051138,
    "days": [
     {
      "date": "2026-12-27",
@@ -68,7 +68,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Anfu Road",
+       "name": "Xintiandi",
        "pax": 2,
        "price": 0,
        "h": 0,
@@ -76,7 +76,7 @@
       },
       {
        "v": 2,
-       "name": "Xintiandi",
+       "name": "Anfu Road",
        "pax": 2,
        "price": 0,
        "h": 0,
