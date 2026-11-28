@@ -94,6 +94,12 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 .r1.t{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 130px}
 .r1.f{grid-template-columns:140px minmax(0,1fr)}
 .r1.a{grid-template-columns:minmax(0,1fr)}
+.dh{display:flex;gap:4px;align-items:center}.dh input{min-width:0}
+.tog{min-height:34px;width:30px;flex:none;padding:0;border:none;background:transparent;color:var(--ink);font-size:16px}
+.tog:hover{background:rgba(255,255,255,.08)}
+.dayc.col tr:not(.day):not(.dtot){display:none}
+.dayc.col tr.dtot td{border-top:none}.dayc.col .dsub>*{visibility:hidden}
+.dayc.col{padding-bottom:6px}
 .still{font-size:12px;color:var(--mute);padding:4px 2px}.still b{color:var(--ink);font-weight:600}
 .sb{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(227,184,115,.15);color:#e3b873;margin-right:4px}
 td.addrow{padding:4px 6px 8px}.addstay{min-height:32px;font-size:12px;border-style:dashed;background:transparent;color:#e3b873;border-color:rgba(227,184,115,.45)}
@@ -253,14 +259,15 @@ footer{font-size:12px}
   <div class="toolbar">
     <button id="dl" type="button">Download for Excel</button>
     <button id="copy" type="button">Copy table</button>
+    <button id="colAll" type="button">Collapse all</button>
     <button id="del" type="button" class="danger">Delete trip</button>
     <span class="st sync"></span>
   </div>
 
   <div class="scroll"><div class="sheet">
-    <div class="hdw"><table class="hd"><colgroup><col style="width:12%"><col style="width:17%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup><thead><tr><th>Date</th><th>Day</th><th colspan="2">Location</th><th></th><th class="num">Day total</th><th></th></tr></thead></table></div>
+    <div class="hdw"><table class="hd"><colgroup><col style="width:17%"><col style="width:12%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup><thead><tr><th>Date</th><th>Day</th><th colspan="2">Location</th><th></th><th class="num">Day total</th><th></th></tr></thead></table></div>
     <div id="tb"></div>
-    <div class="ttot"><table><colgroup><col style="width:12%"><col style="width:17%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup><tr><td colspan="5">Trip total</td><td class="num"><div id="fAll"></div><div class="x" id="xfAll"></div></td><td></td></tr></table></div>
+    <div class="ttot"><table><colgroup><col style="width:17%"><col style="width:12%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup><tr><td colspan="5">Trip total</td><td class="num"><div id="fAll"></div><div class="x" id="xfAll"></div></td><td></td></tr></table></div>
   </div></div>
   <div class="err" id="err" role="alert"></div>
   <button id="addDay" type="button">+ Add day</button>
@@ -442,20 +449,28 @@ function itemFields(i,k,j,it){
   if(k==='f')return `<div class="r1 f">${selF(i,k,j,'meal','Meal',MEALS,it.meal)}${fld(i,k,j,'place','Place or dish',it.place,'Restaurant name')}</div><div class="r2 f">${money}</div>`;
   return `<div class="r1 a">${fld(i,k,j,'name','Attraction or activity',it.name,'West Lake boat ride')}</div><div class="r2">${money}${time('Time')}</div>`;}
 const TINTS=[['#2a2219','#4b3b27'],['#1b2431','#31445e'],['#1b2a22','#30503e'],['#251f31','#45385f'],['#2e1f24','#563843'],['#192a2a','#2f5050'],['#29271a','#4c482b']];
-const COLG='<colgroup><col style="width:12%"><col style="width:17%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup>';
+const COLG='<colgroup><col style="width:17%"><col style="width:12%"><col style="width:23%"><col style="width:14%"><col style="width:9%"><col style="width:18%"><col style="width:7%"></colgroup>';
 function dayGap(T,p,i){const a=pd(T.days[p].date),b=pd(T.days[i].date);return a&&b?Math.round((b-a)/86400000):i-p;}
 function covering(T,i){const out=[];for(let p=0;p<i;p++){(T.days[p].s||[]).forEach(it=>{const g=dayGap(T,p,i),n=Math.max(0,Math.round(num(it.n)));if(g>0&&g<n)out.push({it,from:T.days[p],night:g+1,n});});}return out;}
+const CK='trip-collapsed';
+function colMap(){try{return JSON.parse(localStorage.getItem(CK)||'{}');}catch(e){return {};}}
+const dayKey=(d,i)=>d.date||('i'+i);
+function isCol(T,d,i){const m=colMap();return !!(m[T.id]&&m[T.id][dayKey(d,i)]);}
+function setCol(T,d,i,v){const m=colMap();m[T.id]=m[T.id]||{};if(v)m[T.id][dayKey(d,i)]=1;else delete m[T.id][dayKey(d,i)];try{localStorage.setItem(CK,JSON.stringify(m));}catch(e){}}
+function applyCol(el,c){el.classList.toggle('col',c);const b=el.querySelector('[data-tog]');if(b){b.setAttribute('aria-expanded',String(!c));b.textContent=c?'▸':'▾';b.title=c?'Expand day':'Collapse day';}}
 function renderTable(){const T=cur;
   $('tb').innerHTML=T.days.map((d,i)=>{const tn=TINTS[i%TINTS.length];
     if(!d.s)d.s=[];
-    let h=`<tr class="day"><td><input type="date" data-i="${i}" data-c="" data-j="0" data-k="date" data-old="${esc(d.date||'')}" value="${esc(d.date||'')}" aria-label="Date"></td><td><div class="wd" id="wd${i}"></div></td><td colspan="2">${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td></td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
+    let h=`<tr class="day"><td><div class="dh"><button type="button" class="tog" data-tog="${i}" aria-label="Collapse or expand day ${i+1}" aria-expanded="true">▾</button><input type="date" data-i="${i}" data-c="" data-j="0" data-k="date" data-old="${esc(d.date||'')}" value="${esc(d.date||'')}" aria-label="Date"></div></td><td><div class="wd" id="wd${i}"></div></td><td colspan="2">${inp(i,'',0,'loc',d.loc,'City',0,'Location')}</td><td></td><td class="num dsub"><div id="sub${i}"></div><div class="x" id="xsub${i}"></div></td><td><button class="ghost" data-del-day="${i}" aria-label="Remove day">✕</button></td></tr>`;
     CATS.forEach(([k,lab])=>{
       h+=`<tr class="cat"><td colspan="7"><span class="tag ${k}">${lab}<button data-add="${i}" data-c="${k}" aria-label="Add ${lab.toLowerCase()}">+</button></span><span class="csum" id="cs${i}${k}"></span></td></tr>`;
       if(k==='s')h+=covering(T,i).map(c=>`<tr><td></td><td colspan="5" class="itm"><div class="still"><span class="sb">Still booked</span> <b>${esc(c.it.name||c.it.type)}</b>${c.it.name?' · '+esc(c.it.type):''} · night ${c.night} of ${c.n} · paid on ${esc(dayLabel(c.from)||'an earlier day')}</div></td><td></td></tr>`).join('');
       h+=d[k].map((it,j)=>`<tr><td></td><td colspan="5" class="itm">${itemFields(i,k,j,it)}</td><td><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button></td></tr>`).join('');
 });
     h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${dayLabel(d)?' · '+esc(dayLabel(d)):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
-    return `<div class="dayc" style="--tint:${tn[0]};--tintb:${tn[1]}"><table>${COLG}<tbody>${h}</tbody></table></div>`;}).join('');
+    return `<div class="dayc${isCol(T,d,i)?' col':''}" data-day="${i}" style="--tint:${tn[0]};--tintb:${tn[1]}"><table>${COLG}<tbody>${h}</tbody></table></div>`;}).join('');
+  document.querySelectorAll('#tb .dayc').forEach(el=>applyCol(el,el.classList.contains('col')));
+  {const els=[...document.querySelectorAll('#tb .dayc')];const b=$('colAll');if(b)b.textContent=els.length&&els.every(el=>el.classList.contains('col'))?'Expand all':'Collapse all';}
   totals();}
 
 function rateUI(){const T=cur,same=sameCur(T);
@@ -485,6 +500,7 @@ $('tb').addEventListener('change',e=>{const x=e.target;if(x.dataset.k!=='date')r
   for(let j=i+1;j<cur.days.length;j++){const dj=cur.days[j];if(!dj.date||(old&&dj.date===addD(old,j-i))){dj.date=nv?addD(nv,j-i):dj.date;}}
   cur.days[i].date=nv;save();renderTable();});
 $('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tog!==undefined){const i=+b.dataset.tog,el=b.closest('.dayc'),c=!el.classList.contains('col');applyCol(el,c);setCol(cur,cur.days[i],i,c);return;}
   if(b.dataset.delDay!==undefined){cur.days.splice(+b.dataset.delDay,1);renderTable();save();return;}
   if(b.dataset.del!==undefined){cur.days[+b.dataset.del][b.dataset.c].splice(+b.dataset.j,1);renderTable();save();return;}
   if(b.dataset.add!==undefined){const i=+b.dataset.add,c=b.dataset.c,arr=cur.days[i][c],l=arr[arr.length-1];
@@ -494,6 +510,8 @@ $('rate').addEventListener('input',e=>{const v=num(e.target.value);if(v>0){cur.r
 $('entry').addEventListener('change',e=>{cur.entry=e.target.value;totals();save();});
 $('pax').addEventListener('input',e=>{cur.pax=Math.max(1,Math.round(num(e.target.value))||1);totals();save();});
 $('cHome').addEventListener('input',convHome);$('cLocal').addEventListener('input',convLocal);
+$('colAll').addEventListener('click',()=>{const els=[...document.querySelectorAll('#tb .dayc')],c=els.some(el=>!el.classList.contains('col'));
+  els.forEach((el,i)=>{applyCol(el,c);setCol(cur,cur.days[i],i,c);});$('colAll').textContent=c?'Expand all':'Collapse all';});
 let delArm=0;
 $('del').addEventListener('click',()=>{const b=$('del');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete trip';},4000);return;}
   keepCopy(cur,'Copy before you deleted it');DB.deleted[cur.id]=Date.now();markDirty(cur.id);DB.trips=DB.trips.filter(t=>t.id!==cur.id);persist();cur=null;location.hash='';toast('Trip deleted');});
