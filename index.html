@@ -113,7 +113,13 @@ tfoot .x{color:var(--red);opacity:.85}
 .tag.a{background:var(--panel);color:var(--mute)}
 .tag button{min-height:24px;height:24px;width:24px;padding:0;border:none;background:transparent;color:inherit;border-radius:50%;font-size:16px}
 .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
-.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+ #fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;min-height:52px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;border:none;font-weight:600;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#fab:hover{background:var(--red);opacity:.92}
+#fab .dot{width:9px;height:9px;border-radius:50%;background:#fff;display:none}
+#fab.unsaved .dot{display:inline-block}
+#fab.ok{background:var(--jade);color:light-dark(#fff,#0d1f1a)}
+body{padding-bottom:84px}
+.toast{bottom:84px!important;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 footer{color:var(--mute);font-size:13px;margin-top:20px}
@@ -224,6 +230,7 @@ footer{color:var(--mute);font-size:13px;margin-top:20px}
   <button id="addDay" type="button">+ Add day</button>
   <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
+<button id="fab" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="fabTxt">Save</span></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -275,7 +282,7 @@ DB.trips.forEach(t=>{if(t.schema!==2){keepCopy(t,'Copy before the transport, foo
 try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
 function markDirty(id){DB.dirty[id]=Date.now();}
 function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
-function persist(){persistLocal();Sync.schedule();}
+function persist(){persistLocal();try{fab('unsaved');}catch(e){}Sync.schedule();}
 persistLocal();
 
 /* ---------- money helpers for a trip ---------- */
@@ -354,7 +361,7 @@ $('copyList').addEventListener('click',e=>{const b=e.target.closest('[data-resto
 
 /* ---------- trip view ---------- */
 let cur=null;
-const save=()=>{if(cur){cur.updated=Date.now();markDirty(cur.id);if(!lastCopy[cur.id]||Date.now()-lastCopy[cur.id]>600000){lastCopy[cur.id]=Date.now();keepCopy(cur,'Automatic copy while editing');}}persist();};
+const save=()=>{if(cur){const ix=DB.trips.findIndex(t=>t.id===cur.id);if(ix<0)DB.trips.unshift(cur);else if(DB.trips[ix]!==cur)DB.trips[ix]=cur;cur.updated=Date.now();markDirty(cur.id);if(!lastCopy[cur.id]||Date.now()-lastCopy[cur.id]>600000){lastCopy[cur.id]=Date.now();keepCopy(cur,'Automatic copy while editing');}}persist();};
 function totals(){const T=cur;let S={h:0,t:0,f:0,a:0};const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
   const alt=v=>same?'':'≈ '+fm(conv(T,v),oc);
   T.days.forEach((d,i)=>{const p=parts(d);for(const k in S)S[k]+=p[k];const s=p.h+p.t+p.f+p.a,set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
@@ -468,7 +475,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
     const out=[];
     new Set([...rmap.keys(),...lmap.keys()]).forEach(id=>{const L=lmap.get(id),Rt=rmap.get(id);
       if(DB.dirty[id]){if(L){out.push(L);delete del[id];}return;}
-      if(Rt&&!(rd[id]>=(Rt.updated||0))){if(L&&JSON.stringify(L)!==JSON.stringify(Rt))keepCopy(L,'This device’s copy, before a newer one loaded from GitHub');out.push(Rt);return;}
+      if(Rt&&!(rd[id]>=(Rt.updated||0))){if(L&&JSON.stringify(L)===JSON.stringify(Rt)){out.push(L);return;}if(L)keepCopy(L,'This device’s copy, before a newer one loaded from GitHub');out.push(Rt);return;}
       if(L){if(rd[id]||DB.deleted[id]){keepCopy(L,'Deleted on another device');return;}out.push(L);markDirty(id);}});
     DB.trips=out.sort((a,b)=>(b.created||0)-(a.created||0));DB.deleted=del;persistLocal();
     return {changedLocal:JSON.stringify(DB.trips)!==before,needsPush:Object.keys(DB.dirty).length>0};},
@@ -482,17 +489,30 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
       let sent=Date.now(),r=await this.put(keep);
       if(r.status===409||r.status===422){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();sent=Date.now();r=await this.put();}
       if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
-      const j=await r.json();this.sha=j.content&&j.content.sha;for(const k in DB.dirty)if(DB.dirty[k]<=sent)delete DB.dirty[k];persistLocal();this.last=Date.now();this.err='';this.status();}
+      const j=await r.json();this.sha=j.content&&j.content.sha;for(const k in DB.dirty)if(DB.dirty[k]<=sent)delete DB.dirty[k];persistLocal();this.last=Date.now();if(!Object.keys(DB.dirty).length)fab('saved');this.err='';this.status();}
     catch(e){if(e.status===401){this.err='Your GitHub token has expired or is wrong, so changes are only on this device. Reconnect on the All trips page.';this.status();}
       else if(e.status===403||e.status===404){this.err='Your GitHub token can’t save to kavin-trip-planner. Make a new one with Contents set to Read and write, then reconnect.';this.status();}
       else{this.err='';this.show('Not saved to GitHub yet. Your changes are kept on this device and will upload when it reconnects.',true);setTimeout(()=>this.schedule(0),20000);}}
     finally{this.busy=false;if(this.again){this.again=false;this.schedule(500);}}}};
-function refreshView(){if(cur){const id=cur.id;cur=DB.trips.find(t=>t.id===id)||null;if(!cur){location.hash='';return;}const f=document.activeElement;if(f&&f.closest&&f.closest('#plan'))return;}route();}
+function refreshView(){if(cur){const id=cur.id;if(DB.dirty[id])return;const n=DB.trips.find(t=>t.id===id)||null;if(!n){cur=null;location.hash='';return;}cur=n;}route();}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();else Sync.poll();});
 setInterval(()=>{if(document.visibilityState==='visible')Sync.poll();},30000);
 window.addEventListener('pagehide',()=>Sync.flush());
 
-function syncUI(){const has=!!Sync.token();$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
+function fab(state){const b=$('fab'),t=$('fabTxt');b.classList.remove('unsaved','ok');
+  if(state==='saving'){t.textContent='Saving…';}
+  else if(state==='saved'){b.classList.add('ok');t.textContent='Saved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+  else if(state==='synced'){b.classList.add('ok');t.textContent='All saved';}
+  else if(state==='local'){b.classList.add('ok');t.textContent='Saved on this device';}
+  else if(state==='error'){b.classList.add('unsaved');t.textContent='Not saved · tap to retry';}
+  else{b.classList.add('unsaved');t.textContent='Save';}}
+$('fab').addEventListener('click',async()=>{if(cur)save();else persistLocal();
+  if(!Sync.token()){fab('local');toast('Saved on this device. Connect GitHub on the All trips page to save online too.');return;}
+  clearTimeout(Sync.timer);Sync.timer=null;fab('saving');
+  for(let n=0;n<40&&Sync.busy;n++)await new Promise(r=>setTimeout(r,250));
+  await Sync.run();
+  if(Sync.last&&Date.now()-Sync.last<5000&&!Sync.err&&!Object.keys(DB.dirty).length){fab('saved');toast('Saved to GitHub');}else{fab('error');toast(Sync.err||'Couldn’t reach GitHub. Your changes are kept on this device.');}});
+function syncUI(){const has=!!Sync.token();fab(Object.keys(DB.dirty).length?'unsaved':has?'synced':'local');$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
 $('tokForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('tok').value.trim(),er=$('tokErr');er.textContent='';
   if(!t){er.textContent='Paste your token first.';return;}
   try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+t}});
