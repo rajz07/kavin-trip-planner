@@ -55,6 +55,16 @@
        "rooms": 1,
        "price": 427,
        "n": 2
+      },
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "",
+       "platform": "Trip.com",
+       "status": "Not booked",
+       "rooms": 1,
+       "price": 0,
+       "n": 1
       }
      ],
      "date": "2026-12-28"
@@ -293,7 +303,7 @@
      "date": "2027-01-02"
     }
    ],
-   "updated": 1795858502627,
+   "updated": 1795858519504,
    "schema": 3
   }
  ],
