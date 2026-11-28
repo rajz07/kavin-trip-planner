@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871681716,
+   "updated": 1795871683872,
    "days": [
     {
      "date": "2026-12-28",
@@ -20,7 +20,7 @@
       {
        "v": 2,
        "type": "Hotel",
-       "name": "Jin",
+       "name": "gJin",
        "platform": "Trip.com",
        "status": "Not booked",
        "rooms": 1,
