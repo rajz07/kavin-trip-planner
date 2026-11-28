@@ -228,6 +228,32 @@
      "date": "2027-01-01"
     },
     {
+     "d": "Jan 1",
+     "loc": "Hangzhou",
+     "t": [],
+     "f": [
+      {
+       "v": 2,
+       "meal": "Lunch",
+       "place": "Meals",
+       "pax": 2,
+       "price": 0
+      }
+     ],
+     "a": [
+      {
+       "v": 2,
+       "name": "West Lake, Xiaohe Street, Matcha Lake",
+       "pax": 2,
+       "price": 0,
+       "h": 0,
+       "m": 0
+      }
+     ],
+     "s": [],
+     "date": "2027-01-02"
+    },
+    {
      "date": "2027-01-03",
      "d": "",
      "loc": "Hangzhou",
@@ -237,7 +263,7 @@
      "a": []
     }
    ],
-   "updated": 1795859759854,
+   "updated": 1795859762654,
    "schema": 3
   }
  ],
