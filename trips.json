@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875153712,
+   "updated": 1795875161046,
    "days": [
     {
      "date": "2026-12-27",
@@ -236,7 +236,7 @@
        "to": "Shangrao Station",
        "mode": "Bus",
        "pax": 1,
-       "price": 80,
+       "price": 15,
        "h": 0,
        "m": 0
       }
