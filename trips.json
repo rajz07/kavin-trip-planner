@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795874770079,
+   "updated": 1795874777259,
    "days": [
     {
      "date": "2026-12-27",
@@ -186,7 +186,7 @@
       {
        "v": 2,
        "from": "Shangrao Station",
-       "to": "Wan",
+       "to": "Wangxian Valley",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
