@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876171109,
+   "updated": 1795876178533,
    "days": [
     {
      "date": "2026-12-27",
@@ -272,7 +272,7 @@
       {
        "v": 2,
        "from": "Jinjiang Station (hangzhou)",
-       "to": "Qingshan Lake Station",
+       "to": "Qingshan Lake Station(Matcha lake)",
        "mode": "Train",
        "pax": 0,
        "price": 20,
