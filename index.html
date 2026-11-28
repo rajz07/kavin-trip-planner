@@ -100,6 +100,10 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 .dayc.col tr:not(.day):not(.dtot){display:none}
 .dayc.col tr.dtot td{border-top:none}.dayc.col .dsub>*{visibility:hidden}
 .dayc.col{padding-bottom:6px}
+.undo{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:12px;background:#f1efe9;color:#17181b;border-radius:12px;padding:6px 6px 6px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:calc(100% - 200px)}
+.undo button{min-height:36px;background:#17181b;color:#fff;border:none;font-weight:600;padding:0 14px}
+.undo button:hover{background:#2a2c30}
+@media(max-width:520px){.undo{max-width:calc(100% - 32px);bottom:76px}}
 .still{font-size:12px;color:var(--mute);padding:4px 2px}.still b{color:var(--ink);font-weight:600}
 .sb{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(227,184,115,.15);color:#e3b873;margin-right:4px}
 td.addrow{padding:4px 6px 8px}.addstay{min-height:32px;font-size:12px;border-style:dashed;background:transparent;color:#e3b873;border-color:rgba(227,184,115,.45)}
@@ -273,6 +277,7 @@ footer{font-size:12px}
   <button id="addDay" type="button">+ Add day</button>
   <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
+<div id="undo" class="undo" role="status" hidden><span id="undoTxt"></span><button id="undoBtn" type="button">Undo</button></div>
 <button id="fab" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="fabTxt">Save</span></button>
 <div class="toast" id="toast"></div>
 
@@ -496,13 +501,20 @@ $('pName').addEventListener('input',e=>{cur.name=e.target.value;save();});
 $('tb').addEventListener('input',e=>{const x=e.target;if(!x.dataset.k)return;const d=cur.days[+x.dataset.i];
   const tgt=x.dataset.c?d[x.dataset.c][+x.dataset.j]:d;tgt[x.dataset.k]=x.type==='number'?(x.value===''?0:num(x.value)):x.value;$('err').textContent='';totals();save();
   if(x.dataset.c==='s'&&(x.dataset.k==='n'||x.dataset.k==='name'||x.dataset.k==='type')){clearTimeout(window.__rt);window.__rt=setTimeout(()=>{const f=document.activeElement,sel=f&&f.dataset&&f.dataset.k?`[data-i="${f.dataset.i}"][data-c="${f.dataset.c}"][data-j="${f.dataset.j}"][data-k="${f.dataset.k}"]`:null;renderTable();if(sel){const n=document.querySelector(sel);if(n){n.focus();}}},600);}});
+let undoFn=null,undoTimer=null;
+function offerUndo(msg,fn){undoFn=fn;$('undoTxt').textContent=msg;$('undo').hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(()=>{$('undo').hidden=true;undoFn=null;},10000);}
+$('undoBtn').addEventListener('click',()=>{const f=undoFn;undoFn=null;clearTimeout(undoTimer);$('undo').hidden=true;if(f){f();toast('Restored');}});
+function snapDays(msg){const id=cur.id,snap=JSON.parse(JSON.stringify(cur.days));
+  offerUndo(msg,()=>{const T=DB.trips.find(t=>t.id===id);if(!T)return;T.days=snap;T.updated=Date.now();markDirty(id);
+    if(cur&&cur.id===id){cur=T;renderTable();save();}else persist();});}
+const itemName=(c,it)=>c==='s'?(it.name||'stay'):c==='t'?([it.from,it.to].filter(Boolean).join(' → ')||'transport'):c==='f'?(it.place||it.meal||'food'):(it.name||'activity');
 $('tb').addEventListener('change',e=>{const x=e.target;if(x.dataset.k!=='date')return;const i=+x.dataset.i,old=x.dataset.old||'',nv=x.value;
   for(let j=i+1;j<cur.days.length;j++){const dj=cur.days[j];if(!dj.date||(old&&dj.date===addD(old,j-i))){dj.date=nv?addD(nv,j-i):dj.date;}}
   cur.days[i].date=nv;save();renderTable();});
 $('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tog!==undefined){const i=+b.dataset.tog,el=b.closest('.dayc'),c=!el.classList.contains('col');applyCol(el,c);setCol(cur,cur.days[i],i,c);return;}
-  if(b.dataset.delDay!==undefined){cur.days.splice(+b.dataset.delDay,1);renderTable();save();return;}
-  if(b.dataset.del!==undefined){cur.days[+b.dataset.del][b.dataset.c].splice(+b.dataset.j,1);renderTable();save();return;}
+  if(b.dataset.delDay!==undefined){const i=+b.dataset.delDay,d=cur.days[i];snapDays('Removed Day '+(i+1)+(dayLabel(d)?' ('+dayLabel(d)+')':''));cur.days.splice(i,1);renderTable();save();return;}
+  if(b.dataset.del!==undefined){const arr=cur.days[+b.dataset.del][b.dataset.c],it=arr[+b.dataset.j];snapDays('Removed '+itemName(b.dataset.c,it));arr.splice(+b.dataset.j,1);renderTable();save();return;}
   if(b.dataset.add!==undefined){const i=+b.dataset.add,c=b.dataset.c,arr=cur.days[i][c],l=arr[arr.length-1];
     arr.push(newItem(c,cur.pax));renderTable();save();const key=c==='t'?'from':c==='f'?'place':'name';if(c==='s'&&arr.length===1){const it=arr[0];it.n=1;}const ins=document.querySelectorAll(`input[data-i="${i}"][data-c="${c}"][data-k="${key}"]`);if(ins.length)ins[ins.length-1].focus();}});
 $('addDay').addEventListener('click',()=>{const lastD=cur.days[cur.days.length-1];const nd=lastD&&lastD.date?addD(lastD.date,1):'';cur.days.push({date:nd,d:nd?'':'Day '+(cur.days.length+1),loc:lastD?lastD.loc:'',s:[],t:[],f:[],a:[]});renderTable();save();});
@@ -514,7 +526,7 @@ $('colAll').addEventListener('click',()=>{const els=[...document.querySelectorAl
   els.forEach((el,i)=>{applyCol(el,c);setCol(cur,cur.days[i],i,c);});$('colAll').textContent=c?'Expand all':'Collapse all';});
 let delArm=0;
 $('del').addEventListener('click',()=>{const b=$('del');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete trip';},4000);return;}
-  keepCopy(cur,'Copy before you deleted it');DB.deleted[cur.id]=Date.now();markDirty(cur.id);DB.trips=DB.trips.filter(t=>t.id!==cur.id);persist();cur=null;location.hash='';toast('Trip deleted');});
+  keepCopy(cur,'Copy before you deleted it');{const gone=JSON.parse(JSON.stringify(cur));offerUndo('Deleted '+gone.name,()=>{delete DB.deleted[gone.id];DB.trips=DB.trips.filter(t=>t.id!==gone.id);gone.updated=Date.now();DB.trips.unshift(gone);markDirty(gone.id);persist();location.hash='trip-'+gone.id;});}DB.deleted[cur.id]=Date.now();markDirty(cur.id);DB.trips=DB.trips.filter(t=>t.id!==cur.id);persist();cur=null;location.hash='';toast('Trip deleted');});
 
 function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const ec=entryCode(T),oc=otherCode(T),same=sameCur(T);
