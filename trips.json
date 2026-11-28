@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876252526,
+   "updated": 1795876255687,
    "days": [
     {
      "date": "2026-12-27",
@@ -331,7 +331,7 @@
        "v": 2,
        "from": "Hangzhou",
        "to": "Shanghai",
-       "mode": "Taxi",
+       "mode": "Train",
        "pax": 2,
        "price": 0,
        "h": 0,
