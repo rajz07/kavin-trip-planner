@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795877955491,
+   "updated": 1795877983954,
    "days": [
     {
      "date": "2026-12-27",
@@ -407,8 +407,8 @@
      "t": [
       {
        "v": 2,
-       "from": "",
-       "to": "",
+       "from": "Jinglai boutique",
+       "to": "Airport",
        "mode": "Taxi",
        "pax": 2,
        "price": 0,
