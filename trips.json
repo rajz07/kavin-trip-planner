@@ -10,13 +10,24 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795871675954,
+   "updated": 1795871678672,
    "days": [
     {
      "date": "2026-12-28",
      "d": "",
      "loc": "Shanghai",
-     "s": [],
+     "s": [
+      {
+       "v": 2,
+       "type": "Hotel",
+       "name": "",
+       "platform": "Trip.com",
+       "status": "Not booked",
+       "rooms": 1,
+       "price": 0,
+       "n": 1
+      }
+     ],
      "t": [],
      "f": [],
      "a": []
