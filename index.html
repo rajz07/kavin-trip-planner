@@ -100,6 +100,26 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 .dayc.col tr:not(.day):not(.dtot){display:none}
 .dayc.col tr.dtot td{border-top:none}.dayc.col .dsub>*{visibility:hidden}
 .dayc.col{padding-bottom:6px}
+ #askBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);z-index:20;min-height:44px;padding:0 18px;border-radius:999px;background:#d97757;color:#fff;border:none;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#askBtn:hover{background:#c96a4b}
+.ai{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:30;background:#16181b;border-left:1px solid var(--line2);display:flex;flex-direction:column;box-shadow:-12px 0 30px rgba(0,0,0,.35)}
+.ai[hidden]{display:none!important}
+.aih{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.aih b{font-size:15px}.aictx{font-size:11px;color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aih select{width:auto;height:32px;font-size:12px;padding:0 6px}
+.aikey{padding:16px;display:grid;gap:10px}.aikey p{margin:0;font-size:13px;color:var(--mute)}
+.ailog{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.msg{font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:#2b2e33;padding:8px 12px;border-radius:12px 12px 2px 12px}
+.msg.a{align-self:flex-start}.msg.a p{margin:0 0 8px}.msg.a ul{margin:0 0 8px;padding-left:18px}
+.msg.e{color:var(--red);font-size:13px}
+.aisugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
+.aisugg button{min-height:30px;font-size:12px;border-radius:999px;padding:0 10px;color:var(--mute)}
+.aiform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.aiform textarea{flex:1;font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;resize:none}
+.aiform button{background:#d97757;color:#fff;border:none;font-weight:600}
+.aiforget{margin:0 16px 10px;align-self:flex-start;font-size:12px}
+.typing{color:var(--mute);font-size:13px}
 .undo{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:12px;background:#f1efe9;color:#17181b;border-radius:12px;padding:6px 6px 6px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:calc(100% - 200px)}
 .undo button{min-height:36px;background:#17181b;color:#fff;border:none;font-weight:600;padding:0 14px}
 .undo button:hover{background:#2a2c30}
@@ -277,6 +297,23 @@ footer{font-size:12px}
   <button id="addDay" type="button">+ Add day</button>
   <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
+<button id="askBtn" type="button" aria-controls="ai" aria-expanded="false">Ask Claude</button>
+<aside id="ai" class="ai" hidden aria-label="Ask Claude">
+  <header class="aih"><b>Ask Claude</b><span id="aiCtx" class="aictx"></span>
+    <select id="aiModel" aria-label="Model"><option value="claude-haiku-5-5">Haiku 5.5 · cheapest</option><option value="claude-sonnet-5-5">Sonnet 5.5 · smarter</option></select>
+    <button id="aiClear" type="button" class="ghost" title="Clear chat">Clear</button><button id="aiClose" type="button" class="ghost" aria-label="Close">✕</button></header>
+  <form id="aiKeyForm" class="aikey" hidden>
+    <p>Paste your Anthropic API key to start. It's saved only in this browser and is sent only to Anthropic.</p>
+    <input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+    <button type="submit">Save key</button>
+    <p class="hint">Get one at console.anthropic.com → API keys. Setting a monthly spend limit there is a good idea.</p>
+    <div class="err" id="aiKeyErr"></div>
+  </form>
+  <div id="aiLog" class="ailog" aria-live="polite"></div>
+  <div id="aiSugg" class="aisugg"></div>
+  <form id="aiForm" class="aiform"><textarea id="aiIn" rows="2" placeholder="Ask about this trip…"></textarea><button id="aiSend" type="submit">Send</button></form>
+  <button id="aiForget" type="button" class="linkbtn aiforget">Remove API key from this device</button>
+</aside>
 <div id="undo" class="undo" role="status" hidden><span id="undoTxt"></span><button id="undoBtn" type="button">Undo</button></div>
 <button id="fab" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="fabTxt">Save</span></button>
 <div class="toast" id="toast"></div>
@@ -543,8 +580,65 @@ function csv(){const T=cur,q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'
 $('dl').addEventListener('click',()=>dlBlob(new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),(cur.name||'trip').replace(/[^\w-]+/g,'-').toLowerCase()+'-budget.csv'));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().replace(/,/g,'\t'));toast('Copied. Paste into Excel or Google Sheets.');}catch(e){toast('Copying was blocked.');}});
 
+/* ---------- Ask Claude ---------- */
+const AK='trip-ai-key',AM='trip-ai-model';
+const aiKey=()=>{try{return localStorage.getItem(AK)||'';}catch(e){return '';}};
+let aiMsgs=[],aiBusy=false;
+function tripForAI(T){const days=T.days.map((d,i)=>{const p=parts(d);return {day:i+1,date:d.date||d.d||'',weekday:d.date?wkD(d.date):'',location:d.loc,
+  stay:(d.s||[]).map(s=>({type:s.type,name:s.name,booked_on:s.platform,status:s.status,price_per_night:num(s.price),nights:num(s.n),rooms:roomsOf(s),total:itemTotal(s)})),
+  still_booked:covering(T,i).map(c=>({name:c.it.name,night:c.night,of:c.n})),
+  transport:d.t.map(x=>({from:x.from,to:x.to,mode:x.mode,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),journey_minutes:mins(x)})),
+  food:d.f.map(x=>({meal:x.meal,place:x.place,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x)})),
+  activities:d.a.map(x=>({name:x.name,pax:paxOf(x),price_per_pax:num(x.price),total:itemTotal(x),minutes:mins(x)})),
+  day_total:p.h+p.t+p.f+p.a};});
+  return {trip:T.name,country:T.country,currency:T.cur,prices_entered_in:entryCode(T),rate:'1 MYR = '+T.rate+' '+T.cur,travellers:T.pax,trip_total:tripTotal(T),days};}
+function aiSystem(){const today=new Date().toISOString().slice(0,10);
+  let s='You are a travel planning assistant inside a trip budget app used by a traveller from Malaysia. Today is '+today+'. Answer briefly and practically. When you give money amounts, show the trip currency and the MYR equivalent using the trip rate. Amounts in the data are what the traveller typed in; say clearly when something is your own estimate. If you are not sure about current prices, opening hours or schedules, say so and suggest how to check.';
+  if(cur)s+='\n\nThe traveller has this trip open (JSON):\n'+JSON.stringify(tripForAI(cur));
+  else s+='\n\nThe traveller is on the trip list. Trips: '+JSON.stringify(DB.trips.map(t=>({name:t.name,country:t.country,days:t.days.length,total_myr:Math.round(toHome(t,tripTotal(t)))})));
+  return s;}
+function mdLite(t){const e=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const out=[];let list=null;
+  e.split(/\n/).forEach(line=>{const m=/^\s*(?:[-*•]|\d+\.)\s+(.*)$/.exec(line);if(m){if(!list){list=[];out.push(list);}list.push(m[1]);}else{list=null;const l=line.replace(/^#+\s*/,'');if(l.trim())out.push('<p>'+l+'</p>');}});
+  return out.map(x=>Array.isArray(x)?'<ul>'+x.map(i=>'<li>'+i+'</li>').join('')+'</ul>':x).join('');}
+function aiRender(){const L=$('aiLog'),last=aiMsgs[aiMsgs.length-1];
+  L.innerHTML=aiMsgs.map(m=>m.role==='user'?`<div class="msg u">${esc(m.content)}</div>`:m.role==='error'?`<div class="msg e">${esc(m.content)}</div>`:`<div class="msg a">${mdLite(m.content)}</div>`).join('')+(aiBusy&&!(last&&last.role==='assistant'&&last.content)?'<div class="typing">Claude is thinking…</div>':'');
+  L.scrollTop=L.scrollHeight;
+  $('aiSugg').innerHTML=aiMsgs.length?'':(cur?['How much am I spending per day?','What haven’t I budgeted for yet?','Is my food budget realistic?','Suggest things to do near my hotels']:['Compare my trips','Ideas for my next trip']).map(q=>`<button type="button">${esc(q)}</button>`).join('');}
+function aiUI(){const has=!!aiKey();$('aiKeyForm').hidden=has;$('aiForm').hidden=!has;$('aiForget').hidden=!has;$('aiLog').hidden=!has;$('aiSugg').hidden=!has;
+  $('aiCtx').textContent=cur?'· '+cur.name:'· all trips';try{$('aiModel').value=localStorage.getItem(AM)||'claude-haiku-5-5';}catch(e){}aiRender();}
+function aiOpen(v){$('ai').hidden=!v;$('askBtn').setAttribute('aria-expanded',String(v));$('askBtn').hidden=v;if(v){aiUI();setTimeout(()=>{(aiKey()?$('aiIn'):$('aiKey')).focus();},50);}}
+$('askBtn').addEventListener('click',()=>aiOpen(true));$('aiClose').addEventListener('click',()=>aiOpen(false));
+$('aiClear').addEventListener('click',()=>{aiMsgs=[];aiRender();});
+$('aiModel').addEventListener('change',e=>{try{localStorage.setItem(AM,e.target.value);}catch(x){}});
+$('aiForget').addEventListener('click',()=>{try{localStorage.removeItem(AK);}catch(e){}aiUI();toast('API key removed from this device');});
+$('aiKeyForm').addEventListener('submit',e=>{e.preventDefault();const k=$('aiKey').value.trim();$('aiKeyErr').textContent='';
+  if(!/^sk-ant-/.test(k)){$('aiKeyErr').textContent='That doesn’t look like an Anthropic API key. It starts with sk-ant-.';return;}
+  try{localStorage.setItem(AK,k);}catch(x){$('aiKeyErr').textContent='This browser won’t store the key.';return;}$('aiKey').value='';aiUI();$('aiIn').focus();});
+$('aiSugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('aiIn').value=b.textContent;aiAsk();}});
+$('aiIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiAsk();}});
+$('aiForm').addEventListener('submit',e=>{e.preventDefault();aiAsk();});
+async function aiAsk(){const q=$('aiIn').value.trim();if(!q||aiBusy)return;const key=aiKey();if(!key){aiUI();return;}
+  $('aiIn').value='';aiMsgs.push({role:'user',content:q});aiBusy=true;aiRender();
+  const history=aiMsgs.filter(m=>m.role==='user'||(m.role==='assistant'&&m.content)).slice(-12).map(m=>({role:m.role,content:m.content}));
+  let model='claude-haiku-5-5';try{model=localStorage.getItem(AM)||model;}catch(e){}
+  const out={role:'assistant',content:''};
+  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model,max_tokens:1200,stream:true,system:aiSystem(),messages:history})});
+    if(!r.ok){let msg='';try{const j=await r.json();msg=(j&&j.error&&j.error.message)||'';}catch(x){}
+      throw new Error(r.status===401?'Your API key was rejected. Remove it and paste it again.':/credit/i.test(msg)?'Your Anthropic account is out of credit. Top up at console.anthropic.com.':(r.status===429||r.status===529)?'Claude is busy right now. Try again in a moment.':(msg||'Claude couldn’t answer (error '+r.status+').'));}
+    aiMsgs.push(out);
+    const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
+    for(;;){const {done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let k;
+      while((k=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,k);buf=buf.slice(k+2);const line=ev.split('\n').find(l=>l.startsWith('data:'));if(!line)continue;
+        let j;try{j=JSON.parse(line.slice(5));}catch(x){continue;}
+        if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'){out.content+=j.delta.text;aiRender();}
+        else if(j.type==='error')throw new Error((j.error&&j.error.message)||'Claude stopped with an error.');}}
+    if(!out.content)out.content='(No answer came back.)';}
+  catch(e){if(aiMsgs[aiMsgs.length-1]===out&&!out.content)aiMsgs.pop();aiMsgs.push({role:'error',content:e.message||'Couldn’t reach Claude. Check your connection.'});}
+  finally{aiBusy=false;aiRender();}}
+
 /* ---------- routing ---------- */
-function route(){const m=location.hash.match(/^#trip-(.+)$/);
+function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);const m=location.hash.match(/^#trip-(.+)$/);
   if(m)openTrip(decodeURIComponent(m[1]));
   else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Trip budget';renderHome();}}
 window.addEventListener('hashchange',route);
