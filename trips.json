@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795872958831,
+   "updated": 1795872979807,
    "days": [
     {
      "date": "2026-12-27",
@@ -60,7 +60,7 @@
       {
        "v": 2,
        "meal": "Breakfast",
-       "place": "",
+       "place": "Cocina 19 (Opens at )",
        "pax": 2,
        "price": 0
       }
