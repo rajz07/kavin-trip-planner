@@ -131,6 +131,12 @@ td.itm{padding:10px 6px;border-top:1px solid var(--line)}
 .undo button{min-height:36px;background:#17181b;color:#fff;border:none;font-weight:600;padding:0 14px}
 .undo button:hover{background:#2a2c30}
 @media(max-width:520px){.undo{max-width:calc(100% - 32px);bottom:76px}}
+ body:not(.ontrip) #fab:not(.unsaved){display:none}
+body:not(.ontrip) #askBtn{bottom:max(16px,env(safe-area-inset-bottom))}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
+.gear:hover{color:var(--ink);border-color:var(--line2)}
+.setgrid{display:grid;gap:14px;max-width:720px;margin-top:20px}.setgrid .card h2{font-size:16px;margin:0 0 6px}
 .still{font-size:12px;color:var(--mute);padding:4px 2px}.still b{color:var(--ink);font-weight:600}
 .sb{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(227,184,115,.15);color:#e3b873;margin-right:4px}
 td.addrow{padding:4px 6px 8px}.addstay{min-height:32px;font-size:12px;border-style:dashed;background:transparent;color:#e3b873;border-color:rgba(227,184,115,.45)}
@@ -243,7 +249,9 @@ footer{font-size:12px}
  input[type=date]{min-width:0;max-width:100%;display:block;padding:0 8px}
  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
  input[type=date]::-webkit-calendar-picker-indicator{margin-left:2px;padding:0}
- .form .two{grid-template-columns:minmax(0,1fr) 84px;gap:8px}
+ .form .two{grid-template-columns:minmax(0,1fr);gap:12px}
+ input[type=date]{-webkit-appearance:none;appearance:none;min-height:40px;line-height:38px;text-align:left}
+ .dh input[type=date]{min-height:38px;line-height:36px}
  .dh{min-width:0}.dh input{max-width:none;width:100%;flex:1 1 auto}
  .dayc tr.day{grid-template-columns:minmax(0,1fr) auto 28px}
  input,select,textarea,td input,.lb input,.lb select,.aiform textarea,.aih select{font-size:16px!important}
@@ -256,7 +264,7 @@ footer{font-size:12px}
 <body>
 
 <main id="home" class="band" hidden>
-  <h1>Hemierajz’s Vacation Planner</h1>
+  <div class="hrow"><h1>Hemierajz’s Vacation Planner</h1><a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
   <p class="sub">Pick a country to start a new trip, or open one you've already planned. Amounts are converted to ringgit as you go.</p>
   <div class="grid2">
     <section class="card newtrip">
@@ -280,8 +288,16 @@ footer{font-size:12px}
     <section>
       <h2>Your trips</h2>
       <div class="trips" id="tripList"></div>
-      <div class="card" style="margin-top:16px">
-        <h2 style="font-size:16px;margin-bottom:6px">Save to GitHub</h2>
+    </section>
+  </div>
+</main>
+
+<main id="settings" class="band" hidden>
+  <a class="back" href="#" id="setBack">← Back</a>
+  <h1>Settings</h1>
+  <div class="setgrid">
+      <div class="card">
+        <h2>Save to GitHub</h2>
         <p class="sync hint" style="margin:0 0 10px"></p>
         <form id="tokForm" class="row">
           <label class="f" style="flex:1 1 240px">GitHub access token<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
@@ -291,19 +307,25 @@ footer{font-size:12px}
         <p class="hint" id="tokHelp">Needed once per device. Create it at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> with access to only kavin-trip-planner and Contents set to Read and write. It stays in this browser.</p>
         <button class="linkbtn" id="disc" type="button" hidden>Disconnect this device</button>
       </div>
-      <details class="copies" id="copiesBox"><summary>Earlier versions saved on this device</summary><ul id="copyList"></ul></details>
-      <div class="backup">
-        <span>Extra copy:</span>
-        <button class="linkbtn" id="backupBtn" type="button">Download a backup</button>
-        <span>·</span>
-        <label class="linkbtn" style="cursor:pointer">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label>
+      <div class="card">
+        <h2>Ask AI</h2>
+        <p class="hint" id="aiSetStatus" style="margin:0 0 10px"></p>
+        <button class="linkbtn" id="aiSetRemove" type="button" hidden>Remove API key from this device</button>
       </div>
-    </section>
+      <div class="card">
+        <h2>Backups and earlier versions</h2>
+        <div class="backup" style="margin-top:0">
+          <button class="linkbtn" id="backupBtn" type="button">Download a backup</button>
+          <span>·</span>
+          <label class="linkbtn" style="cursor:pointer">Restore a backup<input id="restore" type="file" accept=".json,application/json" hidden></label>
+        </div>
+        <details class="copies" id="copiesBox"><summary>Earlier versions saved on this device</summary><ul id="copyList"></ul></details>
+      </div>
   </div>
 </main>
 
 <main id="plan" class="band" hidden>
-  <a class="back" href="#">← All trips</a>
+  <div class="hrow"><a class="back" href="#">← All trips</a><a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
   <input class="title-in" id="pName" aria-label="Trip name">
   <p class="sub" id="pMeta"></p>
 
@@ -712,6 +734,8 @@ function aiRender(){const L=$('aiLog'),last=aiView[aiView.length-1];
   $('aiSugg').innerHTML=aiView.length?'':(cur?['How much am I spending per day?','What haven’t I budgeted for yet?','Add dinner on Day 1 for ¥80 per pax','Is my food budget realistic?']:['Compare my trips','Ideas for my next trip']).map(q=>`<button type="button">${esc(q)}</button>`).join('');}
 function aiUI(){const has=!!aiKey();$('aiKeyForm').hidden=has;$('aiForm').hidden=!has;$('aiForget').hidden=!has;$('aiLog').hidden=!has;$('aiSugg').hidden=!has;
   $('aiCtx').textContent=cur?'· '+cur.name:'· all trips';try{$('aiModel').value=localStorage.getItem(AM)||'claude-haiku-5-5';}catch(e){}aiRender();}
+function aiSetUI(){const has=!!aiKey();$('aiSetStatus').textContent=has?'Your API key is saved on this device.':'No API key on this device yet. Open Ask AI to add one.';$('aiSetRemove').hidden=!has;}
+$('aiSetRemove').addEventListener('click',()=>{try{localStorage.removeItem(AK);}catch(e){}aiSetUI();toast('API key removed from this device');});
 function aiOpen(v){$('ai').hidden=!v;$('askBtn').setAttribute('aria-expanded',String(v));$('askBtn').hidden=v;if(v){aiUI();setTimeout(()=>{(aiKey()?$('aiIn'):$('aiKey')).focus();},50);}}
 $('askBtn').addEventListener('click',()=>aiOpen(true));$('aiClose').addEventListener('click',()=>aiOpen(false));
 $('aiClear').addEventListener('click',()=>{if(aiBusy)return;aiView=[];aiHist=[];aiRender();});
@@ -765,7 +789,11 @@ async function aiCall(){const key=aiKey();aiBusy=true;aiRender();
   finally{aiBusy=false;aiRender();}}
 
 /* ---------- routing ---------- */
-function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);const m=location.hash.match(/^#trip-(.+)$/);
+let backTo='#';
+function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);
+  if(location.hash==='#settings'){document.body.classList.remove('ontrip');cur=null;$('home').hidden=true;$('plan').hidden=true;$('settings').hidden=false;document.title='Settings · Hemierajz’s Vacation Planner';
+    $('setBack').setAttribute('href',backTo);renderCopies();syncUI();aiSetUI();window.scrollTo(0,0);return;}
+  $('settings').hidden=true;backTo=location.hash||'#';document.body.classList.toggle('ontrip',/^#trip-/.test(location.hash));const m=location.hash.match(/^#trip-(.+)$/);
   if(m)openTrip(decodeURIComponent(m[1]));
   else{cur=null;$('plan').hidden=true;$('home').hidden=false;document.title='Hemierajz’s Vacation Planner';renderHome();}}
 window.addEventListener('hashchange',route);
@@ -781,7 +809,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
   headers(json){const h={'Accept':'application/vnd.github+json'};const t=this.token();if(t)h.Authorization='Bearer '+t;if(json)h['Content-Type']='application/json';return h;},
   show(s,warn){document.querySelectorAll('.sync').forEach(e=>{e.textContent=s;e.classList.toggle('warn',!!warn);});},
   status(){if(this.err){this.show(this.err,true);return;}
-    if(!this.token()){const w=Object.keys(DB.dirty).length>0;this.show(this.loaded&&!w?'Showing trips saved on GitHub. Connect this device on the All trips page to save changes there.':'Changes are saved on this device only. Connect GitHub on the All trips page to keep them online.',w);return;}
+    if(!this.token()){const w=Object.keys(DB.dirty).length>0;this.show(this.loaded&&!w?'Showing trips saved on GitHub. Connect this device in Settings to save changes there.':'Changes are saved on this device only. Connect GitHub in Settings to keep them online.',w);return;}
     this.show(this.last?'Saved to GitHub at '+new Date(this.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Connected to GitHub. Changes save automatically.');},
   async pull(){const r=await fetch(this.url()+'?ref='+GH.branch+'&t='+Date.now(),{headers:this.headers(),cache:'no-store'});
     if(r.status===404){this.sha=null;return {trips:[],deleted:{}};}
@@ -808,7 +836,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
       if(r.status===409||r.status===422){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();sent=Date.now();r=await this.put();}
       if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
       const j=await r.json();this.sha=j.content&&j.content.sha;for(const k in DB.dirty)if(DB.dirty[k]<=sent)delete DB.dirty[k];persistLocal();this.last=Date.now();if(!Object.keys(DB.dirty).length)fab('saved');this.err='';this.status();}
-    catch(e){if(e.status===401){this.err='Your GitHub token has expired or is wrong, so changes are only on this device. Reconnect on the All trips page.';this.status();}
+    catch(e){if(e.status===401){this.err='Your GitHub token has expired or is wrong, so changes are only on this device. Reconnect in Settings.';this.status();}
       else if(e.status===403||e.status===404){this.err='Your GitHub token can’t save to kavin-trip-planner. Make a new one with Contents set to Read and write, then reconnect.';this.status();}
       else{this.err='';this.show('Not saved to GitHub yet. Your changes are kept on this device and will upload when it reconnects.',true);setTimeout(()=>this.schedule(0),20000);}}
     finally{this.busy=false;if(this.again){this.again=false;this.schedule(500);}}}};
@@ -825,7 +853,7 @@ function fab(state){const b=$('fab'),t=$('fabTxt');b.classList.remove('unsaved',
   else if(state==='error'){b.classList.add('unsaved');t.textContent='Not saved · tap to retry';}
   else{b.classList.add('unsaved');t.textContent='Save';}}
 $('fab').addEventListener('click',async()=>{if(cur)save();else persistLocal();
-  if(!Sync.token()){fab('local');toast('Saved on this device. Connect GitHub on the All trips page to save online too.');return;}
+  if(!Sync.token()){fab('local');toast('Saved on this device. Connect GitHub in Settings to save online too.');return;}
   clearTimeout(Sync.timer);Sync.timer=null;fab('saving');
   for(let n=0;n<40&&Sync.busy;n++)await new Promise(r=>setTimeout(r,250));
   await Sync.run();
