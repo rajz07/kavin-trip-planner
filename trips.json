@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795875940978,
+   "updated": 1795875947245,
    "days": [
     {
      "date": "2026-12-27",
@@ -285,9 +285,9 @@
        "to": "Jinjiang Station",
        "mode": "Taxi",
        "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
+       "price": 20,
+       "h": 1,
+       "m": 30
       }
      ],
      "f": [],
