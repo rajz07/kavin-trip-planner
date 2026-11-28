@@ -240,21 +240,12 @@
        "price": 0
       }
      ],
-     "a": [
-      {
-       "v": 2,
-       "name": "West Lake, Xiaohe Street, Matcha Lake",
-       "pax": 2,
-       "price": 0,
-       "h": 0,
-       "m": 0
-      }
-     ],
+     "a": [],
      "s": [],
      "date": "2027-01-02"
     }
    ],
-   "updated": 1795859373221,
+   "updated": 1795859387421,
    "schema": 3
   }
  ],
