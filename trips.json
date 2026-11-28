@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795876047225,
+   "updated": 1795876146578,
    "days": [
     {
      "date": "2026-12-27",
@@ -294,7 +294,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Match Lake",
+       "name": "Lei feng pagoda",
        "pax": 2,
        "price": 40,
        "h": 0,
@@ -302,7 +302,7 @@
       },
       {
        "v": 2,
-       "name": "Lei feng pagoda",
+       "name": "Match Lake",
        "pax": 2,
        "price": 40,
        "h": 0,
