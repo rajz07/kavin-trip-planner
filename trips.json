@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1795927191854,
+   "updated": 1795927199014,
    "days": [
     {
      "date": "2026-12-27",
@@ -420,7 +420,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Free and Easy",
+       "name": "Starbucks reserve & LV",
        "pax": 2,
        "price": 0,
        "h": 0,
@@ -428,7 +428,7 @@
       },
       {
        "v": 2,
-       "name": "Starbucks reserve & LV",
+       "name": "Free and Easy",
        "pax": 2,
        "price": 0,
        "h": 0,
