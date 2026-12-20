@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1797775149000,
+   "updated": 1797775906675,
    "days": [
     {
      "date": "2026-12-27",
@@ -262,7 +262,15 @@
      "a": [
       {
        "v": 2,
-       "name": "Lingshan Mountain",
+       "name": "Lei feng pagoda",
+       "pax": 2,
+       "price": 40,
+       "h": 0,
+       "m": 0
+      },
+      {
+       "v": 2,
+       "name": "Lingshan Mountain (CANCEL)",
        "pax": 2,
        "price": 210,
        "h": 0,
@@ -301,7 +309,7 @@
      "a": [
       {
        "v": 2,
-       "name": "Lei feng pagoda",
+       "name": "Match Lake (CANCEL) ",
        "pax": 2,
        "price": 40,
        "h": 0,
@@ -309,9 +317,9 @@
       },
       {
        "v": 2,
-       "name": "Match Lake",
+       "name": "Free & Easy New Year",
        "pax": 2,
-       "price": 40,
+       "price": 0,
        "h": 0,
        "m": 0
       }
