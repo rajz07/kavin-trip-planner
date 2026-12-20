@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1797777368076,
+   "updated": 1797777502255,
    "days": [
     {
      "date": "2026-12-27",
@@ -42,12 +42,7 @@
      ],
      "f": [],
      "a": [],
-     "ootd": [
-      {
-       "path": "photos/mx0fm9dervrv/mxvy53flnsl4.jpg",
-       "at": 1797777226306
-      }
-     ]
+     "ootd": []
     },
     {
      "date": "2026-12-28",
