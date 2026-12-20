@@ -183,6 +183,7 @@ body.dragging-now{user-select:none;cursor:grabbing}
 @media(max-width:520px){.vday{grid-template-columns:minmax(0,1fr);gap:6px}.vdate{position:static;flex-direction:row;gap:8px;align-items:baseline;justify-content:flex-start;padding:8px 12px;width:max-content}.vdate b{font-size:22px}.vdate span,.vdate em{margin:0}
  .vbody{padding:10px 12px}.vact .vedit{padding:0 12px}.vnums b{font-size:22px}.vh1 p{font-size:14px}}
 .tokhelp{margin-top:10px}.expbox{margin:4px 0 10px}.expwarn{color:var(--red)!important;font-weight:500}
+#askBtn{display:none!important}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
 .gear:hover{color:var(--ink);border-color:var(--line2)}
@@ -368,7 +369,7 @@ footer{font-size:12px}
         </div>
         <button class="linkbtn" id="disc" type="button" hidden>Disconnect this device</button>
       </div>
-      <div class="card">
+      <div class="card" hidden>
         <h2>Ask AI</h2>
         <p class="hint" id="aiSetStatus" style="margin:0 0 10px"></p>
         <button class="linkbtn" id="aiSetRemove" type="button" hidden>Remove API key from this device</button>
@@ -443,7 +444,7 @@ footer{font-size:12px}
   <button id="addDay" type="button">+ Add day</button>
   <footer>Hotel subtotal is price × nights. Each day total adds that day's transport, food and activities, and the trip total is at the bottom of the table.</footer>
 </main>
-<button id="askBtn" type="button" aria-controls="ai" aria-expanded="false">Ask AI</button>
+<button id="askBtn" type="button" aria-controls="ai" aria-expanded="false" hidden>Ask AI</button>
 <aside id="ai" class="ai" hidden aria-label="Ask AI">
   <header class="aih"><b>Ask AI</b><span id="aiCtx" class="aictx"></span>
     <select id="aiModel" aria-label="Model"><option value="claude-haiku-5-5">Haiku 5.5 · cheapest</option><option value="claude-sonnet-5-5">Sonnet 5.5 · smarter</option></select>
