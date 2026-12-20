@@ -184,6 +184,26 @@ body.dragging-now{user-select:none;cursor:grabbing}
  .vbody{padding:10px 12px}.vact .vedit{padding:0 12px}.vnums b{font-size:22px}.vh1 p{font-size:14px}}
 .tokhelp{margin-top:10px}.expbox{margin:4px 0 10px}.expwarn{color:var(--red)!important;font-weight:500}
 #askBtn{display:none!important}
+.banner{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#5a1f1b;color:#fff;font-size:13px;border-bottom:1px solid #8a3a33}
+.banner span{flex:1}.banner a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline}.banner button{color:#fff;min-height:32px}
+.banner.upd{background:#1f3a5a;border-color:#2f5a8a}
+.tag.o{background:rgba(255,255,255,.07);color:#f0a6c8}
+.othumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px 14px}
+.oth{position:relative;width:64px;height:64px}
+.othb{width:64px;height:64px;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--tintb,var(--line2));background:#111;min-height:0}
+.othb img,.oth.up img{width:100%;height:100%;object-fit:cover;display:block}
+.othb.broken::after{content:'Photo';font-size:11px;color:var(--mute)}.othb.broken img{display:none}
+.othx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:#000;color:#fff;border:1px solid var(--line2);font-size:11px}
+.oth.up{border-radius:12px;overflow:hidden;opacity:.7}.oth.up em{position:absolute;inset:auto 0 0 0;font-size:10px;font-style:normal;text-align:center;background:rgba(0,0,0,.6);padding:2px 0}
+.vootd{margin-top:8px;border-top:1px dashed rgba(255,255,255,.08);padding-top:8px}.vootd>span{font-size:11px;font-weight:600;color:#f0a6c8}.vootd .othumbs{margin-left:0}
+.lbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lbox[hidden]{display:none!important}
+.lbox img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px}
+.lbx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:18px}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:64px;border-radius:12px;font-size:30px}
+.lbn.l{left:10px}.lbn.r{right:10px}
+.lbcap{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+@media(max-width:640px){.othumbs{margin-left:0}}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
 .gear:hover{color:var(--ink);border-color:var(--line2)}
@@ -461,6 +481,9 @@ footer{font-size:12px}
   <form id="aiForm" class="aiform"><textarea id="aiIn" rows="2" placeholder="Ask or tell it what to change…"></textarea><button id="aiSend" type="submit">Send</button></form>
   <button id="aiForget" type="button" class="linkbtn aiforget">Remove API key from this device</button>
 </aside>
+<input id="ootdFile" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<div id="lb" class="lbox" hidden role="dialog" aria-label="OOTD photo"><button id="lbClose" type="button" class="lbx" aria-label="Close">✕</button><button id="lbPrev" type="button" class="lbn l" aria-label="Previous photo">‹</button><img id="lbImg" alt="OOTD photo"><button id="lbNext" type="button" class="lbn r" aria-label="Next photo">›</button><div id="lbCap" class="lbcap"></div></div>
+<div id="banner" class="banner" role="alert" hidden><span id="bannerTxt"></span><a id="bannerBtn" href="#settings"></a><button id="bannerX" type="button" class="ghost" aria-label="Hide for now">✕</button></div>
 <div id="undo" class="undo" role="status" hidden><span id="undoTxt"></span><button id="undoBtn" type="button">Undo</button></div>
 <button id="fab" type="button" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="fabTxt">Save</span></button>
 <div class="toast" id="toast"></div>
@@ -656,6 +679,7 @@ function renderTable(){const T=cur;if(T&&!$('view').hidden){renderView(T);}
       if(k==='s')h+=covering(T,i).map(c=>`<tr><td></td><td colspan="5" class="itm"><div class="still"><span class="sb">Still booked</span> <b>${esc(c.it.name||c.it.type)}</b>${c.it.name?' · '+esc(c.it.type):''} · night ${c.night} of ${c.n} · paid on ${esc(dayLabel(c.from)||'an earlier day')}</div></td><td></td></tr>`).join('');
       h+=d[k].map((it,j)=>`<tr class="irow" data-di="${i}" data-c="${k}" data-j="${j}"><td></td><td colspan="5" class="itm">${itemFields(i,k,j,it)}</td><td class="acts"><button class="ghost" data-del="${i}" data-c="${k}" data-j="${j}" aria-label="Remove item">✕</button><button type="button" class="drag" data-di="${i}" data-c="${k}" data-j="${j}" aria-label="Drag to move. Arrow keys move up or down" title="Drag to move">⠿</button></td></tr>`).join('');
 });
+    h+=`<tr class="cat orow" data-di="${i}" data-c="o"><td colspan="7"><span class="tag o">OOTD<button type="button" data-oadd="${i}" aria-label="Add OOTD photos">+</button></span><div class="othumbs">${thumbsHTML(d,i,true)}</div></td></tr>`;
     h+=`<tr class="dtot"><td colspan="5" class="lab">Day total${dayLabel(d)?' · '+esc(dayLabel(d)):''}<small id="dbk${i}"></small></td><td class="num"><div id="dt${i}"></div><div class="x" id="xdt${i}"></div></td><td></td></tr>`;
     return `<div class="dayc${isCol(T,d,i)?' col':''}" data-day="${i}" style="--tint:${tn[0]};--tintb:${tn[1]}"><table>${COLG}<tbody>${h}</tbody></table></div>`;}).join('');
   document.querySelectorAll('#tb .dayc').forEach(el=>applyCol(el,el.classList.contains('col')));
@@ -676,6 +700,20 @@ const r2=n=>Math.round(n*100)/100;
 function convHome(){const v=$('cHome').value;$('cLocal').value=v===''?'':r2(num(v)*rt(cur));}
 function convLocal(){const v=$('cLocal').value;$('cHome').value=v===''?'':r2(num(v)/rt(cur));}
 
+const BUILD='2026-12-20-sync2';
+let bannerHidden='';
+function banner(){const b=$('banner');if(!b)return;let txt='',btn='',href='#settings',kind='';
+  if(window.__newBuild){txt='A newer version of the planner is available.';btn='Reload';href='#reload';kind='upd';}
+  else if(location.hash!=='#settings'&&DB.trips.length){
+    if(!Sync.token()){txt='This device isn’t saving to GitHub, so changes made here won’t show on your other devices.';btn='Connect';}
+    else if(Sync.err){txt=Sync.err;btn='Fix in Settings';}}
+  const key=txt;if(!txt||bannerHidden===key){b.hidden=true;return;}
+  $('bannerTxt').textContent=txt;const a=$('bannerBtn');a.textContent=btn;a.href=href;b.classList.toggle('upd',kind==='upd');b.hidden=false;}
+$('bannerX').addEventListener('click',()=>{bannerHidden=$('bannerTxt').textContent;$('banner').hidden=true;});
+$('bannerBtn').addEventListener('click',e=>{if($('bannerBtn').getAttribute('href')==='#reload'){e.preventDefault();location.reload();}});
+async function checkBuild(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){window.__newBuild=true;banner();}}catch(e){}}
+setInterval(()=>{if(document.visibilityState==='visible')checkBuild();},600000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkBuild();});
 let firstPull=false;
 function openTrip(id){const T=DB.trips.find(t=>t.id===id);if(!T){if(!firstPull){cur=null;$('plan').hidden=true;$('home').hidden=false;renderHome();return;}location.hash='';return;}
   cur=T;$('home').hidden=true;$('view').hidden=true;$('plan').hidden=false;$('pView').setAttribute('href','#view-'+T.id);document.title=T.name+' · Hemierajz’s Vacation Planner';
@@ -809,7 +847,7 @@ function renderView(T){if(document.activeElement&&document.activeElement.closest
     if(!rows)rows='<li class="vempty">Nothing planned yet</li>';
     return `<article class="vday" style="--tint:${tn[0]};--tintb:${tn[1]}">
       <div class="vdate">${dt?`<b>${dt.getDate()}</b><span>${esc(dt.toLocaleDateString('en-GB',{month:'short'}))}</span><em>${esc(dt.toLocaleDateString('en-GB',{weekday:'short'}))}</em>`:`<b>${i+1}</b><span>Day</span>`}</div>
-      <div class="vbody"><header><h3>Day ${i+1}${d.loc?' · '+esc(d.loc):''}</h3><div class="vtot">${esc(fm(per[i],ec))}${same?'':`<small>${esc(alt(per[i]))}</small>`}</div></header><ul>${rows}</ul></div></article>`;}).join('');
+      <div class="vbody"><header><h3>Day ${i+1}${d.loc?' · '+esc(d.loc):''}</h3><div class="vtot">${esc(fm(per[i],ec))}${same?'':`<small>${esc(alt(per[i]))}</small>`}</div></header><ul>${rows}</ul>${(d.ootd||[]).length?`<div class="vootd"><span>OOTD</span><div class="othumbs">${thumbsHTML(d,i,false)}</div></div>`:''}</div></article>`;}).join('');
   $('vBody').innerHTML=`
    <section class="vhero">
      <div class="vh1"><span class="vcountry">${esc(T.country)} · ${esc(T.cur)}</span><h1>${esc(T.name)}</h1>
@@ -826,6 +864,47 @@ function renderView(T){if(document.activeElement&&document.activeElement.closest
    ${stays.length?`<section class="vstays"><h4>Where you’re staying</h4><div class="vstrip">${stays.map(({s,d})=>{const n=Math.max(0,num(s.n));return `<div class="vstay"><b>${esc(s.name||s.type)}</b><span>${esc(d.loc||'')}</span><small>${d.date?esc(fmtD(d.date))+(n?' – '+esc(fmtD(addD(d.date,n))):''):''}${n?' · '+n+(n===1?' night':' nights'):''}</small><em class="st-${esc((s.status||'').toLowerCase().replace(/\s+/g,'-'))}">${esc([s.status,s.platform].filter(Boolean).join(' - '))}</em></div>`;}).join('')}</div></section>`:''}
    <section class="vdays">${dayHTML}</section>`;
   $('vEdit').setAttribute('href','#trip-'+T.id);}
+
+/* ---------- OOTD photos: stored as files on the data branch ---------- */
+const RAW=()=>`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/`;
+const photoMem={},pendingPh={};
+const photoSrc=p=>photoMem[p.path]||RAW()+p.path.split('/').map(encodeURIComponent).join('/');
+function thumbsHTML(d,i,editable){const list=(d.ootd||[]),pend=pendingPh[i]||[];
+  const t=list.map((p,j)=>`<span class="oth"><button type="button" class="othb" data-lb="${i}:${j}" aria-label="Open OOTD photo ${j+1}"><img src="${esc(photoSrc(p))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('broken')"></button>${editable?`<button type="button" class="othx" data-odel="${i}:${j}" aria-label="Remove photo">✕</button>`:''}</span>`).join('');
+  const pp=pend.map(x=>`<span class="oth up"><img src="${esc(x.url)}" alt=""><em>Uploading…</em></span>`).join('');
+  return t+pp;}
+function readB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});}
+async function shrink(file){try{const url=URL.createObjectURL(file);const img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;});
+    const M=1600,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));if(b)return {blob:b,ext:'jpg'};}catch(e){}
+  const ext=(file.name.split('.').pop()||'img').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'img';return {blob:file,ext};}
+let ootdDay=null;
+async function addPhotos(files){const T=cur,i=ootdDay;if(!T||i==null||!T.days[i])return;
+  if(!Sync.token()){toast('Connect GitHub in Settings to add photos, so they show on all your devices.');return;}
+  for(const file of files){const tmp={id:uid(),url:URL.createObjectURL(file)};(pendingPh[i]=pendingPh[i]||[]).push(tmp);renderTable();
+    try{const {blob,ext}=await shrink(file);const path=`photos/${T.id}/${uid()}.${ext}`;
+      const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`,{method:'PUT',headers:Sync.headers(true),body:JSON.stringify({message:'Add OOTD photo',content:await readB64(blob),branch:GH.branch})});
+      if(!r.ok)throw new Error(r.status===401?'Your GitHub token was refused.':r.status===413?'That photo is too large.':'GitHub didn’t accept the photo (error '+r.status+').');
+      photoMem[path]=URL.createObjectURL(blob);const d=T.days[i];(d.ootd=d.ootd||[]).push({path,at:Date.now()});
+      if(cur===T)save();else{T.updated=Date.now();markDirty(T.id);persist();}}
+    catch(e){toast(e.message||'Couldn’t upload that photo. Check your connection and try again.');}
+    finally{pendingPh[i]=(pendingPh[i]||[]).filter(x=>x!==tmp);if(cur===T)renderTable();}}}
+$('ootdFile').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)addPhotos(f);});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-oadd]');if(a){ootdDay=+a.dataset.oadd;$('ootdFile').click();return;}
+  const x=e.target.closest('[data-odel]');if(x&&cur){const [i,j]=x.dataset.odel.split(':').map(Number);snapDays('Removed OOTD photo');cur.days[i].ootd.splice(j,1);renderTable();save();return;}
+  const l=e.target.closest('[data-lb]');if(l&&cur){const [i,j]=l.dataset.lb.split(':').map(Number);lbOpen(i,j);}});
+/* lightbox */
+let lb=null;
+function lbShow(){const d=cur&&cur.days[lb.i],list=(d&&d.ootd)||[];if(!list.length){lbClose();return;}lb.j=(lb.j+list.length)%list.length;
+  $('lbImg').src=photoSrc(list[lb.j]);$('lbCap').textContent=`Day ${lb.i+1}${dayLabel(d)?' · '+dayLabel(d):''}${d.loc?' · '+d.loc:''}${list.length>1?' · '+(lb.j+1)+' of '+list.length:''}`;
+  $('lbPrev').hidden=$('lbNext').hidden=list.length<2;}
+function lbOpen(i,j){lb={i,j};$('lb').hidden=false;document.body.style.overflow='hidden';lbShow();$('lbClose').focus();}
+function lbClose(){$('lb').hidden=true;document.body.style.overflow='';lb=null;}
+$('lbClose').addEventListener('click',lbClose);$('lbPrev').addEventListener('click',()=>{lb.j--;lbShow();});$('lbNext').addEventListener('click',()=>{lb.j++;lbShow();});
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose();});
+document.addEventListener('keydown',e=>{if(!lb)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft'){lb.j--;lbShow();}else if(e.key==='ArrowRight'){lb.j++;lbShow();}});
+{let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});$('lb').addEventListener('touchend',e=>{if(sx==null||!lb)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){lb.j+=dx<0?1:-1;lbShow();}});}
 
 /* ---------- Ask Claude ---------- */
 const AK='trip-ai-key',AM='trip-ai-model';
@@ -957,7 +1036,7 @@ async function aiCall(){const key=aiKey();aiBusy=true;aiRender();
 
 /* ---------- routing ---------- */
 let backTo='#';
-function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();},0);
+function route(){setTimeout(()=>{if(!$('ai').hidden)aiUI();try{banner();}catch(x){}},0);
   if(location.hash==='#settings'){document.body.classList.remove('ontrip');cur=null;$('home').hidden=true;$('plan').hidden=true;$('view').hidden=true;$('settings').hidden=false;document.title='Settings · Hemierajz’s Vacation Planner';
     $('setBack').setAttribute('href',backTo);renderCopies();syncUI();aiSetUI();window.scrollTo(0,0);return;}
   $('settings').hidden=true;backTo=location.hash||'#';document.body.classList.toggle('ontrip',/^#trip-/.test(location.hash));const m=location.hash.match(/^#trip-(.+)$/),v=location.hash.match(/^#view-(.+)$/);
@@ -981,7 +1060,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
   token(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}},
   url(){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;},
   headers(json){const h={'Accept':'application/vnd.github+json'};const t=this.token();if(t)h.Authorization='Bearer '+t;if(json)h['Content-Type']='application/json';return h;},
-  show(s,warn){document.querySelectorAll('.sync').forEach(e=>{e.textContent=s;e.classList.toggle('warn',!!warn);});},
+  show(s,warn){document.querySelectorAll('.sync').forEach(e=>{e.textContent=s;e.classList.toggle('warn',!!warn);});try{banner();}catch(x){}},
   status(){if(this.err){this.show(this.err,true);return;}
     if(!this.token()){const w=Object.keys(DB.dirty).length>0;this.show(this.loaded&&!w?'Showing trips saved on GitHub. Connect this device in Settings to save changes there.':'Changes are saved on this device only. Connect GitHub in Settings to keep them online.',w);return;}
     {const w=expMsg();if(w){this.show(w,true);return;}}
@@ -1058,7 +1137,7 @@ $('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e
 
 DB.trips.forEach(t=>{if(t.schema!==3){keepCopy(t,t.schema===2?'Copy before the accommodation and dates update':'Copy before the transport, food and activities update');migrateTrip(t);}});
 try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
-route();syncUI();expNudge();
+route();syncUI();expNudge();checkBuild();
 Sync.pull().then(R=>{const m=Sync.mergeIn(R);firstPull=true;if(m.changedLocal||!cur)refreshView();if(m.needsPush&&Sync.token())Sync.schedule(0);else Sync.status();if(m.changedLocal)renderCopies();}).catch(e=>{firstPull=true;if(!cur)route();Sync.status();});
 }
 </script>
