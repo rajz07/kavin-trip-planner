@@ -10,7 +10,7 @@
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1797777519172,
+   "updated": 1797777528875,
    "days": [
     {
      "date": "2026-12-27",
@@ -169,7 +169,12 @@
        "m": 0
       }
      ],
-     "ootd": []
+     "ootd": [
+      {
+       "path": "photos/mx0fm9dervrv/mxvybjefkoos.jpg",
+       "at": 1797777527468
+      }
+     ]
     },
     {
      "date": "2026-12-30",
@@ -228,12 +233,7 @@
        "m": 0
       }
      ],
-     "ootd": [
-      {
-       "path": "photos/mx0fm9dervrv/mxvy5vj9f9do.jpg",
-       "at": 1797777262456
-      }
-     ]
+     "ootd": []
     },
     {
      "date": "2026-12-31",
