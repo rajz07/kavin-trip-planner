@@ -182,6 +182,7 @@ body.dragging-now{user-select:none;cursor:grabbing}
 @media(max-width:860px){.vhero,.vstats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.vday{grid-template-columns:minmax(0,1fr);gap:6px}.vdate{position:static;flex-direction:row;gap:8px;align-items:baseline;justify-content:flex-start;padding:8px 12px;width:max-content}.vdate b{font-size:22px}.vdate span,.vdate em{margin:0}
  .vbody{padding:10px 12px}.vact .vedit{padding:0 12px}.vnums b{font-size:22px}.vh1 p{font-size:14px}}
+.tokhelp{margin-top:10px}.expbox{margin:4px 0 10px}.expwarn{color:var(--red)!important;font-weight:500}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .gear{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--mute);border:1px solid var(--line)}
 .gear:hover{color:var(--ink);border-color:var(--line2)}
@@ -353,7 +354,18 @@ footer{font-size:12px}
           <button type="submit">Connect</button>
         </form>
         <div class="err" id="tokErr" role="alert" style="min-height:0"></div>
-        <p class="hint" id="tokHelp">Needed once per device. Create it at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> with access to only kavin-trip-planner and Contents set to Read and write. It stays in this browser.</p>
+        <div id="tokHelp" class="tokhelp">
+          <p class="hint" style="margin:0 0 8px">Needed once per device. Make a token that can only save to kavin-trip-planner:</p>
+          <div class="row" style="align-items:center">
+            <label class="f" style="flex:0 1 200px">Token lasts<select id="tokDays"><option value="30">30 days</option><option value="90" selected>90 days (recommended)</option><option value="366">1 year</option></select></label>
+            <a class="vedit" id="tokNew" href="#" target="_blank" rel="noopener" style="align-self:end">Create token on GitHub</a>
+          </div>
+          <p class="hint" style="margin:8px 0 0">On GitHub, check that only kavin-trip-planner is selected and Contents is set to Read and write, then generate and paste the token above.</p>
+        </div>
+        <div id="expBox" class="expbox" hidden>
+          <p id="expTxt" class="hint" style="margin:0"></p>
+          <label class="f" style="max-width:220px;margin-top:6px">Token expires on<input id="expDate" type="date"></label>
+        </div>
         <button class="linkbtn" id="disc" type="button" hidden>Disconnect this device</button>
       </div>
       <div class="card">
@@ -958,6 +970,12 @@ const GH={owner:'rajz07',repo:'kavin-trip-planner',path:'trips.json',branch:'dat
 const TK='trip-gh-token';
 const enc=s=>btoa(unescape(encodeURIComponent(s)));
 const dec=b=>decodeURIComponent(escape(atob(String(b).replace(/\s/g,''))));
+const EK='trip-gh-exp';
+const expGet=()=>{try{return localStorage.getItem(EK)||'';}catch(e){return '';}};
+const expSet=v=>{try{if(v)localStorage.setItem(EK,v);else localStorage.removeItem(EK);}catch(e){}};
+function expFromHeader(r){try{const v=r&&r.headers&&r.headers.get('github-authentication-token-expiration');if(v){const d=new Date(v.replace(' UTC','Z').replace(' ','T'));if(!isNaN(d))expSet(iso(d));}}catch(e){}}
+function expDaysLeft(){const d=pd(expGet());return d?Math.ceil((d-new Date(new Date().toDateString()))/86400000):null;}
+function expMsg(){const n=expDaysLeft();if(n==null)return null;if(n<0)return 'Your GitHub token expired on '+fmtD(expGet())+(location.hash==='#settings'?'. Make a new one below and reconnect.':'. Make a new one in Settings to keep saving.');if(n<=7)return 'Your GitHub token expires '+(n===0?'today':n===1?'tomorrow':'in '+n+' days')+(location.hash==='#settings'?'. Make a new one below and reconnect.':'. Renew it in Settings.');return null;}
 const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
   token(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}},
   url(){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;},
@@ -965,6 +983,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
   show(s,warn){document.querySelectorAll('.sync').forEach(e=>{e.textContent=s;e.classList.toggle('warn',!!warn);});},
   status(){if(this.err){this.show(this.err,true);return;}
     if(!this.token()){const w=Object.keys(DB.dirty).length>0;this.show(this.loaded&&!w?'Showing trips saved on GitHub. Connect this device in Settings to save changes there.':'Changes are saved on this device only. Connect GitHub in Settings to keep them online.',w);return;}
+    {const w=expMsg();if(w){this.show(w,true);return;}}
     this.show(this.last?'Saved to GitHub at '+new Date(this.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Connected to GitHub. Changes save automatically.');},
   async pull(){const r=await fetch(this.url()+'?ref='+GH.branch+'&t='+Date.now(),{headers:this.headers(),cache:'no-store'});
     if(r.status===404){this.sha=null;return {trips:[],deleted:{}};}
@@ -989,7 +1008,7 @@ const Sync={sha:null,timer:null,busy:false,again:false,last:0,err:'',
     try{if(!this.sha){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();}
       let sent=Date.now(),r=await this.put(keep);
       if(r.status===409||r.status===422){const R=await this.pull();const m=this.mergeIn(R);if(m.changedLocal)refreshView();sent=Date.now();r=await this.put();}
-      if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
+      expFromHeader(r);if(!r.ok){const e=new Error('put');e.status=r.status;throw e;}
       const j=await r.json();this.sha=j.content&&j.content.sha;for(const k in DB.dirty)if(DB.dirty[k]<=sent)delete DB.dirty[k];persistLocal();this.last=Date.now();if(!Object.keys(DB.dirty).length)fab('saved');this.err='';this.status();}
     catch(e){if(e.status===401){this.err='Your GitHub token has expired or is wrong, so changes are only on this device. Reconnect in Settings.';this.status();}
       else if(e.status===403||e.status===404){this.err='Your GitHub token can’t save to kavin-trip-planner. Make a new one with Contents set to Read and write, then reconnect.';this.status();}
@@ -1013,21 +1032,32 @@ $('fab').addEventListener('click',async()=>{if(cur)save();else persistLocal();
   for(let n=0;n<40&&Sync.busy;n++)await new Promise(r=>setTimeout(r,250));
   await Sync.run();
   if(Sync.last&&Date.now()-Sync.last<5000&&!Sync.err&&!Object.keys(DB.dirty).length){fab('saved');toast('Saved to GitHub');}else{fab('error');toast(Sync.err||'Couldn’t reach GitHub. Your changes are kept on this device.');}});
-function syncUI(){const has=!!Sync.token();fab(Object.keys(DB.dirty).length?'unsaved':has?'synced':'local');$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
+function expUI(){const has=!!Sync.token(),box=$('expBox');if(!box)return;box.hidden=!has;if(!has)return;const v=expGet(),n=expDaysLeft();$('expDate').value=v;
+  const t=$('expTxt');t.classList.toggle('expwarn',n!=null&&n<=7);
+  t.textContent=n==null?'Add the date your token expires and you’ll get a warning a week before.':n<0?'Your token expired on '+fmtD(v)+'. Make a new one below and reconnect.':'Your token works until '+fmtD(v)+' '+(pd(v)?pd(v).getFullYear():'')+(n<=7?' — only '+n+(n===1?' day':' days')+' left. Make a new one soon.':' ('+n+' days left).');
+  if(n!=null&&n<=7){$('tokHelp').hidden=false;}}
+function tokLink(){const days=$('tokDays').value||'90',p=new URLSearchParams({name:'trip-planner',description:'Hemierajz’s Vacation Planner: saves trips to kavin-trip-planner',target_name:GH.owner,expires_in:days,contents:'write'});
+  $('tokNew').href='https://github.com/settings/personal-access-tokens/new?'+p.toString();}
+$('tokDays').addEventListener('change',tokLink);
+$('expDate').addEventListener('change',e=>{expSet(e.target.value);expUI();Sync.status();});
+let expToastDay='';
+function expNudge(){const w=expMsg();if(!w||!Sync.token())return;const k=new Date().toDateString();if(expToastDay===k)return;expToastDay=k;setTimeout(()=>toast(w),1200);}
+function syncUI(){const has=!!Sync.token();tokLink();setTimeout(expUI,0);fab(Object.keys(DB.dirty).length?'unsaved':has?'synced':'local');$('tokForm').hidden=has;$('tokHelp').hidden=has;$('disc').hidden=!has;Sync.status();}
 $('tokForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('tok').value.trim(),er=$('tokErr');er.textContent='';
   if(!t){er.textContent='Paste your token first.';return;}
   try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+t}});
+    expSet(iso(new Date(Date.now()+num($('tokDays').value||90)*86400000)));expFromHeader(r);
     const j=r.ok?await r.json():null;
     if(!j||!(j.permissions&&j.permissions.push)){er.textContent='That token can’t save to kavin-trip-planner. Check it has Contents set to Read and write.';return;}
     try{localStorage.setItem(TK,t);}catch(x){er.textContent='This browser won’t store the token.';return;}
     $('tok').value='';Sync.err='';Sync.sha=null;syncUI();Sync.show('Saving to GitHub…');await Sync.run();
     if(Sync.last&&!Sync.err)toast('Connected. Your trips are saved to GitHub.');else{try{localStorage.removeItem(TK);}catch(x){}const msg=Sync.err||'Couldn’t save to GitHub with that token.';Sync.err='';syncUI();er.textContent=msg+' Nothing was changed.';}}
   catch(x){er.textContent='Couldn’t reach GitHub. Check your connection and try again.';}});
-$('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e){}Sync.err='';syncUI();toast('This device is disconnected from GitHub');});
+$('disc').addEventListener('click',()=>{try{localStorage.removeItem(TK);}catch(e){}expSet('');Sync.err='';syncUI();toast('This device is disconnected from GitHub');});
 
 DB.trips.forEach(t=>{if(t.schema!==3){keepCopy(t,t.schema===2?'Copy before the accommodation and dates update':'Copy before the transport, food and activities update');migrateTrip(t);}});
 try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
-route();syncUI();
+route();syncUI();expNudge();
 Sync.pull().then(R=>{const m=Sync.mergeIn(R);firstPull=true;if(m.changedLocal||!cur)refreshView();if(m.needsPush&&Sync.token())Sync.schedule(0);else Sync.status();if(m.changedLocal)renderCopies();}).catch(e=>{firstPull=true;if(!cur)route();Sync.status();});
 }
 </script>
