@@ -5,12 +5,12 @@
    "name": "Shanghai",
    "country": "China",
    "cur": "CNY",
-   "rate": 1.6031,
-   "rateDate": "2026-12-22",
+   "rate": 1.602,
+   "rateDate": "2026-12-23",
    "entry": "local",
    "pax": 2,
    "created": 1795871660018,
-   "updated": 1797909891680,
+   "updated": 1798004407786,
    "days": [
     {
      "date": "2026-12-27",
